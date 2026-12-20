@@ -1,0 +1,7080 @@
+{
+  "sudoku": {
+    "b1_rmsnorm": {
+      "p_core": 983872,
+      "p_total": 988745,
+      "zero_ln_passed": false,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T256_count": 0,
+      "norm_ratio_256_16": {
+        "mean": 14.3184,
+        "std": 1.4189,
+        "vals": [
+          15.5141,
+          14.6906,
+          12.7505
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 3.9129,
+        "std": 0.2295,
+        "vals": [
+          4.1118,
+          3.9652,
+          3.6618
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_128_16": {
+        "mean": 7.4988,
+        "std": 0.6032,
+        "vals": [
+          8.0298,
+          7.6236,
+          6.8429
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_board_em": {
+        "mean": 0.3613,
+        "std": 0.3421,
+        "vals": [
+          0.708,
+          0.352,
+          0.024
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_blank_acc": {
+        "mean": 0.9105,
+        "std": 0.0797,
+        "vals": [
+          0.9736,
+          0.937,
+          0.821
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_cell_acc": {
+        "mean": 0.9494,
+        "std": 0.0451,
+        "vals": [
+          0.9851,
+          0.9643,
+          0.8987
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_valid_rate": {
+        "mean": 0.3613,
+        "std": 0.3421,
+        "vals": [
+          0.708,
+          0.352,
+          0.024
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_board_em": {
+        "mean": 0.236,
+        "std": 0.3611,
+        "vals": [
+          0.652,
+          0.052,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_blank_acc": {
+        "mean": 0.8666,
+        "std": 0.1046,
+        "vals": [
+          0.9728,
+          0.8634,
+          0.7637
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_cell_acc": {
+        "mean": 0.9222,
+        "std": 0.06,
+        "vals": [
+          0.9844,
+          0.9175,
+          0.8647
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_valid_rate": {
+        "mean": 0.236,
+        "std": 0.3611,
+        "vals": [
+          0.652,
+          0.052,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_board_em": {
+        "mean": 0.124,
+        "std": 0.2148,
+        "vals": [
+          0.372,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_blank_acc": {
+        "mean": 0.7974,
+        "std": 0.1279,
+        "vals": [
+          0.9421,
+          0.7508,
+          0.6993
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_cell_acc": {
+        "mean": 0.8723,
+        "std": 0.0815,
+        "vals": [
+          0.9659,
+          0.8341,
+          0.8168
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_valid_rate": {
+        "mean": 0.124,
+        "std": 0.2148,
+        "vals": [
+          0.372,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_board_em": {
+        "mean": 0.032,
+        "std": 0.0554,
+        "vals": [
+          0.096,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_blank_acc": {
+        "mean": 0.7156,
+        "std": 0.1572,
+        "vals": [
+          0.8961,
+          0.6424,
+          0.6083
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_cell_acc": {
+        "mean": 0.8083,
+        "std": 0.1115,
+        "vals": [
+          0.9368,
+          0.7507,
+          0.7374
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_valid_rate": {
+        "mean": 0.032,
+        "std": 0.0554,
+        "vals": [
+          0.096,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_board_em": {
+        "mean": 0.0067,
+        "std": 0.0115,
+        "vals": [
+          0.02,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": 0.6839,
+        "std": 0.0607,
+        "vals": [
+          0.7424,
+          0.6879,
+          0.6213
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": 0.787,
+        "std": 0.0409,
+        "vals": [
+          0.8265,
+          0.7897,
+          0.7449
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": 0.0067,
+        "std": 0.0115,
+        "vals": [
+          0.02,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_board_em": {
+        "mean": 0.0053,
+        "std": 0.0092,
+        "vals": [
+          0.016,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": 0.5712,
+        "std": 0.0647,
+        "vals": [
+          0.6459,
+          0.5331,
+          0.5346
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": 0.7083,
+        "std": 0.0454,
+        "vals": [
+          0.7606,
+          0.6788,
+          0.6854
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": 0.0053,
+        "std": 0.0092,
+        "vals": [
+          0.016,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": 0.5013,
+        "std": 0.0595,
+        "vals": [
+          0.5695,
+          0.4602,
+          0.4742
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": 0.6537,
+        "std": 0.0468,
+        "vals": [
+          0.706,
+          0.6158,
+          0.6392
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": 0.452,
+        "std": 0.0524,
+        "vals": [
+          0.5104,
+          0.409,
+          0.4365
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": 0.6097,
+        "std": 0.048,
+        "vals": [
+          0.6613,
+          0.5663,
+          0.6014
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": 0.5896,
+        "std": 0.0429,
+        "vals": [
+          0.6317,
+          0.591,
+          0.546
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": 0.7057,
+        "std": 0.0308,
+        "vals": [
+          0.736,
+          0.7068,
+          0.6744
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": 0.4726,
+        "std": 0.0297,
+        "vals": [
+          0.503,
+          0.4437,
+          0.4711
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": 0.6182,
+        "std": 0.0243,
+        "vals": [
+          0.6418,
+          0.5933,
+          0.6196
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": 0.4184,
+        "std": 0.0328,
+        "vals": [
+          0.4471,
+          0.3827,
+          0.4253
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": 0.5725,
+        "std": 0.0316,
+        "vals": [
+          0.5981,
+          0.5372,
+          0.5823
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": 0.3733,
+        "std": 0.0289,
+        "vals": [
+          0.3964,
+          0.3409,
+          0.3826
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": 0.531,
+        "std": 0.0325,
+        "vals": [
+          0.5568,
+          0.4945,
+          0.5417
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "dyt_zeroln": {
+      "p_core": 984709,
+      "p_total": 989582,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T256_count": 0,
+      "norm_ratio_256_16": {
+        "mean": 19.8411,
+        "std": 0.7681,
+        "vals": [
+          19.7316,
+          20.6581,
+          19.1336
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 4.7537,
+        "std": 0.1202,
+        "vals": [
+          4.7131,
+          4.8888,
+          4.659
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_128_16": {
+        "mean": 9.7725,
+        "std": 0.3202,
+        "vals": [
+          9.7023,
+          10.1219,
+          9.4932
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_blank_acc": {
+        "mean": 0.4605,
+        "std": 0.0851,
+        "vals": [
+          0.3984,
+          0.4255,
+          0.5575
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_cell_acc": {
+        "mean": 0.6947,
+        "std": 0.0482,
+        "vals": [
+          0.6596,
+          0.6749,
+          0.7496
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_blank_acc": {
+        "mean": 0.3943,
+        "std": 0.063,
+        "vals": [
+          0.3424,
+          0.376,
+          0.4644
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_cell_acc": {
+        "mean": 0.6572,
+        "std": 0.0356,
+        "vals": [
+          0.6279,
+          0.6469,
+          0.6969
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_blank_acc": {
+        "mean": 0.3547,
+        "std": 0.0484,
+        "vals": [
+          0.3072,
+          0.353,
+          0.404
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_cell_acc": {
+        "mean": 0.6349,
+        "std": 0.0274,
+        "vals": [
+          0.608,
+          0.6339,
+          0.6628
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_blank_acc": {
+        "mean": 0.3242,
+        "std": 0.0423,
+        "vals": [
+          0.2801,
+          0.3281,
+          0.3645
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_cell_acc": {
+        "mean": 0.6176,
+        "std": 0.024,
+        "vals": [
+          0.5926,
+          0.6198,
+          0.6404
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": 0.3459,
+        "std": 0.0449,
+        "vals": [
+          0.3123,
+          0.3285,
+          0.3969
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": 0.5594,
+        "std": 0.0303,
+        "vals": [
+          0.5368,
+          0.5477,
+          0.5938
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": 0.2895,
+        "std": 0.0342,
+        "vals": [
+          0.2574,
+          0.2857,
+          0.3255
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": 0.5215,
+        "std": 0.023,
+        "vals": [
+          0.4999,
+          0.5189,
+          0.5457
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": 0.2615,
+        "std": 0.0293,
+        "vals": [
+          0.2319,
+          0.2622,
+          0.2904
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": 0.5026,
+        "std": 0.0197,
+        "vals": [
+          0.4827,
+          0.5031,
+          0.5221
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": 0.2463,
+        "std": 0.0238,
+        "vals": [
+          0.2204,
+          0.2512,
+          0.2673
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": 0.4924,
+        "std": 0.0161,
+        "vals": [
+          0.4749,
+          0.4957,
+          0.5065
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": 0.2981,
+        "std": 0.0368,
+        "vals": [
+          0.2706,
+          0.2837,
+          0.3399
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": 0.4968,
+        "std": 0.0264,
+        "vals": [
+          0.4771,
+          0.4865,
+          0.5268
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": 0.2478,
+        "std": 0.0262,
+        "vals": [
+          0.2229,
+          0.2455,
+          0.2751
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": 0.4608,
+        "std": 0.0188,
+        "vals": [
+          0.4429,
+          0.4591,
+          0.4803
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": 0.2296,
+        "std": 0.0224,
+        "vals": [
+          0.2065,
+          0.2312,
+          0.2512
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": 0.4478,
+        "std": 0.016,
+        "vals": [
+          0.4312,
+          0.4489,
+          0.4632
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": 0.2148,
+        "std": 0.0167,
+        "vals": [
+          0.1971,
+          0.2171,
+          0.2302
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": 0.4371,
+        "std": 0.0119,
+        "vals": [
+          0.4244,
+          0.4387,
+          0.4481
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "derf_zeroln": {
+      "p_core": 984714,
+      "p_total": 989587,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T256_count": 0,
+      "norm_ratio_256_16": {
+        "mean": 19.3032,
+        "std": 0.4271,
+        "vals": [
+          18.9235,
+          19.7657,
+          19.2205
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 4.6739,
+        "std": 0.0778,
+        "vals": [
+          4.6033,
+          4.7573,
+          4.6611
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_128_16": {
+        "mean": 9.5527,
+        "std": 0.1916,
+        "vals": [
+          9.3825,
+          9.7602,
+          9.5155
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_blank_acc": {
+        "mean": 0.5315,
+        "std": 0.0397,
+        "vals": [
+          0.4905,
+          0.5698,
+          0.5343
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_cell_acc": {
+        "mean": 0.7349,
+        "std": 0.0224,
+        "vals": [
+          0.7117,
+          0.7565,
+          0.7364
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_blank_acc": {
+        "mean": 0.4603,
+        "std": 0.0464,
+        "vals": [
+          0.415,
+          0.5078,
+          0.458
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_cell_acc": {
+        "mean": 0.6946,
+        "std": 0.0263,
+        "vals": [
+          0.669,
+          0.7215,
+          0.6933
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_blank_acc": {
+        "mean": 0.4147,
+        "std": 0.0462,
+        "vals": [
+          0.3672,
+          0.4595,
+          0.4173
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_cell_acc": {
+        "mean": 0.6688,
+        "std": 0.0261,
+        "vals": [
+          0.6419,
+          0.6941,
+          0.6703
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_blank_acc": {
+        "mean": 0.3762,
+        "std": 0.0427,
+        "vals": [
+          0.3338,
+          0.4191,
+          0.3758
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_cell_acc": {
+        "mean": 0.647,
+        "std": 0.0242,
+        "vals": [
+          0.623,
+          0.6713,
+          0.6468
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": 0.3916,
+        "std": 0.0299,
+        "vals": [
+          0.3648,
+          0.4238,
+          0.3862
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": 0.5902,
+        "std": 0.0201,
+        "vals": [
+          0.5722,
+          0.6119,
+          0.5866
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": 0.3279,
+        "std": 0.0347,
+        "vals": [
+          0.2954,
+          0.3644,
+          0.3238
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": 0.5473,
+        "std": 0.0234,
+        "vals": [
+          0.5254,
+          0.5719,
+          0.5445
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": 0.2971,
+        "std": 0.0357,
+        "vals": [
+          0.2647,
+          0.3354,
+          0.2912
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": 0.5266,
+        "std": 0.0241,
+        "vals": [
+          0.5047,
+          0.5524,
+          0.5226
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": 0.2742,
+        "std": 0.0331,
+        "vals": [
+          0.2425,
+          0.3086,
+          0.2716
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": 0.5112,
+        "std": 0.0223,
+        "vals": [
+          0.4898,
+          0.5343,
+          0.5094
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": 0.3453,
+        "std": 0.0268,
+        "vals": [
+          0.3172,
+          0.3705,
+          0.3483
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": 0.5307,
+        "std": 0.0192,
+        "vals": [
+          0.5105,
+          0.5487,
+          0.5328
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": 0.2857,
+        "std": 0.0289,
+        "vals": [
+          0.2568,
+          0.3146,
+          0.2858
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": 0.4879,
+        "std": 0.0207,
+        "vals": [
+          0.4672,
+          0.5086,
+          0.488
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": 0.2596,
+        "std": 0.0293,
+        "vals": [
+          0.2312,
+          0.2898,
+          0.2578
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": 0.4692,
+        "std": 0.0211,
+        "vals": [
+          0.4488,
+          0.4909,
+          0.468
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": 0.2433,
+        "std": 0.0289,
+        "vals": [
+          0.2149,
+          0.2726,
+          0.2423
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": 0.4575,
+        "std": 0.0208,
+        "vals": [
+          0.4371,
+          0.4786,
+          0.4568
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "scornn_cayley_linear": {
+      "p_core": 983808,
+      "p_total": 988681,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 3,
+      "nan_T256_count": 3,
+      "norm_ratio_256_16": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "norm_ratio_64_16": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "norm_ratio_128_16": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T16_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T16_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T16_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T16_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T64_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T64_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T64_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T64_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T128_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T128_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T128_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T128_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T256_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T256_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T256_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "test_id_T256_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T16_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T64_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T128_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T256_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      }
+    },
+    "only_cl12_wext": {
+      "p_core": 986880,
+      "p_total": 994185,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T256_count": 0,
+      "norm_ratio_256_16": {
+        "mean": 3.6522,
+        "std": 1.5014,
+        "vals": [
+          4.7808,
+          4.2276,
+          1.9482
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 1.3598,
+        "std": 0.5322,
+        "vals": [
+          1.9739,
+          1.0716,
+          1.0338
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_128_16": {
+        "mean": 2.5875,
+        "std": 1.6642,
+        "vals": [
+          4.3518,
+          2.3647,
+          1.046
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_board_em": {
+        "mean": 0.576,
+        "std": 0.4641,
+        "vals": [
+          0.056,
+          0.724,
+          0.948
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_blank_acc": {
+        "mean": 0.9436,
+        "std": 0.0766,
+        "vals": [
+          0.8556,
+          0.9803,
+          0.995
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_cell_acc": {
+        "mean": 0.9681,
+        "std": 0.0433,
+        "vals": [
+          0.9183,
+          0.9888,
+          0.9972
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_valid_rate": {
+        "mean": 0.576,
+        "std": 0.4641,
+        "vals": [
+          0.056,
+          0.724,
+          0.948
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_board_em": {
+        "mean": 0.4027,
+        "std": 0.5119,
+        "vals": [
+          0.004,
+          0.224,
+          0.98
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_blank_acc": {
+        "mean": 0.7631,
+        "std": 0.2939,
+        "vals": [
+          0.4338,
+          0.8567,
+          0.9988
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_cell_acc": {
+        "mean": 0.8408,
+        "std": 0.2041,
+        "vals": [
+          0.6105,
+          0.9125,
+          0.9993
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_valid_rate": {
+        "mean": 0.4027,
+        "std": 0.5119,
+        "vals": [
+          0.004,
+          0.224,
+          0.98
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_board_em": {
+        "mean": 0.0347,
+        "std": 0.06,
+        "vals": [
+          0.0,
+          0.0,
+          0.104
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_blank_acc": {
+        "mean": 0.4322,
+        "std": 0.3807,
+        "vals": [
+          0.1245,
+          0.3142,
+          0.8579
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_cell_acc": {
+        "mean": 0.5317,
+        "std": 0.3648,
+        "vals": [
+          0.1954,
+          0.4802,
+          0.9195
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_valid_rate": {
+        "mean": 0.0347,
+        "std": 0.06,
+        "vals": [
+          0.0,
+          0.0,
+          0.104
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_blank_acc": {
+        "mean": 0.1911,
+        "std": 0.1033,
+        "vals": [
+          0.1155,
+          0.149,
+          0.3088
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_cell_acc": {
+        "mean": 0.3229,
+        "std": 0.1863,
+        "vals": [
+          0.1737,
+          0.2633,
+          0.5318
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_board_em": {
+        "mean": 0.028,
+        "std": 0.0386,
+        "vals": [
+          0.0,
+          0.012,
+          0.072
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": 0.7338,
+        "std": 0.095,
+        "vals": [
+          0.6259,
+          0.7707,
+          0.8049
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": 0.8202,
+        "std": 0.0642,
+        "vals": [
+          0.7474,
+          0.8446,
+          0.8686
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": 0.028,
+        "std": 0.0386,
+        "vals": [
+          0.0,
+          0.012,
+          0.072
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_board_em": {
+        "mean": 0.2293,
+        "std": 0.3631,
+        "vals": [
+          0.0,
+          0.04,
+          0.648
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": 0.4886,
+        "std": 0.3643,
+        "vals": [
+          0.1554,
+          0.4327,
+          0.8776
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": 0.5737,
+        "std": 0.3225,
+        "vals": [
+          0.2773,
+          0.5265,
+          0.9172
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": 0.2293,
+        "std": 0.3631,
+        "vals": [
+          0.0,
+          0.04,
+          0.648
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_board_em": {
+        "mean": 0.0013,
+        "std": 0.0023,
+        "vals": [
+          0.0,
+          0.0,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": 0.2618,
+        "std": 0.2421,
+        "vals": [
+          0.1126,
+          0.1317,
+          0.5412
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": 0.3584,
+        "std": 0.2853,
+        "vals": [
+          0.1732,
+          0.215,
+          0.687
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": 0.0013,
+        "std": 0.0023,
+        "vals": [
+          0.0,
+          0.0,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": 0.1484,
+        "std": 0.0493,
+        "vals": [
+          0.1175,
+          0.1224,
+          0.2052
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": 0.2461,
+        "std": 0.1221,
+        "vals": [
+          0.1662,
+          0.1855,
+          0.3866
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": 0.6337,
+        "std": 0.0791,
+        "vals": [
+          0.5445,
+          0.6613,
+          0.6954
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": 0.7355,
+        "std": 0.0565,
+        "vals": [
+          0.6725,
+          0.7526,
+          0.7815
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": 0.0733,
+        "std": 0.127,
+        "vals": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": 0.3436,
+        "std": 0.3236,
+        "vals": [
+          0.1296,
+          0.1853,
+          0.7159
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": 0.4325,
+        "std": 0.313,
+        "vals": [
+          0.2209,
+          0.2845,
+          0.792
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": 0.0733,
+        "std": 0.127,
+        "vals": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": 0.2122,
+        "std": 0.1666,
+        "vals": [
+          0.1148,
+          0.1172,
+          0.4045
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": 0.3035,
+        "std": 0.2222,
+        "vals": [
+          0.1702,
+          0.1802,
+          0.56
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": 0.1372,
+        "std": 0.0426,
+        "vals": [
+          0.1128,
+          0.1125,
+          0.1864
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": 0.2268,
+        "std": 0.1087,
+        "vals": [
+          0.1595,
+          0.1686,
+          0.3522
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "only_elsasser": {
+      "p_core": 985840,
+      "p_total": 993369,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T256_count": 0,
+      "norm_ratio_256_16": {
+        "mean": 1.2898,
+        "std": 0.0981,
+        "vals": [
+          1.2595,
+          1.2104,
+          1.3995
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 1.1064,
+        "std": 0.0179,
+        "vals": [
+          1.0924,
+          1.1266,
+          1.1004
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_128_16": {
+        "mean": 1.1709,
+        "std": 0.0022,
+        "vals": [
+          1.1734,
+          1.1699,
+          1.1695
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_board_em": {
+        "mean": 0.9333,
+        "std": 0.0272,
+        "vals": [
+          0.924,
+          0.964,
+          0.912
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_blank_acc": {
+        "mean": 0.9953,
+        "std": 0.0018,
+        "vals": [
+          0.9941,
+          0.9974,
+          0.9944
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_cell_acc": {
+        "mean": 0.9973,
+        "std": 0.001,
+        "vals": [
+          0.9966,
+          0.9985,
+          0.9968
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_valid_rate": {
+        "mean": 0.9333,
+        "std": 0.0272,
+        "vals": [
+          0.924,
+          0.964,
+          0.912
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_board_em": {
+        "mean": 0.6733,
+        "std": 0.3936,
+        "vals": [
+          0.22,
+          0.928,
+          0.872
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_blank_acc": {
+        "mean": 0.9561,
+        "std": 0.0705,
+        "vals": [
+          0.8747,
+          0.9977,
+          0.9959
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_cell_acc": {
+        "mean": 0.9751,
+        "std": 0.04,
+        "vals": [
+          0.929,
+          0.9987,
+          0.9977
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_valid_rate": {
+        "mean": 0.6733,
+        "std": 0.3936,
+        "vals": [
+          0.22,
+          0.928,
+          0.872
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_board_em": {
+        "mean": 0.0107,
+        "std": 0.0185,
+        "vals": [
+          0.0,
+          0.032,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_blank_acc": {
+        "mean": 0.652,
+        "std": 0.274,
+        "vals": [
+          0.3502,
+          0.8852,
+          0.7207
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_cell_acc": {
+        "mean": 0.8021,
+        "std": 0.1564,
+        "vals": [
+          0.6298,
+          0.9351,
+          0.8414
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_valid_rate": {
+        "mean": 0.0107,
+        "std": 0.0185,
+        "vals": [
+          0.0,
+          0.032,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_blank_acc": {
+        "mean": 0.3825,
+        "std": 0.2294,
+        "vals": [
+          0.2169,
+          0.6444,
+          0.2862
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_cell_acc": {
+        "mean": 0.6455,
+        "std": 0.134,
+        "vals": [
+          0.5504,
+          0.7987,
+          0.5874
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_board_em": {
+        "mean": 0.0507,
+        "std": 0.0151,
+        "vals": [
+          0.068,
+          0.044,
+          0.04
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": 0.8037,
+        "std": 0.011,
+        "vals": [
+          0.8039,
+          0.8146,
+          0.7926
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": 0.8678,
+        "std": 0.0074,
+        "vals": [
+          0.8679,
+          0.8751,
+          0.8603
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": 0.0507,
+        "std": 0.0151,
+        "vals": [
+          0.068,
+          0.044,
+          0.04
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_board_em": {
+        "mean": 0.328,
+        "std": 0.1987,
+        "vals": [
+          0.1,
+          0.42,
+          0.464
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": 0.8188,
+        "std": 0.053,
+        "vals": [
+          0.7578,
+          0.8537,
+          0.8449
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": 0.8775,
+        "std": 0.0357,
+        "vals": [
+          0.8365,
+          0.9014,
+          0.8947
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": 0.328,
+        "std": 0.1987,
+        "vals": [
+          0.1,
+          0.42,
+          0.464
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_board_em": {
+        "mean": 0.0013,
+        "std": 0.0023,
+        "vals": [
+          0.0,
+          0.004,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": 0.5139,
+        "std": 0.2227,
+        "vals": [
+          0.2659,
+          0.697,
+          0.5787
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": 0.6716,
+        "std": 0.1505,
+        "vals": [
+          0.5043,
+          0.796,
+          0.7145
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": 0.0013,
+        "std": 0.0023,
+        "vals": [
+          0.0,
+          0.004,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": 0.2867,
+        "std": 0.1476,
+        "vals": [
+          0.1803,
+          0.4552,
+          0.2245
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": 0.5148,
+        "std": 0.103,
+        "vals": [
+          0.4442,
+          0.633,
+          0.4671
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": 0.6876,
+        "std": 0.0052,
+        "vals": [
+          0.6824,
+          0.6928,
+          0.6875
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": 0.776,
+        "std": 0.0038,
+        "vals": [
+          0.7723,
+          0.7798,
+          0.776
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": 0.0507,
+        "std": 0.0428,
+        "vals": [
+          0.024,
+          0.028,
+          0.1
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": 0.6396,
+        "std": 0.0431,
+        "vals": [
+          0.5981,
+          0.6365,
+          0.6842
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": 0.74,
+        "std": 0.0297,
+        "vals": [
+          0.7107,
+          0.7394,
+          0.77
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": 0.0507,
+        "std": 0.0428,
+        "vals": [
+          0.024,
+          0.028,
+          0.1
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": 0.3857,
+        "std": 0.125,
+        "vals": [
+          0.2445,
+          0.4821,
+          0.4305
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": 0.5578,
+        "std": 0.0891,
+        "vals": [
+          0.4578,
+          0.6287,
+          0.587
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": 0.22,
+        "std": 0.0709,
+        "vals": [
+          0.1642,
+          0.2998,
+          0.1959
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": 0.4373,
+        "std": 0.0532,
+        "vals": [
+          0.3988,
+          0.498,
+          0.415
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "only_cayley_su2": {
+      "p_core": 983820,
+      "p_total": 989909,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T256_count": 0,
+      "norm_ratio_256_16": {
+        "mean": 1.0231,
+        "std": 0.0084,
+        "vals": [
+          1.0211,
+          1.0323,
+          1.0158
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 1.0239,
+        "std": 0.009,
+        "vals": [
+          1.0218,
+          1.0338,
+          1.0162
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_128_16": {
+        "mean": 1.0227,
+        "std": 0.0085,
+        "vals": [
+          1.0203,
+          1.0322,
+          1.0157
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_board_em": {
+        "mean": 0.7333,
+        "std": 0.0881,
+        "vals": [
+          0.792,
+          0.776,
+          0.632
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_blank_acc": {
+        "mean": 0.9782,
+        "std": 0.009,
+        "vals": [
+          0.9829,
+          0.9838,
+          0.9678
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_cell_acc": {
+        "mean": 0.9876,
+        "std": 0.0051,
+        "vals": [
+          0.9903,
+          0.9908,
+          0.9818
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_valid_rate": {
+        "mean": 0.7333,
+        "std": 0.0881,
+        "vals": [
+          0.792,
+          0.776,
+          0.632
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_board_em": {
+        "mean": 0.952,
+        "std": 0.028,
+        "vals": [
+          0.952,
+          0.98,
+          0.924
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_blank_acc": {
+        "mean": 0.9932,
+        "std": 0.0003,
+        "vals": [
+          0.993,
+          0.9935,
+          0.9932
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_cell_acc": {
+        "mean": 0.9961,
+        "std": 0.0002,
+        "vals": [
+          0.996,
+          0.9963,
+          0.9961
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_valid_rate": {
+        "mean": 0.952,
+        "std": 0.028,
+        "vals": [
+          0.952,
+          0.98,
+          0.924
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_board_em": {
+        "mean": 0.9547,
+        "std": 0.0167,
+        "vals": [
+          0.96,
+          0.968,
+          0.936
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_blank_acc": {
+        "mean": 0.9931,
+        "std": 0.0007,
+        "vals": [
+          0.9923,
+          0.9934,
+          0.9937
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_cell_acc": {
+        "mean": 0.9961,
+        "std": 0.0004,
+        "vals": [
+          0.9957,
+          0.9962,
+          0.9964
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_valid_rate": {
+        "mean": 0.9547,
+        "std": 0.0167,
+        "vals": [
+          0.96,
+          0.968,
+          0.936
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_board_em": {
+        "mean": 0.9547,
+        "std": 0.0092,
+        "vals": [
+          0.96,
+          0.96,
+          0.944
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_blank_acc": {
+        "mean": 0.9937,
+        "std": 0.0008,
+        "vals": [
+          0.9945,
+          0.9938,
+          0.9929
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_cell_acc": {
+        "mean": 0.9965,
+        "std": 0.0005,
+        "vals": [
+          0.9969,
+          0.9965,
+          0.996
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_valid_rate": {
+        "mean": 0.9547,
+        "std": 0.0092,
+        "vals": [
+          0.96,
+          0.96,
+          0.944
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_board_em": {
+        "mean": 0.0093,
+        "std": 0.0083,
+        "vals": [
+          0.012,
+          0.016,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": 0.7448,
+        "std": 0.0225,
+        "vals": [
+          0.7575,
+          0.7581,
+          0.7189
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": 0.8282,
+        "std": 0.0151,
+        "vals": [
+          0.8367,
+          0.8371,
+          0.8107
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": 0.0093,
+        "std": 0.0083,
+        "vals": [
+          0.012,
+          0.016,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_board_em": {
+        "mean": 0.3773,
+        "std": 0.1354,
+        "vals": [
+          0.4,
+          0.5,
+          0.232
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": 0.7949,
+        "std": 0.0475,
+        "vals": [
+          0.7575,
+          0.8483,
+          0.7788
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": 0.8618,
+        "std": 0.032,
+        "vals": [
+          0.8366,
+          0.8978,
+          0.851
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": 0.3773,
+        "std": 0.1354,
+        "vals": [
+          0.4,
+          0.5,
+          0.232
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_board_em": {
+        "mean": 0.3853,
+        "std": 0.137,
+        "vals": [
+          0.404,
+          0.512,
+          0.24
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": 0.7952,
+        "std": 0.048,
+        "vals": [
+          0.7603,
+          0.8499,
+          0.7753
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": 0.862,
+        "std": 0.0323,
+        "vals": [
+          0.8386,
+          0.8989,
+          0.8486
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": 0.3853,
+        "std": 0.137,
+        "vals": [
+          0.404,
+          0.512,
+          0.24
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_board_em": {
+        "mean": 0.376,
+        "std": 0.142,
+        "vals": [
+          0.38,
+          0.516,
+          0.232
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": 0.7969,
+        "std": 0.0447,
+        "vals": [
+          0.7666,
+          0.8483,
+          0.7759
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": 0.8632,
+        "std": 0.0301,
+        "vals": [
+          0.8428,
+          0.8978,
+          0.8491
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": 0.376,
+        "std": 0.142,
+        "vals": [
+          0.38,
+          0.516,
+          0.232
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": 0.6351,
+        "std": 0.0254,
+        "vals": [
+          0.6494,
+          0.6501,
+          0.6057
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": 0.7384,
+        "std": 0.0182,
+        "vals": [
+          0.7486,
+          0.7492,
+          0.7173
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": 0.0173,
+        "std": 0.014,
+        "vals": [
+          0.016,
+          0.032,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": 0.6161,
+        "std": 0.0705,
+        "vals": [
+          0.5463,
+          0.6873,
+          0.6148
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": 0.7248,
+        "std": 0.0505,
+        "vals": [
+          0.6748,
+          0.7758,
+          0.7239
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": 0.0173,
+        "std": 0.014,
+        "vals": [
+          0.016,
+          0.032,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": 0.0173,
+        "std": 0.014,
+        "vals": [
+          0.016,
+          0.032,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": 0.6186,
+        "std": 0.0614,
+        "vals": [
+          0.5608,
+          0.6831,
+          0.6118
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": 0.7265,
+        "std": 0.044,
+        "vals": [
+          0.6851,
+          0.7728,
+          0.7217
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": 0.0173,
+        "std": 0.014,
+        "vals": [
+          0.016,
+          0.032,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": 0.0147,
+        "std": 0.0122,
+        "vals": [
+          0.012,
+          0.028,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": 0.6188,
+        "std": 0.0617,
+        "vals": [
+          0.5603,
+          0.6832,
+          0.6128
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": 0.7267,
+        "std": 0.0443,
+        "vals": [
+          0.6847,
+          0.7729,
+          0.7224
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": 0.0147,
+        "std": 0.0122,
+        "vals": [
+          0.012,
+          0.028,
+          0.004
+        ],
+        "n_ok": 3
+      }
+    },
+    "no_elsasser_cayley_plus_cl12": {
+      "p_core": 984812,
+      "p_total": 990901,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T256_count": 0,
+      "norm_ratio_256_16": {
+        "mean": 1.0484,
+        "std": 0.0385,
+        "vals": [
+          1.0497,
+          1.0094,
+          1.0863
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 1.0156,
+        "std": 0.0045,
+        "vals": [
+          1.0178,
+          1.0105,
+          1.0186
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_128_16": {
+        "mean": 1.0274,
+        "std": 0.0154,
+        "vals": [
+          1.0342,
+          1.0098,
+          1.0383
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_board_em": {
+        "mean": 0.208,
+        "std": 0.0604,
+        "vals": [
+          0.144,
+          0.264,
+          0.216
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_blank_acc": {
+        "mean": 0.9013,
+        "std": 0.0107,
+        "vals": [
+          0.8902,
+          0.9115,
+          0.9021
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_cell_acc": {
+        "mean": 0.9441,
+        "std": 0.006,
+        "vals": [
+          0.9379,
+          0.9499,
+          0.9446
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_valid_rate": {
+        "mean": 0.208,
+        "std": 0.0604,
+        "vals": [
+          0.144,
+          0.264,
+          0.216
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_board_em": {
+        "mean": 0.688,
+        "std": 0.1678,
+        "vals": [
+          0.508,
+          0.84,
+          0.716
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_blank_acc": {
+        "mean": 0.949,
+        "std": 0.0241,
+        "vals": [
+          0.9244,
+          0.9726,
+          0.9499
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_cell_acc": {
+        "mean": 0.9704,
+        "std": 0.014,
+        "vals": [
+          0.9564,
+          0.9843,
+          0.9705
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_valid_rate": {
+        "mean": 0.688,
+        "std": 0.1678,
+        "vals": [
+          0.508,
+          0.84,
+          0.716
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_board_em": {
+        "mean": 0.5733,
+        "std": 0.2376,
+        "vals": [
+          0.384,
+          0.84,
+          0.496
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_blank_acc": {
+        "mean": 0.905,
+        "std": 0.0583,
+        "vals": [
+          0.8613,
+          0.9712,
+          0.8826
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_cell_acc": {
+        "mean": 0.9428,
+        "std": 0.0358,
+        "vals": [
+          0.9168,
+          0.9836,
+          0.928
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_valid_rate": {
+        "mean": 0.5733,
+        "std": 0.2376,
+        "vals": [
+          0.384,
+          0.84,
+          0.496
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_board_em": {
+        "mean": 0.5347,
+        "std": 0.2402,
+        "vals": [
+          0.392,
+          0.812,
+          0.4
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_blank_acc": {
+        "mean": 0.8486,
+        "std": 0.1072,
+        "vals": [
+          0.8091,
+          0.97,
+          0.7668
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_cell_acc": {
+        "mean": 0.9058,
+        "std": 0.0685,
+        "vals": [
+          0.8828,
+          0.9829,
+          0.8518
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_valid_rate": {
+        "mean": 0.5347,
+        "std": 0.2402,
+        "vals": [
+          0.392,
+          0.812,
+          0.4
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": 0.6399,
+        "std": 0.0168,
+        "vals": [
+          0.6206,
+          0.6485,
+          0.6507
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": 0.7575,
+        "std": 0.0113,
+        "vals": [
+          0.7445,
+          0.7633,
+          0.7647
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_board_em": {
+        "mean": 0.0107,
+        "std": 0.0151,
+        "vals": [
+          0.0,
+          0.028,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": 0.5421,
+        "std": 0.0662,
+        "vals": [
+          0.4798,
+          0.6116,
+          0.535
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": 0.6807,
+        "std": 0.0519,
+        "vals": [
+          0.6339,
+          0.7366,
+          0.6717
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": 0.0107,
+        "std": 0.0151,
+        "vals": [
+          0.0,
+          0.028,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_board_em": {
+        "mean": 0.0093,
+        "std": 0.0162,
+        "vals": [
+          0.0,
+          0.028,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": 0.4712,
+        "std": 0.1017,
+        "vals": [
+          0.3869,
+          0.5841,
+          0.4426
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": 0.6237,
+        "std": 0.0822,
+        "vals": [
+          0.5585,
+          0.716,
+          0.5967
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": 0.0093,
+        "std": 0.0162,
+        "vals": [
+          0.0,
+          0.028,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_board_em": {
+        "mean": 0.0093,
+        "std": 0.0129,
+        "vals": [
+          0.0,
+          0.024,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": 0.4272,
+        "std": 0.1261,
+        "vals": [
+          0.3393,
+          0.5716,
+          0.3706
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": 0.5888,
+        "std": 0.1029,
+        "vals": [
+          0.5209,
+          0.7072,
+          0.5384
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": 0.0093,
+        "std": 0.0129,
+        "vals": [
+          0.0,
+          0.024,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": 0.5442,
+        "std": 0.015,
+        "vals": [
+          0.527,
+          0.551,
+          0.5545
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": 0.6732,
+        "std": 0.0107,
+        "vals": [
+          0.6609,
+          0.6781,
+          0.6806
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": 0.4235,
+        "std": 0.0617,
+        "vals": [
+          0.3652,
+          0.4882,
+          0.4171
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": 0.5701,
+        "std": 0.0545,
+        "vals": [
+          0.5215,
+          0.629,
+          0.5599
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": 0.3505,
+        "std": 0.0777,
+        "vals": [
+          0.2929,
+          0.4388,
+          0.3197
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": 0.5084,
+        "std": 0.07,
+        "vals": [
+          0.4609,
+          0.5888,
+          0.4755
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": 0.3259,
+        "std": 0.0891,
+        "vals": [
+          0.2619,
+          0.4277,
+          0.2882
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": 0.4864,
+        "std": 0.0802,
+        "vals": [
+          0.4354,
+          0.5789,
+          0.445
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "full_cand_f": {
+      "p_core": 990300,
+      "p_total": 997829,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T256_count": 0,
+      "norm_ratio_256_16": {
+        "mean": 0.9981,
+        "std": 0.0034,
+        "vals": [
+          0.9959,
+          0.9964,
+          1.0019
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 0.9977,
+        "std": 0.0038,
+        "vals": [
+          0.995,
+          0.9961,
+          1.0021
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_128_16": {
+        "mean": 0.9978,
+        "std": 0.0037,
+        "vals": [
+          0.9953,
+          0.9961,
+          1.002
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_board_em": {
+        "mean": 0.6267,
+        "std": 0.1206,
+        "vals": [
+          0.64,
+          0.5,
+          0.74
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_blank_acc": {
+        "mean": 0.9715,
+        "std": 0.0118,
+        "vals": [
+          0.9732,
+          0.959,
+          0.9824
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_cell_acc": {
+        "mean": 0.9839,
+        "std": 0.0066,
+        "vals": [
+          0.9848,
+          0.9768,
+          0.99
+        ],
+        "n_ok": 3
+      },
+      "test_id_T16_valid_rate": {
+        "mean": 0.6267,
+        "std": 0.1206,
+        "vals": [
+          0.64,
+          0.5,
+          0.74
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_board_em": {
+        "mean": 0.952,
+        "std": 0.0461,
+        "vals": [
+          0.948,
+          0.908,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_blank_acc": {
+        "mean": 0.992,
+        "std": 0.0089,
+        "vals": [
+          0.9936,
+          0.9825,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_cell_acc": {
+        "mean": 0.9955,
+        "std": 0.005,
+        "vals": [
+          0.9964,
+          0.9901,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T64_valid_rate": {
+        "mean": 0.952,
+        "std": 0.0461,
+        "vals": [
+          0.948,
+          0.908,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_board_em": {
+        "mean": 0.9253,
+        "std": 0.0666,
+        "vals": [
+          0.872,
+          0.904,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_blank_acc": {
+        "mean": 0.9822,
+        "std": 0.0155,
+        "vals": [
+          0.9716,
+          0.9751,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_cell_acc": {
+        "mean": 0.99,
+        "std": 0.0087,
+        "vals": [
+          0.984,
+          0.9859,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T128_valid_rate": {
+        "mean": 0.9253,
+        "std": 0.0666,
+        "vals": [
+          0.872,
+          0.904,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_board_em": {
+        "mean": 0.912,
+        "std": 0.0741,
+        "vals": [
+          0.856,
+          0.884,
+          0.996
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_blank_acc": {
+        "mean": 0.9781,
+        "std": 0.0192,
+        "vals": [
+          0.9638,
+          0.9707,
+          0.9999
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_cell_acc": {
+        "mean": 0.9876,
+        "std": 0.0109,
+        "vals": [
+          0.9795,
+          0.9834,
+          1.0
+        ],
+        "n_ok": 3
+      },
+      "test_id_T256_valid_rate": {
+        "mean": 0.912,
+        "std": 0.0741,
+        "vals": [
+          0.856,
+          0.884,
+          0.996
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_board_em": {
+        "mean": 0.0027,
+        "std": 0.0023,
+        "vals": [
+          0.004,
+          0.004,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_blank_acc": {
+        "mean": 0.723,
+        "std": 0.0085,
+        "vals": [
+          0.7286,
+          0.7132,
+          0.7271
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_cell_acc": {
+        "mean": 0.8134,
+        "std": 0.0057,
+        "vals": [
+          0.8172,
+          0.8068,
+          0.8162
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T16_valid_rate": {
+        "mean": 0.0027,
+        "std": 0.0023,
+        "vals": [
+          0.004,
+          0.004,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_board_em": {
+        "mean": 0.1107,
+        "std": 0.0441,
+        "vals": [
+          0.132,
+          0.06,
+          0.14
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_blank_acc": {
+        "mean": 0.7322,
+        "std": 0.0312,
+        "vals": [
+          0.7134,
+          0.7151,
+          0.7682
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_cell_acc": {
+        "mean": 0.8196,
+        "std": 0.0211,
+        "vals": [
+          0.8069,
+          0.808,
+          0.8439
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T64_valid_rate": {
+        "mean": 0.1107,
+        "std": 0.0441,
+        "vals": [
+          0.132,
+          0.06,
+          0.14
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_board_em": {
+        "mean": 0.112,
+        "std": 0.0461,
+        "vals": [
+          0.116,
+          0.064,
+          0.156
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_blank_acc": {
+        "mean": 0.7093,
+        "std": 0.0539,
+        "vals": [
+          0.6648,
+          0.694,
+          0.7692
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_cell_acc": {
+        "mean": 0.804,
+        "std": 0.0365,
+        "vals": [
+          0.7738,
+          0.7937,
+          0.8445
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T128_valid_rate": {
+        "mean": 0.112,
+        "std": 0.0461,
+        "vals": [
+          0.116,
+          0.064,
+          0.156
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_board_em": {
+        "mean": 0.1107,
+        "std": 0.0481,
+        "vals": [
+          0.108,
+          0.064,
+          0.16
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_blank_acc": {
+        "mean": 0.7008,
+        "std": 0.0626,
+        "vals": [
+          0.6439,
+          0.6907,
+          0.7679
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_cell_acc": {
+        "mean": 0.7983,
+        "std": 0.0424,
+        "vals": [
+          0.7597,
+          0.7915,
+          0.8437
+        ],
+        "n_ok": 3
+      },
+      "ood_hard_T256_valid_rate": {
+        "mean": 0.1107,
+        "std": 0.0481,
+        "vals": [
+          0.108,
+          0.064,
+          0.16
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_blank_acc": {
+        "mean": 0.6126,
+        "std": 0.0068,
+        "vals": [
+          0.62,
+          0.6067,
+          0.611
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_cell_acc": {
+        "mean": 0.7222,
+        "std": 0.0049,
+        "vals": [
+          0.7276,
+          0.718,
+          0.7211
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T16_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_blank_acc": {
+        "mean": 0.5775,
+        "std": 0.0304,
+        "vals": [
+          0.5448,
+          0.5828,
+          0.6049
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_cell_acc": {
+        "mean": 0.697,
+        "std": 0.022,
+        "vals": [
+          0.6734,
+          0.7009,
+          0.7168
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T64_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_blank_acc": {
+        "mean": 0.5631,
+        "std": 0.0473,
+        "vals": [
+          0.5115,
+          0.5736,
+          0.6043
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_cell_acc": {
+        "mean": 0.6866,
+        "std": 0.0341,
+        "vals": [
+          0.6494,
+          0.6942,
+          0.7163
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T128_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_board_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_blank_acc": {
+        "mean": 0.5579,
+        "std": 0.0532,
+        "vals": [
+          0.4994,
+          0.5711,
+          0.6033
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_cell_acc": {
+        "mean": 0.6828,
+        "std": 0.0385,
+        "vals": [
+          0.6405,
+          0.6924,
+          0.7156
+        ],
+        "n_ok": 3
+      },
+      "ood_extreme_T256_valid_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    }
+  },
+  "s5": {
+    "b1_rmsnorm": {
+      "p_core": 983872,
+      "p_total": 1045432,
+      "zero_ln_passed": false,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T128_count": 0,
+      "norm_ratio_128_16": {
+        "mean": 7.0152,
+        "std": 2.2881,
+        "vals": [
+          8.2124,
+          8.4565,
+          4.3769
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 3.5507,
+        "std": 1.0306,
+        "vals": [
+          4.0926,
+          4.1973,
+          2.3622
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": 0.006,
+        "std": 0.0,
+        "vals": [
+          0.006,
+          0.006,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": 0.0702,
+        "std": 0.0015,
+        "vals": [
+          0.0715,
+          0.0686,
+          0.0704
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": 0.0033,
+        "std": 0.0031,
+        "vals": [
+          0.006,
+          0.0,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": 0.0697,
+        "std": 0.0005,
+        "vals": [
+          0.0701,
+          0.0698,
+          0.0691
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": 0.0047,
+        "std": 0.0012,
+        "vals": [
+          0.006,
+          0.004,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": 0.0691,
+        "std": 0.0012,
+        "vals": [
+          0.068,
+          0.0703,
+          0.0689
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": 0.008,
+        "std": 0.0035,
+        "vals": [
+          0.006,
+          0.012,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": 0.0486,
+        "std": 0.0007,
+        "vals": [
+          0.0485,
+          0.0479,
+          0.0493
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": 0.008,
+        "std": 0.0035,
+        "vals": [
+          0.006,
+          0.012,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": 0.0387,
+        "std": 0.0014,
+        "vals": [
+          0.0371,
+          0.0396,
+          0.0395
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": 0.0087,
+        "std": 0.0031,
+        "vals": [
+          0.008,
+          0.012,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": 0.036,
+        "std": 0.0008,
+        "vals": [
+          0.0351,
+          0.0363,
+          0.0367
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": 0.0093,
+        "std": 0.0031,
+        "vals": [
+          0.006,
+          0.012,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": 0.0286,
+        "std": 0.0008,
+        "vals": [
+          0.0277,
+          0.0293,
+          0.0289
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": 0.012,
+        "std": 0.004,
+        "vals": [
+          0.008,
+          0.012,
+          0.016
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": 0.0272,
+        "std": 0.0013,
+        "vals": [
+          0.026,
+          0.0271,
+          0.0286
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "dyt_zeroln": {
+      "p_core": 984709,
+      "p_total": 1046269,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T128_count": 0,
+      "norm_ratio_128_16": {
+        "mean": 9.2123,
+        "std": 0.2702,
+        "vals": [
+          9.2096,
+          8.9434,
+          9.4839
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 4.5179,
+        "std": 0.1144,
+        "vals": [
+          4.5172,
+          4.4038,
+          4.6327
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": 0.0073,
+        "std": 0.0012,
+        "vals": [
+          0.008,
+          0.008,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": 0.0696,
+        "std": 0.0005,
+        "vals": [
+          0.0699,
+          0.0699,
+          0.069
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": 0.0073,
+        "std": 0.0012,
+        "vals": [
+          0.008,
+          0.008,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": 0.0696,
+        "std": 0.0005,
+        "vals": [
+          0.0698,
+          0.0699,
+          0.069
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": 0.0073,
+        "std": 0.0012,
+        "vals": [
+          0.008,
+          0.008,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": 0.0686,
+        "std": 0.0019,
+        "vals": [
+          0.0698,
+          0.0695,
+          0.0664
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": 0.0087,
+        "std": 0.0042,
+        "vals": [
+          0.004,
+          0.01,
+          0.012
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": 0.0481,
+        "std": 0.0018,
+        "vals": [
+          0.0497,
+          0.0484,
+          0.0462
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": 0.01,
+        "std": 0.0035,
+        "vals": [
+          0.012,
+          0.006,
+          0.012
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": 0.0381,
+        "std": 0.0009,
+        "vals": [
+          0.0391,
+          0.0377,
+          0.0374
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": 0.01,
+        "std": 0.0035,
+        "vals": [
+          0.012,
+          0.006,
+          0.012
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": 0.0364,
+        "std": 0.0011,
+        "vals": [
+          0.0362,
+          0.0376,
+          0.0355
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": 0.0073,
+        "std": 0.0012,
+        "vals": [
+          0.008,
+          0.008,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": 0.0286,
+        "std": 0.001,
+        "vals": [
+          0.0297,
+          0.0285,
+          0.0277
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": 0.0073,
+        "std": 0.0012,
+        "vals": [
+          0.008,
+          0.008,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": 0.0276,
+        "std": 0.0008,
+        "vals": [
+          0.0277,
+          0.0283,
+          0.0267
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "derf_zeroln": {
+      "p_core": 984714,
+      "p_total": 1046274,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T128_count": 0,
+      "norm_ratio_128_16": {
+        "mean": 9.3367,
+        "std": 0.397,
+        "vals": [
+          9.5795,
+          8.8786,
+          9.552
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 4.572,
+        "std": 0.1697,
+        "vals": [
+          4.6773,
+          4.3762,
+          4.6624
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": 0.0113,
+        "std": 0.0042,
+        "vals": [
+          0.008,
+          0.01,
+          0.016
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": 0.0693,
+        "std": 0.0003,
+        "vals": [
+          0.069,
+          0.0693,
+          0.0696
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": 0.0113,
+        "std": 0.0042,
+        "vals": [
+          0.008,
+          0.01,
+          0.016
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": 0.0692,
+        "std": 0.0004,
+        "vals": [
+          0.0689,
+          0.069,
+          0.0696
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": 0.0113,
+        "std": 0.0042,
+        "vals": [
+          0.008,
+          0.01,
+          0.016
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": 0.0681,
+        "std": 0.002,
+        "vals": [
+          0.0688,
+          0.0658,
+          0.0696
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": 0.0093,
+        "std": 0.0031,
+        "vals": [
+          0.006,
+          0.012,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": 0.0485,
+        "std": 0.0018,
+        "vals": [
+          0.0502,
+          0.0467,
+          0.0487
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": 0.0107,
+        "std": 0.0046,
+        "vals": [
+          0.016,
+          0.008,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": 0.0393,
+        "std": 0.0005,
+        "vals": [
+          0.0399,
+          0.0391,
+          0.0389
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": 0.0107,
+        "std": 0.0046,
+        "vals": [
+          0.016,
+          0.008,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": 0.0385,
+        "std": 0.001,
+        "vals": [
+          0.0394,
+          0.0375,
+          0.0385
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": 0.0087,
+        "std": 0.0012,
+        "vals": [
+          0.01,
+          0.008,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": 0.0288,
+        "std": 0.0007,
+        "vals": [
+          0.0293,
+          0.028,
+          0.029
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": 0.0087,
+        "std": 0.0012,
+        "vals": [
+          0.01,
+          0.008,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": 0.0279,
+        "std": 0.0012,
+        "vals": [
+          0.0283,
+          0.0265,
+          0.0289
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "scornn_cayley_linear": {
+      "p_core": 983808,
+      "p_total": 1045368,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 3,
+      "nan_T128_count": 3,
+      "norm_ratio_128_16": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "norm_ratio_64_16": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": null,
+        "std": null,
+        "vals": [
+          null,
+          null,
+          null
+        ],
+        "n_ok": 0
+      }
+    },
+    "only_cl12_wext": {
+      "p_core": 986880,
+      "p_total": 1079160,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T128_count": 0,
+      "norm_ratio_128_16": {
+        "mean": 1.0695,
+        "std": 0.015,
+        "vals": [
+          1.0589,
+          1.063,
+          1.0866
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 1.019,
+        "std": 0.0094,
+        "vals": [
+          1.0083,
+          1.0261,
+          1.0225
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": 0.0113,
+        "std": 0.0042,
+        "vals": [
+          0.016,
+          0.01,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": 0.073,
+        "std": 0.0012,
+        "vals": [
+          0.074,
+          0.0716,
+          0.0734
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": 0.0067,
+        "std": 0.0042,
+        "vals": [
+          0.01,
+          0.008,
+          0.002
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": 0.0722,
+        "std": 0.0005,
+        "vals": [
+          0.0726,
+          0.0717,
+          0.0722
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": 0.006,
+        "std": 0.0035,
+        "vals": [
+          0.002,
+          0.008,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": 0.0619,
+        "std": 0.0088,
+        "vals": [
+          0.0517,
+          0.0674,
+          0.0666
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": 0.0113,
+        "std": 0.0046,
+        "vals": [
+          0.014,
+          0.014,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": 0.0435,
+        "std": 0.0059,
+        "vals": [
+          0.0367,
+          0.0466,
+          0.0473
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": 0.0047,
+        "std": 0.0012,
+        "vals": [
+          0.004,
+          0.004,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": 0.036,
+        "std": 0.0038,
+        "vals": [
+          0.0317,
+          0.0374,
+          0.0388
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": 0.0087,
+        "std": 0.0042,
+        "vals": [
+          0.01,
+          0.004,
+          0.012
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": 0.0223,
+        "std": 0.0031,
+        "vals": [
+          0.0188,
+          0.0231,
+          0.0249
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": 0.0087,
+        "std": 0.0023,
+        "vals": [
+          0.01,
+          0.01,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": 0.0264,
+        "std": 0.0027,
+        "vals": [
+          0.0235,
+          0.0268,
+          0.0288
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": 0.008,
+        "std": 0.0035,
+        "vals": [
+          0.006,
+          0.006,
+          0.012
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": 0.0172,
+        "std": 0.0031,
+        "vals": [
+          0.0137,
+          0.0181,
+          0.0198
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "only_elsasser": {
+      "p_core": 985840,
+      "p_total": 1081960,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T128_count": 0,
+      "norm_ratio_128_16": {
+        "mean": 1.27,
+        "std": 0.0722,
+        "vals": [
+          1.1988,
+          1.2679,
+          1.3432
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 1.2199,
+        "std": 0.0854,
+        "vals": [
+          1.1524,
+          1.1913,
+          1.3159
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": 0.6927,
+        "std": 0.4925,
+        "vals": [
+          0.124,
+          0.978,
+          0.976
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": 0.8011,
+        "std": 0.3401,
+        "vals": [
+          0.4084,
+          0.9974,
+          0.9975
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": 0.6473,
+        "std": 0.5606,
+        "vals": [
+          0.0,
+          0.968,
+          0.974
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": 0.6707,
+        "std": 0.4359,
+        "vals": [
+          0.168,
+          0.9,
+          0.944
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": 0.7322,
+        "std": 0.3754,
+        "vals": [
+          0.2991,
+          0.9335,
+          0.964
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": 0.466,
+        "std": 0.4068,
+        "vals": [
+          0.0,
+          0.648,
+          0.75
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": 0.2307,
+        "std": 0.1603,
+        "vals": [
+          0.052,
+          0.278,
+          0.362
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": 0.3519,
+        "std": 0.2029,
+        "vals": [
+          0.1176,
+          0.4684,
+          0.4696
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": 0.0073,
+        "std": 0.007,
+        "vals": [
+          0.0,
+          0.008,
+          0.014
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": 0.2167,
+        "std": 0.1714,
+        "vals": [
+          0.034,
+          0.242,
+          0.374
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": 0.3155,
+        "std": 0.1908,
+        "vals": [
+          0.0968,
+          0.4017,
+          0.4479
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": 0.0013,
+        "std": 0.0023,
+        "vals": [
+          0.0,
+          0.0,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": 0.2007,
+        "std": 0.1435,
+        "vals": [
+          0.04,
+          0.246,
+          0.316
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": 0.289,
+        "std": 0.1809,
+        "vals": [
+          0.0848,
+          0.3529,
+          0.4293
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": 0.0013,
+        "std": 0.0012,
+        "vals": [
+          0.0,
+          0.002,
+          0.002
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": 0.028,
+        "std": 0.0178,
+        "vals": [
+          0.014,
+          0.048,
+          0.022
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": 0.075,
+        "std": 0.0399,
+        "vals": [
+          0.0294,
+          0.0927,
+          0.103
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": 0.032,
+        "std": 0.0191,
+        "vals": [
+          0.03,
+          0.052,
+          0.014
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": 0.2168,
+        "std": 0.1335,
+        "vals": [
+          0.064,
+          0.2756,
+          0.3107
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": 0.0193,
+        "std": 0.013,
+        "vals": [
+          0.032,
+          0.02,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": 0.0579,
+        "std": 0.0264,
+        "vals": [
+          0.0281,
+          0.0672,
+          0.0783
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "only_cayley_su2": {
+      "p_core": 983820,
+      "p_total": 1060740,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T128_count": 0,
+      "norm_ratio_128_16": {
+        "mean": 1.0217,
+        "std": 0.0284,
+        "vals": [
+          1.0166,
+          0.9962,
+          1.0523
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 1.0219,
+        "std": 0.0281,
+        "vals": [
+          1.0169,
+          0.9968,
+          1.0522
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": 0.02,
+        "std": 0.002,
+        "vals": [
+          0.02,
+          0.018,
+          0.022
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": 0.0922,
+        "std": 0.0032,
+        "vals": [
+          0.0907,
+          0.0958,
+          0.09
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": 0.0173,
+        "std": 0.0042,
+        "vals": [
+          0.016,
+          0.014,
+          0.022
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": 0.0915,
+        "std": 0.0039,
+        "vals": [
+          0.0897,
+          0.096,
+          0.0889
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": 0.0167,
+        "std": 0.0012,
+        "vals": [
+          0.016,
+          0.016,
+          0.018
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": 0.0916,
+        "std": 0.0037,
+        "vals": [
+          0.0896,
+          0.0959,
+          0.0894
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": 0.0133,
+        "std": 0.011,
+        "vals": [
+          0.008,
+          0.006,
+          0.026
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": 0.0662,
+        "std": 0.0014,
+        "vals": [
+          0.0658,
+          0.065,
+          0.0678
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": 0.0147,
+        "std": 0.0031,
+        "vals": [
+          0.014,
+          0.012,
+          0.018
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": 0.0521,
+        "std": 0.0024,
+        "vals": [
+          0.0542,
+          0.0494,
+          0.0526
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": 0.0147,
+        "std": 0.0023,
+        "vals": [
+          0.016,
+          0.012,
+          0.016
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": 0.0522,
+        "std": 0.0031,
+        "vals": [
+          0.0549,
+          0.0489,
+          0.0529
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": 0.0087,
+        "std": 0.0061,
+        "vals": [
+          0.014,
+          0.002,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": 0.0389,
+        "std": 0.0028,
+        "vals": [
+          0.041,
+          0.0357,
+          0.0399
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": 0.0087,
+        "std": 0.0058,
+        "vals": [
+          0.012,
+          0.002,
+          0.012
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": 0.0385,
+        "std": 0.0028,
+        "vals": [
+          0.0405,
+          0.0353,
+          0.0398
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "no_elsasser_cayley_plus_cl12": {
+      "p_core": 984812,
+      "p_total": 1061732,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T128_count": 0,
+      "norm_ratio_128_16": {
+        "mean": 1.0011,
+        "std": 0.0006,
+        "vals": [
+          1.0009,
+          1.0017,
+          1.0005
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 1.0002,
+        "std": 0.0005,
+        "vals": [
+          1.0003,
+          1.0007,
+          0.9997
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": 0.01,
+        "std": 0.002,
+        "vals": [
+          0.01,
+          0.008,
+          0.012
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": 0.1184,
+        "std": 0.0036,
+        "vals": [
+          0.1217,
+          0.1189,
+          0.1145
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": 0.006,
+        "std": 0.002,
+        "vals": [
+          0.004,
+          0.006,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": 0.1182,
+        "std": 0.0037,
+        "vals": [
+          0.1211,
+          0.1195,
+          0.1141
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": 0.0053,
+        "std": 0.0042,
+        "vals": [
+          0.002,
+          0.004,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": 0.1174,
+        "std": 0.0029,
+        "vals": [
+          0.1191,
+          0.1191,
+          0.114
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": 0.0067,
+        "std": 0.0012,
+        "vals": [
+          0.008,
+          0.006,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": 0.0809,
+        "std": 0.0009,
+        "vals": [
+          0.0818,
+          0.0808,
+          0.0801
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": 0.008,
+        "std": 0.004,
+        "vals": [
+          0.008,
+          0.012,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": 0.0633,
+        "std": 0.0006,
+        "vals": [
+          0.0631,
+          0.0639,
+          0.0628
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": 0.008,
+        "std": 0.004,
+        "vals": [
+          0.008,
+          0.012,
+          0.004
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": 0.0634,
+        "std": 0.0005,
+        "vals": [
+          0.0635,
+          0.0638,
+          0.0629
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": 0.0153,
+        "std": 0.0042,
+        "vals": [
+          0.014,
+          0.02,
+          0.012
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": 0.045,
+        "std": 0.0004,
+        "vals": [
+          0.0448,
+          0.0454,
+          0.0447
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": 0.0147,
+        "std": 0.0064,
+        "vals": [
+          0.012,
+          0.022,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": 0.0455,
+        "std": 0.0005,
+        "vals": [
+          0.0453,
+          0.046,
+          0.0451
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    },
+    "full_cand_f": {
+      "p_core": 990300,
+      "p_total": 1086420,
+      "zero_ln_passed": true,
+      "n": 3,
+      "diverged_count": 0,
+      "nan_T128_count": 0,
+      "norm_ratio_128_16": {
+        "mean": 0.999,
+        "std": 0.0005,
+        "vals": [
+          0.9986,
+          0.9995,
+          0.9989
+        ],
+        "n_ok": 3
+      },
+      "norm_ratio_64_16": {
+        "mean": 0.9991,
+        "std": 0.0004,
+        "vals": [
+          0.9988,
+          0.9995,
+          0.9989
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_final": {
+        "mean": 0.01,
+        "std": 0.002,
+        "vals": [
+          0.012,
+          0.01,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_acc_all": {
+        "mean": 0.1074,
+        "std": 0.0045,
+        "vals": [
+          0.1037,
+          0.1124,
+          0.106
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T16_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_final": {
+        "mean": 0.0093,
+        "std": 0.0023,
+        "vals": [
+          0.012,
+          0.008,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_acc_all": {
+        "mean": 0.1077,
+        "std": 0.0037,
+        "vals": [
+          0.1047,
+          0.1119,
+          0.1065
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T32_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_final": {
+        "mean": 0.0093,
+        "std": 0.0023,
+        "vals": [
+          0.012,
+          0.008,
+          0.008
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_acc_all": {
+        "mean": 0.1072,
+        "std": 0.0034,
+        "vals": [
+          0.1041,
+          0.1109,
+          0.1066
+        ],
+        "n_ok": 3
+      },
+      "ID_L16_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_final": {
+        "mean": 0.0067,
+        "std": 0.0031,
+        "vals": [
+          0.004,
+          0.01,
+          0.006
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_acc_all": {
+        "mean": 0.0755,
+        "std": 0.0027,
+        "vals": [
+          0.0724,
+          0.0774,
+          0.0767
+        ],
+        "n_ok": 3
+      },
+      "OOD_L24_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_final": {
+        "mean": 0.008,
+        "std": 0.0035,
+        "vals": [
+          0.004,
+          0.01,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_acc_all": {
+        "mean": 0.059,
+        "std": 0.0019,
+        "vals": [
+          0.0576,
+          0.0611,
+          0.0582
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_final": {
+        "mean": 0.008,
+        "std": 0.0035,
+        "vals": [
+          0.004,
+          0.01,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_acc_all": {
+        "mean": 0.0588,
+        "std": 0.0018,
+        "vals": [
+          0.0574,
+          0.0608,
+          0.0582
+        ],
+        "n_ok": 3
+      },
+      "OOD_L32_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_final": {
+        "mean": 0.0073,
+        "std": 0.0046,
+        "vals": [
+          0.01,
+          0.002,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_acc_all": {
+        "mean": 0.0426,
+        "std": 0.0016,
+        "vals": [
+          0.0408,
+          0.044,
+          0.043
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T64_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_final": {
+        "mean": 0.0067,
+        "std": 0.0042,
+        "vals": [
+          0.008,
+          0.002,
+          0.01
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_acc_all": {
+        "mean": 0.0426,
+        "std": 0.0017,
+        "vals": [
+          0.0407,
+          0.0441,
+          0.043
+        ],
+        "n_ok": 3
+      },
+      "OOD_L48_T128_seq_em": {
+        "mean": 0.0,
+        "std": 0.0,
+        "vals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_ok": 3
+      }
+    }
+  }
+}

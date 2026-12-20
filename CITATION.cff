@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this software, checkpoints, or paper, please cite it using these metadata."
+title: "Zero-LayerNorm Cayley–Elsässer Looped Networks: Causal Mechanism of Deep Recurrence and Conservative 3D Molecular Force Fields"
+version: "2.0.0"
+date-released: "2026-12-20"
+license-url: "https://github.com/the-shop/mitnc/blob/main/LICENSE"
+repository-code: "https://github.com/breveruos/cayley-elsasser-loop"
+authors:
+  - family-names: "Sheheade"
+    given-names: "Breveruos"
+    email: "breveruos@sheheade.com"
+keywords:
+  - "looped transformers"
+  - "zero layernorm"
+  - "Cayley SU(2)"
+  - "Elsässer helicity"
+  - "conservative molecular force fields"
+  - "symplectic Velocity Verlet"
+  - "MD17"
+  - "MD22"
+references:
+  - type: article
+    title: "Plasma-Conserving Zero-LayerNorm Looped Transformers: Elsässer-Helicity Stabilization, Two-Species Spinor Dynamics, and Empirical Scaling to 16M Parameters"
+    authors:
+      - family-names: "Sheheade"
+        given-names: "Breveruos"
+        email: "breveruos@sheheade.com"
+    year: 2026
+    month: 12
+    version: "1.2.0"
+    doi: "10.5281/zenodo.25453925"
+    url: "https://doi.org/10.5281/zenodo.25453925"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.25453925"
+        description: "Archival revision v1.2.0 Version DOI"
+      - type: doi
+        value: "10.5281/zenodo.25399849"
+        description: "Zenodo Concept DOI (all versions)"

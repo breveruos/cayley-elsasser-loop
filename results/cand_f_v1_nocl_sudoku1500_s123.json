@@ -1,0 +1,166 @@
+{
+  "task": "sudoku",
+  "name": "cand_f_v1_nocl",
+  "tier": "1M",
+  "seed": 123,
+  "p_core": 988592,
+  "p_total": 994617,
+  "zero_ln_passed": true,
+  "steps": 1500,
+  "batch_size": 128,
+  "lr": 0.0024,
+  "wd": 0.01,
+  "ema_decay": 0.995,
+  "compile": true,
+  "train_wall_s": 149.21,
+  "selected_weights": "ema",
+  "final_loss_ema": 0.051339,
+  "diverged": false,
+  "nan_step": null,
+  "curve": [
+    {
+      "step": 150,
+      "loss_ema": 1.904
+    },
+    {
+      "step": 300,
+      "loss_ema": 1.7619
+    },
+    {
+      "step": 450,
+      "loss_ema": 0.9377
+    },
+    {
+      "step": 600,
+      "loss_ema": 0.5042
+    },
+    {
+      "step": 750,
+      "loss_ema": 0.2718
+    },
+    {
+      "step": 900,
+      "loss_ema": 0.1352
+    },
+    {
+      "step": 1050,
+      "loss_ema": 0.0916
+    },
+    {
+      "step": 1200,
+      "loss_ema": 0.0559
+    },
+    {
+      "step": 1350,
+      "loss_ema": 0.0562
+    },
+    {
+      "step": 1500,
+      "loss_ema": 0.0513
+    }
+  ],
+  "eval": {
+    "grid": {
+      "test_id_T16": {
+        "board_em": 0.804,
+        "valid_rate": 0.804,
+        "blank_acc": 0.9853,
+        "cell_acc": 0.9917,
+        "nan_frac": 0.0
+      },
+      "test_id_T64": {
+        "board_em": 1.0,
+        "valid_rate": 1.0,
+        "blank_acc": 1.0,
+        "cell_acc": 1.0,
+        "nan_frac": 0.0
+      },
+      "test_id_T128": {
+        "board_em": 0.996,
+        "valid_rate": 0.996,
+        "blank_acc": 0.9994,
+        "cell_acc": 0.9997,
+        "nan_frac": 0.0
+      },
+      "test_id_T256": {
+        "board_em": 0.996,
+        "valid_rate": 0.996,
+        "blank_acc": 0.9988,
+        "cell_acc": 0.9993,
+        "nan_frac": 0.0
+      },
+      "ood_hard_T16": {
+        "board_em": 0.012,
+        "valid_rate": 0.012,
+        "blank_acc": 0.7601,
+        "cell_acc": 0.8384,
+        "nan_frac": 0.0
+      },
+      "ood_hard_T64": {
+        "board_em": 0.33,
+        "valid_rate": 0.33,
+        "blank_acc": 0.8446,
+        "cell_acc": 0.8953,
+        "nan_frac": 0.0
+      },
+      "ood_hard_T128": {
+        "board_em": 0.358,
+        "valid_rate": 0.358,
+        "blank_acc": 0.8443,
+        "cell_acc": 0.8952,
+        "nan_frac": 0.0
+      },
+      "ood_hard_T256": {
+        "board_em": 0.35,
+        "valid_rate": 0.35,
+        "blank_acc": 0.8441,
+        "cell_acc": 0.895,
+        "nan_frac": 0.0
+      },
+      "ood_extreme_T16": {
+        "board_em": 0.0,
+        "valid_rate": 0.0,
+        "blank_acc": 0.6483,
+        "cell_acc": 0.7478,
+        "nan_frac": 0.0
+      },
+      "ood_extreme_T64": {
+        "board_em": 0.0,
+        "valid_rate": 0.0,
+        "blank_acc": 0.6649,
+        "cell_acc": 0.7598,
+        "nan_frac": 0.0
+      },
+      "ood_extreme_T128": {
+        "board_em": 0.0,
+        "valid_rate": 0.0,
+        "blank_acc": 0.6622,
+        "cell_acc": 0.7578,
+        "nan_frac": 0.0
+      },
+      "ood_extreme_T256": {
+        "board_em": 0.002,
+        "valid_rate": 0.002,
+        "blank_acc": 0.6626,
+        "cell_acc": 0.7581,
+        "nan_frac": 0.0
+      }
+    },
+    "norms": {
+      "h1": 8.974986,
+      "h16": 9.986004,
+      "h64": 9.916145,
+      "h128": 9.913044,
+      "h256": 9.912192
+    },
+    "norm_ratio_64_16": 0.993,
+    "norm_ratio_128_16": 0.99269,
+    "norm_ratio_256_16": 0.99261,
+    "nan_stats": {
+      "test_id_nan_frac_T256": 0.0,
+      "ood_hard_nan_frac_T256": 0.0,
+      "ood_extreme_nan_frac_T256": 0.0
+    },
+    "any_nan_T256": false
+  }
+}

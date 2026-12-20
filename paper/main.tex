@@ -1,0 +1,1251 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.75in, top=0.72in, bottom=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true, linkcolor=navy, citecolor=navy, urlcolor=navy]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{caption}
+\usepackage{titlesec}
+
+\definecolor{navy}{HTML}{0B4F6C}
+\definecolor{slate}{HTML}{334155}
+\definecolor{rowhl}{HTML}{EBF5FA}
+
+\hypersetup{
+  pdfauthor={Breveruos Sheheade},
+  pdftitle={Zero-LayerNorm Cayley-Elsasser Looped Networks: Causal Mechanism of Deep Recurrence and Conservative 3D Molecular Force Fields},
+  pdfsubject={Machine Learning; Looped Transformers; Conservative Molecular Force Fields; Symplectic Dynamics},
+  pdfkeywords={looped transformers, zero layernorm, Cayley SU(2), Elsasser helicity, conservative force fields, symplectic Velocity Verlet, MD17, MD22}
+}
+
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 1pt}{4pt plus 1pt minus 1pt}
+\titlespacing*{\subsection}{0pt}{7.5pt plus 2pt minus 1pt}{3pt plus 1pt minus 1pt}
+\titlespacing*{\subsubsection}{0pt}{5.5pt plus 1pt minus 1pt}{2pt plus 1pt minus 1pt}
+\setlist[itemize]{leftmargin=1.35em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=1.5pt, topsep=2pt, parsep=0pt}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{2.0pt plus 0.5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\CE}{Cayley--Els\"asser}
+
+\newsavebox{\fitbox}
+\newenvironment{fittable}{%
+  \begin{lrbox}{\fitbox}%
+}{%
+  \end{lrbox}%
+  \ifdim\wd\fitbox>\textwidth
+    \resizebox{\textwidth}{!}{\usebox{\fitbox}}%
+  \else
+    \usebox{\fitbox}%
+  \fi
+}
+
+\title{\vspace{-0.8em}\textbf{Zero-LayerNorm Cayley--Els\"asser Looped Networks:\\Causal Mechanism of Deep Recurrence and Conservative 3D Molecular Force Fields}}
+
+\author{
+  Breveruos Sheheade\\
+  Independent Researcher\\
+  \texttt{breveruos@sheheade.com}
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+% ==============================================================================
+% ABSTRACT
+% ==============================================================================
+\begin{abstract}
+Weight-tied looped Transformers decouple parameter count from computation depth, yet unrolling them far beyond training depth ($T \gg T_{\mathrm{train}}$) typically induces activation norm drift, rank collapse, or representational instability even with \texttt{Pre-RMSNorm} or pointwise normalization-free replacements (\texttt{DyT}, \texttt{Derf}).
+In this work, we isolate the exact causal mechanism behind stable Zero-LayerNorm deep recurrence and transfer it to conservative 3D molecular force fields.
+First, at the $1\mathrm{M}$-parameter scale ($n=3$ seeds, matched initialization and $k=3$ causal convolution), we demonstrate a strict causal double dissociation between two norm-locking primitives---double-angle Cayley $\mathrm{SU}(2)$ spinor rotations and Schur-bounded Els\"asser--Helicity retraction---paired with standard linear-growth Ponderomotive SwiGLU (and explicitly \emph{without} indefinite-signature Clifford algebra $\mathrm{Cl}(1,2)$, which degrades accuracy across all tested domains).
+Cayley $\mathrm{SU}(2)$ alone locks $T=256$ norms ($1.023 \pm 0.008\times$) and solves constraint propagation on Sudoku ($95.47 \pm 0.92\%$ ID $T=256$) but fails non-Abelian $S_5$ group composition ($0/3$ grokked), whereas Els\"asser coupling alone solves in-distribution $S_5$ at $T=16$ ($99.6\%$ on seed~42) and Sudoku at $T=16$ ($93.33 \pm 2.72\%$) but collapses at extrapolated depth ($0.00\%$ Sudoku $T=256$).
+Only their combination without $\mathrm{Cl}(1,2)$ wins both benchmarks: $98.67 \pm 1.45\%$ ID and $38.27 \pm 10.68\%$ OOD-Hard Sudoku exact match at $T=256$ ($\norm{h_{256}}/\norm{h_{16}} = 0.994 \pm 0.002$) and sole $S_5$ grokking ($2/3$ seeds at $100.0\%$ ID $L=16, T=64$ and $65.8\%$--$89.5\%$ OOD $L=32, T=128$; $0/3$ across all seven ablations and fair baselines).
+We also summarize the adversarial audit of our earlier preprint v1.1 (\texttt{10.5281/zenodo.25415265}), whose three P0 fairness/specification defects and P1-1 adaptive-halting disclosure have already been formally corrected and closed with full $4\mathrm{M}$/$16\mathrm{M}$ fairness controls in our published archival revision v1.2.0 (\texttt{10.5281/zenodo.25453925}; Concept DOI \texttt{10.5281/zenodo.25399849}), while this paper focuses on the unified-recipe $1\mathrm{M}$ causal double dissociation (including pure no-$\mathrm{Cl}(1,2)$ Sudoku at $n=3$) and conservative 3D molecular force fields.
+
+Second, we formulate a smooth $C^3$-cutoff, strictly conservative weight-tied looped self-consistent-field (SCF) potential $E(\mathbf{R}; T) = E_{0,\mathrm{cov}}(\mathbf{R}) + E_\theta(\mathbf{R}; T)$ with exact autograd forces $\mathbf{F} = -\nabla_{\mathbf{R}} E$ ($\approx 39.2\mathrm{K}$ neural parameters, $T_{\mathrm{train}}=8$, $N=500$ chronological frames) evaluated under FP64 symplectic Velocity Verlet on \texttt{MD17} (uracil, aspirin) and \texttt{MD22} (Ac-Ala3-NHMe, AT-AT).
+Conservative gradients completely eliminate the secular NVE kinetic overheating observed in non-conservative direct-force rollouts, achieving shadow energy conservation $\Delta E_{\mathrm{rel}} = 4.23\times 10^{-3}$--$1.56\times 10^{-2}$, $\mathrm{KE}_{\mathrm{late}} = 1.014$--$1.306$, center-of-mass drift $\le 1.41\times 10^{-14}\,\text{\AA}$, and $0.0\%$ explosion ($240/240$ trajectories intact) at $1.0\,\mathrm{ps}$.
+Our Cayley--Els\"asser SCF model outperforms parameter-matched conservative \texttt{EGNN}, \texttt{SchNet}, and \texttt{Pre-RMSNorm SCF} on test force MAE across $4/4$ molecules ($2.157$, $2.679$, $3.202$, and $4.763\,\mathrm{kcal/mol/\text{\AA}}$), achieves the lowest $1.0\,\mathrm{ps}$ structural and $h(r)$ errors on Ac-Ala3-NHMe and lowest $h(r)$ error on AT-AT, and is the sole $0.0\%$-rupture pure-neural survivor over $5.0\,\mathrm{ps}$ on uracil without $E_{0,\mathrm{cov}}$.
+We further identify and correct a non-Kabsch rotational artifact in $5.0\,\mathrm{ps}$ displacement metrics that falsely flagged exact DFT ground truth as $55\%$--$65\%$ exploded.
+
+Third, we establish three sharp, quantitative scope boundaries showing that unitary norm locking is \emph{necessary} for deep boundedness but \emph{not sufficient} for contractive fixed-point convergence or thermodynamic stability: (i)~single-depth SCF training ($T=8$) produces unitary phase oscillation ($\abs{\lambda}=1$) under zero-shot unrolling to $T=16$--$64$; (ii)~coordinate-supervised 3D conformer optimization ($T=16 \to 256$) uniquely preserves $81.7 \pm 15.9\%$ aspirin bond validity at $T=256$ (vs.\ $0.0\%$ for all four baselines) yet achieves $0.0\%$ strict MMFF94s convergence on flexible molecules; and (iii)~non-conservative heavy-atom Mori--Zwanzig memory forces maintain $0.881$--$0.928\times$ latent norm over $5{,}000$ steps (vs.\ $417$--$502\times$ blowup for baselines) yet still heat NVE dynamics ($\mathrm{KE}_{\mathrm{late}} = 5.99$--$16.80$).
+Finally, we report honest eager-mode GPU latency (including kernel-launch overhead at $B=1$ and a batched FP64 crossover at $B=32$ on AT-AT where Cayley--Els\"asser SCF runs faster than conservative \texttt{EGNN}), alongside verified C++ AVX2 vs.\ \texttt{torch.compile} parity and classical Lyapunov divergence measurements ($\tau_e = 21.7$--$26.4\,\mathrm{fs}$).
+\end{abstract}
+
+% ==============================================================================
+% SECTION 1: INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Weight-tied looped neural architectures iterate a single shared block $h^{(t+1)} = \mathcal{F}_\theta(h^{(t)}, x_0)$ across variable computational depth $T$ \cite{dehghani2019universal,bai2019deep,giannou2023looped,geiping2025scaling}.
+In principle, reusing weights across iterations aligns directly with iterative algorithms---constraint propagation, non-Abelian group state tracking, and self-consistent electronic relaxation in molecules---while decoupling parameter count from test-time compute.
+In practice, unrolling a looped Transformer well beyond its training depth ($T \gg T_{\mathrm{train}}$) exposes a fundamental dynamical instability: repeated residual additions accumulate unbounded activation norms ($\norm{h^{(T)}}/\norm{h^{(16)}} \approx 8\text{--}30\times$), even when every sublayer is guarded by \texttt{Pre-RMSNorm} \cite{zhang2019rmsnorm} or pointwise normalization-free surrogates such as Dynamic Tanh (\texttt{DyT}) \cite{zhu2025dyt} and Dynamic Error Function (\texttt{Derf}) \cite{chen2025derf}.
+
+An earlier preprint v1.1 (\texttt{10.5281/zenodo.25415265}) \cite{zenodo2026v11} introduced a Zero-LayerNorm looped block combining double-angle Cayley $\mathrm{SU}(2)$ spinor rotations, Schur-bounded Els\"asser--Helicity retraction, two-species velocity-like channels, and Ponderomotive SwiGLU.
+An adversarial line-by-line audit of v1.1 uncovered two baseline-fairness confounds (a $394\times$--$829\times$ input-injection scaling imbalance in the \texttt{Pre-RMSNorm} baseline and an unmatched $k=3$ causal convolution at the $4\mathrm{M}$--$9\mathrm{M}$ scales), an operator-order mismatch between the architecture diagram and code, an adaptive-halting loop-count omission, and a lack of fair pointwise Zero-LN (\texttt{DyT}, \texttt{Derf}) and orthogonal (\texttt{scoRNN}-style) controls; those three P0 defects and the P1-1 adaptive-halting disclosure have already been formally corrected and closed with full $4\mathrm{M}$/$16\mathrm{M}$ fairness controls in our published archival revision v1.2.0 (\texttt{10.5281/zenodo.25453925}; Concept DOI \texttt{10.5281/zenodo.25399849}) \cite{zenodo2026v12}.
+Building on that closed archival record, this paper focuses on three deeper questions: \emph{which} geometric primitives inside the block are causally necessary for deep algorithmic recurrence under a unified $1\mathrm{M}$ recipe (including pure no-$\mathrm{Cl}(1,2)$ Sudoku at $n=3$), whether indefinite-signature Clifford algebra $\mathrm{Cl}(1,2)$ layers help or hurt, and whether norm-locked Zero-LN recurrence confers measurable advantages on physical 3D molecular dynamics (MD) where conservation laws---not merely hidden-state boundedness---govern trajectory stability \cite{fu2023forces,hairer2006geometric}.
+
+This paper resolves all three questions with strictly controlled, multi-seed ($n=3$), raw-trajectory-verified experiments and makes four concrete contributions:
+
+\begin{enumerate}
+  \item \textbf{Causal Double Dissociation of Zero-LN Deep Recurrence and v1.1 Erratum Closure (\cref{sec:mechanistic}).}
+  Under exact initialization parity (\texttt{res\_scale}$=0.25$, $\sqrt{d}$ unit-RMS embeddings, matched $k=3$ causal convolution), we isolate the roles of Cayley $\mathrm{SU}(2)$ rotations and Els\"asser--Helicity retraction on $1{,}500$-step Sudoku ($T=16 \to 256$) and $5{,}000$-step $S_5$ composition ($L=16 \to 32, 48$; $T=16 \to 128$).
+  We establish a double dissociation: Cayley $\mathrm{SU}(2)$ alone solves Sudoku at $T=256$ ($95.47\%$) but fails $S_5$ ($0/3$); Els\"asser coupling alone unlocks $S_5$ at $T=16$ ($99.6\%$ on seed~42) and Sudoku at $T=16$ ($93.33\%$) but collapses at $T=256$ ($0.00\%$); only their combination \emph{without} $\mathrm{Cl}(1,2)$ wins both ($98.67\%$ ID / $38.27\%$ Hard Sudoku at $T=256$, and sole $2/3$-seed $S_5$ grokking).
+  Direct parameter-matched ablations show that $\mathrm{Cl}(1,2)$ hurts across every tested domain (extending the unified-recipe $1\mathrm{M}$ dissociation with pure no-$\mathrm{Cl}(1,2)$ Sudoku at $n=3$), and we summarize the v1.1 audit items \cite{zenodo2026v11} already closed in our archival revision v1.2.0 \cite{zenodo2026v12}.
+
+  \item \textbf{Conservative Weight-Tied Looped SCF Molecular Potentials (\cref{sec:conservative_md}).}
+  We build a smooth $C^3$-cutoff, strictly conservative looped SCF energy model $E(\mathbf{R}; T) = E_{0,\mathrm{cov}}(\mathbf{R}) + E_\theta(\mathbf{R}; T)$ with exact autograd forces $\mathbf{F} = -\nabla_{\mathbf{R}} E$ ($\approx 39.2\mathrm{K}$ neural parameters, $T=8$, $N=500$ chronological frames) integrated via FP64 symplectic Velocity Verlet on \texttt{MD17} (uracil, aspirin) \cite{chmiela2017md17} and \texttt{MD22} (Ac-Ala3-NHMe, AT-AT) \cite{chmiela2023md22}.
+  Our Cayley--Els\"asser SCF model eliminates secular NVE overheating ($\Delta E_{\mathrm{rel}} = 4.23\times 10^{-3}$--$1.56\times 10^{-2}$, $0.0\%$ explosion at $1.0\,\mathrm{ps}$ across $240/240$ trajectories), beats parameter-matched conservative \texttt{EGNN}, \texttt{SchNet}, and \texttt{Pre-RMSNorm SCF} on static force MAE across $4/4$ molecules, wins $1.0\,\mathrm{ps}$ Ac-Ala3-NHMe structural/$h(r)$ and AT-AT $h(r)$ accuracy, and is the sole $0.0\%$-rupture pure-neural survivor on $5.0\,\mathrm{ps}$ uracil without $E_{0,\mathrm{cov}}$.
+  We also expose and fix a non-Kabsch rotational artifact in $5.0\,\mathrm{ps}$ displacement criteria that falsely marked exact DFT trajectories as $55\%$--$65\%$ exploded.
+
+  \item \textbf{Three Quantitative Scope Boundaries: Necessity vs.\ Sufficiency of Norm Locking (\cref{sec:boundaries}).}
+  We report negative and boundary results with equal rigor: (a)~single-depth SCF training ($T=8$) causes unitary phase oscillation ($\abs{\lambda}=1$) rather than contractive fixed-point convergence at $T=16$--$64$; (b)~coordinate-supervised 3D conformer optimization ($T=16 \to 256$) under exact external \texttt{RDKit MMFF94s} confirms unique $O(1)$ norm locking ($0.96$--$1.03\times$) and $81.7\%$ aspirin bond validity at $T=256$ (vs.\ $0.0\%$ for all four baselines), yet yields $0.0\%$ strict energy-basin convergence on flexible molecules and is slower than classical \texttt{RDKit}; and (c)~non-conservative direct-force all-atom and heavy-atom Mori--Zwanzig rollouts prove that even $5{,}000$-step unitary norm locking ($0.881$--$0.928\times$ vs.\ $417$--$502\times$) cannot prevent secular NVE kinetic heating without $-\nabla_{\mathbf{R}} E$ or an explicit thermostat.
+
+  \item \textbf{Honest Runtime Profiling and Numerical Parity (\cref{sec:latency}).}
+  We quantify the eager-mode Python kernel-launch penalty of unfused conservative Cayley--Els\"asser SCF at $B=1$ ($46.5$--$47.8\,\mathrm{ms/step}$ vs.\ $2.1$--$10.5\,\mathrm{ms/step}$ for baselines) alongside its batched FP64 crossover on AT-AT at $B=32$ ($48.91\,\mathrm{ms}$ vs.\ $56.90\,\mathrm{ms}$ for conservative \texttt{EGNN}), and we demonstrate on a $16\mathrm{K}$ fused full-Verlet reference that \texttt{torch.compile} achieves a $15\times$ eager-to-compiled GPU speedup while C++ AVX2 and PyTorch match to $\le 7.80\times 10^{-7}\,\text{\AA}/\mathrm{fs}^2$ at $T=0/1$ before classical Lyapunov chaos ($\tau_e = 21.7$--$26.4\,\mathrm{fs}$).
+\end{enumerate}
+
+\paragraph{Explicit Scope and Honesty Summary.}
+We drop all indefinite-signature $\mathrm{Cl}(1,2)$ branding from our architecture and report $\mathrm{Cl}(1,2)$ solely as a negative ablation.
+We do \emph{not} claim zero-shot SCF depth extrapolation ($T=8 \to 32, 64$), practical competitiveness against classical \texttt{RDKit MMFF94s} conformer minimization, NVE stability from non-conservative Mori--Zwanzig forces, current single-trajectory ($B=1$) eager GPU speed superiority, or passing the strict $<0.30\,\text{\AA}$ AT-AT Watson--Crick H-bond gate at $N=500$ ($0/7$ models pass, though Zero-LN looped SCF models cut H-bond MAE $1.8$--$2.7\times$ vs.\ \texttt{EGNN}/\texttt{SchNet}/\texttt{Pre-RMSNorm}).
+Every number in this paper was programmatically verified directly from raw per-seed JSON logs and raw \texttt{.npz} trajectories ($27{,}173$ independent programmatic checks on the molecular physics suite and $1{,}540+$ checks on prior non-conservative and algorithmic suites, with $0$ arithmetic discrepancies).
+
+% ==============================================================================
+% SECTION 2: RELATED WORK
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Looped Transformers, State Tracking, and Normalization-Free Recurrence.}
+Weight-tied iterative Transformers originate with Universal Transformers \cite{dehghani2019universal} and Deep Equilibrium Models (DEQ) \cite{bai2019deep,bai2021stabilizing}, and have recently been analyzed as programmable latent computers \cite{giannou2023looped,yang2024looped,saunshi2025reasoning} and test-time compute scalers for length generalization and reasoning \cite{fan2025looped,geiping2025scaling}.
+Theoretical work on formal-language state tracking shows that fixed-depth Transformers and diagonal/positive-eigenvalue linear state-space models collapse into $\mathsf{TC}^0$ shortcuts and fail non-solvable group composition such as $S_5$ \cite{liu2023shortcuts,merrill2024illusion}, whereas negative or rotational transition eigenvalues unlock exact state tracking \cite{grazzi2025unlocking}.
+Orthogonal recurrent parameterizations via the scaled Cayley transform (\texttt{scoRNN}) \cite{helfrich2018scornn} preserve linear state norms but have not been systematically tested inside deep weight-tied attention loops.
+Separately, normalization-free Transformers replace \texttt{LayerNorm}/\texttt{RMSNorm} \cite{zhang2019rmsnorm} with pointwise bounded activations such as \texttt{DyT} \cite{zhu2025dyt} and \texttt{Derf} \cite{chen2025derf}, while dynamical-systems analyses of self-attention highlight token clustering and rank collapse at deep horizons \cite{geshkovski2025mathematical}.
+Our work shows that pointwise saturation (\texttt{DyT}, \texttt{Derf}) fails to bound residual accumulation in deep loops ($T \ge 64$), whereas combining norm-preserving Cayley $\mathrm{SU}(2)$ rotations with Schur-bounded Els\"asser--Helicity retraction \cite{elsasser1950hydromagnetic,woltjer1958theorem,taylor1974relaxation} locks hidden-state norms to $O(1)$ without any normalization layer.
+Unlike Clifford neural architectures \cite{brandstetter2023clifford,ruhe2023clifford}, our controlled ablations show that replacing dense SwiGLU \cite{shazeer2020glu} with indefinite-signature $\mathrm{Cl}(1,2)$ multivector layers consistently degrades both algorithmic and molecular performance.
+
+\paragraph{Equivariant Conservative Neural Force Fields and MD Stability.}
+Machine-learned interatomic potentials enforce Euclidean invariance and exact energy conservation by predicting a scalar potential $E_\theta(\mathbf{R})$ and differentiating $\mathbf{F} = -\nabla_{\mathbf{R}} E_\theta$ \cite{chmiela2017md17,chmiela2018sgdml,chmiela2023md22}.
+Prominent architectures span continuous-filter convolutions (\texttt{SchNet}) \cite{schutt2017schnet,schutt2018schnet}, equivariant message passing (\texttt{EGNN}, \texttt{PaiNN}) \cite{satorras2021egnn,schutt2021painn}, equivariant Transformers (\texttt{TorchMD-NET}) \cite{tholke2022torchmdnet}, and higher-order tensor-product potentials (\texttt{NequIP}, \texttt{Allegro}, \texttt{MACE}) \cite{batzner2022nequip,musaelian2023allegro,batatia2022mace}.
+Crucially, \citet{fu2023forces} demonstrated that low static force MAE does not guarantee stable long-horizon MD rollouts; symplectic integrators such as Velocity Verlet \cite{verlet1967computer,hairer2006geometric} preserve a shadow Hamiltonian only when forces are strictly conservative (curl-free) and smooth across cutoff boundaries \cite{greydanus2019hamiltonian}.
+Benchmarks such as \texttt{rMD17} \cite{christensen2020rmd17} improve DFT force noise over original \texttt{MD17} \cite{chmiela2017md17} but shuffle frame order, precluding contiguous ground-truth NVE rollout evaluation; we therefore verify trajectory contiguity directly on raw chronological \texttt{MD17} and \texttt{MD22} \cite{chmiela2023md22} blocks with strict temporal separation ($\ge 2{,}000$ frames).
+
+\paragraph{Non-Markovian Coarse-Graining and Classical Molecular Minimization.}
+Integrating out fast degrees of freedom (such as hydrogen atoms) yields non-Markovian generalized Langevin dynamics with memory kernels and thermal fluctuations under the Mori--Zwanzig formalism \cite{mori1965transport,zwanzig2001nonequilibrium}, motivating learned time-coarsened and memory-augmented simulators \cite{klein2023timewarp}.
+Meanwhile, classical 3D molecular geometry relaxation relies on analytical force fields such as \texttt{MMFF94}/\texttt{MMFF94s} \cite{halgren1996mmff94,halgren1999mmff94s} implemented in \texttt{RDKit} \cite{landrum2024rdkit}.
+We test both heavy-atom Mori--Zwanzig memory forces and amortized 3D conformer optimization as rigorous stress tests of our Zero-LN loop block, exposing crisp physical limits of unitary norm locking when conservative gradients or contractive descent objectives are absent.
+
+\paragraph{Concurrent Implicit/SCF Potentials and Geometric Norm-Stabilized Recurrence (2025--2026).}
+Concurrent works also connect weight-tied iteration and self-consistency to neural interatomic potentials, yet each relies on explicit normalization, non-conservative forces, or physical charge-equilibration solvers rather than a Zero-LN latent loop.
+\texttt{DEQuiformer} \cite{burger2025dequiformer} recasts \texttt{EquiformerV2} as a weight-tied deep equilibrium model with an explicit SCF analogy on \texttt{MD17}/\texttt{MD22}, but predicts non-conservative direct forces (not $\mathbf{F} = -\nabla_{\mathbf{R}} E$) alongside equivariant \texttt{LayerNorm}/\texttt{RMSNorm} and explicit $2$-norm rescaling; \texttt{I-MLFF} \cite{maess2026imlff} builds conservative implicit-SCF equivariant potentials on \texttt{MD17}/\texttt{rMD17}/\texttt{MD22} (including aspirin, Ac-Ala3-NHMe, and AT-AT) via DEQ/Anderson solvers, yet explicitly relies on an equivariant merged \texttt{LayerNorm} ($\mathrm{Norm}_{\mathrm{LN}}$), whereas \citet{baldwin2026electrostatic} solve physical charge-density electrostatics atop a normalized \texttt{MACE} backbone rather than weight-tied latent depth-SCF.
+On the recurrence and geometric-stabilization side, \texttt{Cay-SpheretNorm} \cite{zhang2026sphereretraction} applies an algebraic Cayley retraction onto the unit hypersphere inside non-looped Transformers without $\mathrm{SU}(2)$ spinors or Els\"asser invariants, and \texttt{SFPRM} \cite{zela2026sfprm} runs looped weight-tied reasoning on a hypersphere via explicit \texttt{F.normalize} projection rather than normalization-free Cayley--Els\"asser dynamics.
+For non-Abelian $S_5$ state tracking, \texttt{Lie-SSM} \cite{jia2026liessm} parameterizes sequential $\mathrm{SU}(2)$/\allowbreak$\mathrm{SO}(3)$/\allowbreak$\mathrm{SO}(5)$ Lie-group transitions that explicitly require Directional \texttt{RMSNorm} in multi-depth cascades (collapsing without it).
+In contrast, our architecture removes \emph{all} normalization and hyperspherical projection layers across both algorithmic deep loops and strictly conservative $\mathbf{F} = -\nabla_{\mathbf{R}} E$ molecular SCF potentials, isolating double-angle Cayley $\mathrm{SU}(2)$ rotations and Schur-bounded Els\"asser--Helicity retraction as the joint causal mechanism of $O(1)$ norm locking.
+
+% ==============================================================================
+% SECTION 3: METHODS
+% ==============================================================================
+\section{Methods}
+\label{sec:methods}
+
+All equations in this section match the exact implementation used in our experiments line-by-line, including every scaling constant, activation bound, and operator ordering.
+
+\subsection{Pure Zero-LN Cayley \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)} + Els\"asser + SwiGLU Loop Block}
+\label{sec:method_block}
+
+\paragraph{State Partition and Unit-RMS Input Encoding.}
+Let $d$ be the hidden width with $d \equiv 0 \pmod{32}$, $d_{\mathrm{half}} = d/2$, $H$ attention heads ($d_h = d/H$, with $K = d/4$ divisible by $H$ and $K_h = K/H$).
+We partition each token or atom hidden state $\mathbf{h}^{(t)} = [\mathbf{B}^{(t)}, \mathbf{u}^{(t)}] \in \R^{N \times d}$ into a magnetic-like stream $\mathbf{B}^{(t)} \in \R^{N \times d_{\mathrm{half}}}$ (viewed as $K$ two-dimensional planes $\mathbf{B}_{i,k}^{(t)} \in \R^2$) and a velocity-like two-species spinor stream $\mathbf{u}^{(t)} \in \R^{N \times d_{\mathrm{half}}}$ (viewed as $n_{\mathrm{spin},u} = d_{\mathrm{half}}/4$ four-dimensional spinors paired into $M_u = n_{\mathrm{spin},u}/2$ within-species chiral pairs: $n_{\mathrm{fast}} = \lfloor 3 M_u / 4 \rfloor$ fast collisional pairs, or $1$ when $M_u = 2$, and $n_{\mathrm{slow}} = M_u - n_{\mathrm{fast}}$ slow collisionless pairs).
+Across the full state $\mathbf{h}^{(t)}$, adjacent 4-tuples form $K$ four-dimensional spinors $\mathbf{h}_{i,k}^{(t)} \in \R^4$.
+
+For discrete token tasks (Sudoku, $S_5$), embeddings are initialized with $\mathcal{N}(0, 1/d)$ and explicitly rescaled via \texttt{\_encode\_unit\_rms}:
+\begin{equation}
+  \mathbf{x}_0 = \sqrt{d}\,\mathrm{Emb}(x) \in \R^{N \times d}, \qquad \mathbf{h}^{(0)} = \mathbf{x}_0,
+  \label{eq:unit_rms}
+\end{equation}
+ensuring $\mathrm{RMS}(\mathbf{x}_0) \approx 1$ independent of width $d$.
+Continuous 3D molecular inputs use the smooth unit-RMS encoder in \cref{sec:method_scf}.
+
+\paragraph{Decoupled External Coils and Initial Invariant.}
+Before looping, the block projects $\mathbf{x}_0$ once through $W_{\mathrm{ext}} \in \R^{(d + 3K + M_u) \times d}$ (with $W_{\mathrm{ext},1:d}$ initialized orthogonally and $W_{\mathrm{ext},d+1:}$ initialized to zero) to produce decoupled external drive and RF rotation coils:
+\begin{align}
+  [\mathbf{E}_{\mathrm{ext}}, \hat{\mathbf{t}}_{\mathrm{ext}}, \hat{\mathbf{s}}_{\mathrm{ext}}] &= W_{\mathrm{ext}}\mathbf{x}_0, \qquad \mathbf{E}_{\mathrm{ext}} = [\mathbf{B}_{\mathrm{ext}}, \mathbf{u}_{\mathrm{ext}}] \in \R^{N \times d}, \\
+  \mathbf{t}_{\mathrm{ext},k} &= 1.5\,\sigma(w_{B,\mathrm{ext},k})\tanh(\hat{\mathbf{t}}_{\mathrm{ext},k}) \in \R^{N \times 3}, \qquad s_{\mathrm{ext},p} = 2.0\,\sigma(w_{s,\mathrm{ext},p})\tanh(\hat{s}_{\mathrm{ext},p}) \in \R^{N \times 1}.
+  \label{eq:ext_coils}
+\end{align}
+The initial Els\"asser--Helicity target $I_0$ is precomputed from $\mathbf{B}^{(0)}$ as
+\begin{equation}
+  I_{k,0} = \frac{1}{2N}\sum_{i=1}^N \norm{\mathbf{B}_{i,k}^{(0)}}_2^2 \quad (\text{bidirectional / molecular}), \qquad
+  I_0(i) = \frac{1}{2K}\sum_{k=1}^K \norm{\mathbf{B}_{i,k}^{(0)}}_2^2 \quad (\text{causal}).
+  \label{eq:I0}
+\end{equation}
+
+\paragraph{Sub-step 1: Bounded-QK Attention, Dynamic Coils, and Exact Post-Rotation Curl Order.}
+Given $\mathbf{h}^{(t)}$, queries and keys are softly bounded ($c_q = 10.0$) while values remain unwrapped:
+\begin{equation}
+  [\mathbf{Q}_0, \mathbf{K}_0, \mathbf{V}_0] = W_{qkv}\mathbf{h}^{(t)}, \qquad
+  \mathbf{Q} = c_q\tanh(\mathbf{Q}_0/c_q), \quad \mathbf{K} = c_q\tanh(\mathbf{K}_0/c_q), \quad \mathbf{V} = \mathbf{V}_0,
+\end{equation}
+with rotary positional embeddings (RoPE \cite{su2024roformer}) on sequential/grid tasks and attention weights $P^{(h)} \in \R^{N \times N}$ (standard softmax on algorithmic tasks; smooth cutoff-localized weights in \cref{eq:cutoff_attn} on molecules).
+The attention output $\mathbf{a}_{\mathrm{out}} = P\mathbf{V}$ is projected via $\mathbf{e}_1 = W_{o,\mathrm{ebs}}\mathbf{a}_{\mathrm{out}} \in \R^{N \times (d + 3K + M_u)}$.
+In causal mode only ($S_5$), a strictly left-padded $k=3$ depthwise convolution adds $g_v \odot \mathrm{Conv1d}_{k=3}(\mathrm{pad}_{(2,0)}(\mathbf{h}^{(t)}))$ (with $g_v$ initialized to $0.25$) to the electric slice $\mathbf{E}_1 = \mathbf{e}_{1,1:d} = [\mathbf{F}_{B,1}, \mathbf{F}_{u,1}]$.
+
+Let the learnable ETD1 damping rates for sub-steps $m \in \{1, 2\}$ be $\eta_{B,1} = 0.10 + 0.60\,\sigma(\tilde{\eta}_{B,1}) \in (0.10, 0.70)$, $\eta_{B,2} = 0.08 + 0.52\,\sigma(\tilde{\eta}_{B,2}) \in (0.08, 0.60)$, and $\alpha_{u,m} = 0.002 + 0.598\,\sigma(\tilde{\alpha}_{u,m}) \in (0.002, 0.60)$ (initialized log-uniformly on $[0.14, 0.42]$ for fast channels and $[0.004, 0.025]$ for slow channels).
+Define the spinor-averaged rates $\bar{r}_{m,k}$ ($k = 1,\dots,K$) and chiral-pair rates $\bar{\alpha}_{u,m,p}$ ($p = 1,\dots,M_u$),
+\begin{equation*}
+  \bar{r}_{m,k} = \frac{1}{4}\sum_{c=0}^3 [\eta_{B,m}, \alpha_{u,m}]_{4(k-1)+c+1}, \qquad
+  \bar{\alpha}_{u,m,p} = \frac{1}{8}\sum_{c=0}^3 \bigl(\alpha_{u,m,L(p),c} + \alpha_{u,m,R(p),c}\bigr),
+\end{equation*}
+yielding the rate-coupled dynamic coil vectors $\mathbf{t}_m \in \R^{N \times K \times 3}$ and $s_m \in \R^{N \times M_u \times 1}$ (omitted in v1.1 \cite{zenodo2026v11}, restored in v1.2.0 \cite{zenodo2026v12}, and stated here in full):
+\begin{align}
+  \mathbf{t}_{m,k} &= 0.25\,\bar{r}_{m,k}\,\bigl(3\sigma(w_{B,m,k})\bigr)\tanh(\hat{\mathbf{t}}_{m,k}) + \mathbf{1}_{m=1}\mathbf{t}_{\mathrm{ext},k}, \label{eq:coil_t} \\
+  s_{m,p} &= 0.50\,\bar{\alpha}_{u,m,p}\,\bigl(3\sigma(w_{s,m,p})\bigr)\tanh(\hat{s}_{m,p}) + \mathbf{1}_{m=1}s_{\mathrm{ext},p}, \label{eq:coil_s}
+\end{align}
+where $\hat{\mathbf{t}}_m = \mathbf{e}_{m,d+1:d+3K}$ and $\hat{s}_m = \mathbf{e}_{m,d+3K+1:}$.
+
+Each 4D spinor $\mathbf{q}_k = (h_w, h_x, h_y, h_z)$ undergoes an exact, trig-free \emph{double-angle Cayley $\mathrm{SU}(2)$ rotation} $\mathcal{R}_2(\mathbf{t}_{m,k})$:
+\begin{equation}
+  a = \frac{1 - \norm{\mathbf{t}_{m,k}}_2^2}{1 + \norm{\mathbf{t}_{m,k}}_2^2}, \quad
+  b = \frac{2}{1 + \norm{\mathbf{t}_{m,k}}_2^2}, \quad
+  u_w = a^2 - b^2\norm{\mathbf{t}_{m,k}}_2^2, \quad
+  \mathbf{u}_v = 2ab\,\mathbf{t}_{m,k}, \quad
+  \mathcal{R}_2(\mathbf{t}_{m,k})\mathbf{q}_k = (u_w, \mathbf{u}_v) \star \mathbf{q}_k,
+  \label{eq:cayley_su2}
+\end{equation}
+where $\star$ denotes left Hamilton quaternion multiplication.
+Because $1 + \norm{\mathbf{t}}_2^2 \ge 1$ and $u_w^2 + \norm{\mathbf{u}_v}_2^2 \equiv (a^2 + b^2\norm{\mathbf{t}}_2^2)^2 \equiv 1$, $\mathcal{R}_2$ is $C^\infty$-smooth everywhere and strictly preserves $\norm{\mathbf{q}_k}_2$ to FP64 machine precision ($\le 1.33\times 10^{-15}$ in \cref{app:unit_tests}).
+Similarly, each chiral pair $(\mathbf{u}_{L,p}, \mathbf{u}_{R,p}) \in \R^4 \times \R^4$ undergoes a norm-preserving within-species Cayley Dirac swap $\mathcal{S}_{\mathrm{Dirac}}(s_{m,p})$ with $c_p = (1 - s_{m,p}^2)/(1 + s_{m,p}^2)$ and $\xi_p = 2s_{m,p}/(1 + s_{m,p}^2)$:
+\begin{equation}
+  (\mathbf{u}_{L,p}, \mathbf{u}_{R,p}) \longmapsto \bigl(c_p \mathbf{u}_{L,p} + \xi_p \mathbf{u}_{R,p},\; -\xi_p \mathbf{u}_{L,p} + c_p \mathbf{u}_{R,p}\bigr).
+  \label{eq:dirac_swap}
+\end{equation}
+
+Crucially---matching the Fig.~1 / Eq.~(5) correction closed in v1.2.0 \cite{zenodo2026v12} relative to v1.1 \cite{zenodo2026v11}---$\mathcal{R}_2(\mathbf{t}_1)$ is applied \emph{before} the discrete Biot--Savart curl (and does not commute with it):
+\begin{equation}
+  \mathbf{h}_{\mathrm{rot}} = \mathcal{R}_2(\mathbf{t}_1)\mathbf{h}^{(t)}, \qquad
+  \mathbf{B}_{\mathrm{rot}} = \mathbf{h}_{\mathrm{rot}, 1:d_{\mathrm{half}}}, \qquad
+  \mathbf{u}_{\mathrm{sw},1} = \mathcal{S}_{\mathrm{Dirac}}(s_1)\mathbf{h}_{\mathrm{rot}, d_{\mathrm{half}}+1:d}, \qquad
+  \mathbf{A}_1^{\mathrm{pre}} = (\Omega(P) \otimes J_2)\mathbf{B}_{\mathrm{rot}},
+  \label{eq:curl_order}
+\end{equation}
+where $J_2 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ acts on each 2D magnetic plane and the circulation operator $\Omega^{(h)}(P)$ is defined per head $h$ by
+\begin{align}
+  \Omega^{(h)}(P) &= \frac{1}{2}\!\left(M^{(h)} - (M^{(h)})^\top\right), \quad M_{ij}^{(h)} = \frac{P_{ij}^{(h)}}{1 + \sum_{i'=1}^N P_{i'j}^{(h)}} \quad (\text{bidirectional / molecular}), \label{eq:omega} \\
+  \Omega^{(h)}(P) &= \mathrm{tril}_{-1}(P^{(h)}) \quad (\text{causal}). \nonumber
+\end{align}
+With bounded drive $\psi_{c_s}(x) = c_s\tanh(x/c_s)$ ($c_s = 8.0$), input gains $b_{B/u,m} = 1.5\sigma(\tilde{b}_{B/u,m})$ (with $b_{u,1}, b_{u,2}$ initialized to $0.85, 0.15$ in algorithmic blocks and $0.65, 0.20$ in molecular blocks), and Beltrami/Alfv\'en couplings $\mu_k = 0.45\tanh(\tilde{\mu}_k)$, $w_{\mathrm{alf},k} = 0.45\tanh(\tilde{w}_{\mathrm{alf},k})$, the magnetic candidate and exact Els\"asser--Helicity retraction $(\mathbf{B}_{\mathrm{mid}}, \mathbf{A}_{\mathrm{mid}}) = \Pi_{\mathcal{I}}(\mathbf{B}_{\mathrm{cand},1}; \Omega, \gamma_H, I_0)$ ($\gamma_{H,k} = 0.60\sigma(\tilde{\gamma}_{H,k}) \in (0, 0.60)$) are
+\begin{align}
+  \mathbf{B}_{\mathrm{cand},1} &= (1 - \eta_{B,1})\odot\mathbf{B}_{\mathrm{rot}} + \eta_{B,1}\odot\bigl(\psi_{c_s}(\mathbf{F}_{B,1} + b_{B,1}\odot\mathbf{B}_{\mathrm{ext}}) + \mu\odot\mathbf{A}_1^{\mathrm{pre}}\bigr), \label{eq:B_cand1} \\
+  \mathbf{A}_{\mathrm{cand}} &= (\Omega \otimes J_2)\mathbf{B}_{\mathrm{cand}}, \qquad
+  I_{\mathrm{cur},k} = \frac{1}{2N}\sum_{i=1}^N \bigl(\norm{\mathbf{B}_{\mathrm{cand},i,k}}_2^2 + \gamma_{H,k}\,\mathbf{B}_{\mathrm{cand},i,k}\cdot\mathbf{A}_{\mathrm{cand},i,k}\bigr), \label{eq:I_cur_bidir} \\
+  \mathbf{B}_{\mathrm{ret},k} &= \sqrt{\frac{I_{k,0} + \varepsilon}{I_{\mathrm{cur},k} + \varepsilon}}\,\mathbf{B}_{\mathrm{cand},k}, \qquad
+  \mathbf{A}_{\mathrm{ret},k} = \sqrt{\frac{I_{k,0} + \varepsilon}{I_{\mathrm{cur},k} + \varepsilon}}\,\mathbf{A}_{\mathrm{cand},k},
+  \label{eq:elsasser_retract}
+\end{align}
+with $\varepsilon = 10^{-12}$ in FP64 ($10^{-6}$ in FP32).
+In causal mode, \cref{eq:I_cur_bidir} is replaced by the per-token magnetic shell $I_{\mathrm{cur}}(i) = \frac{1}{2K}\sum_{k=1}^K \bigl(\norm{\mathbf{B}_{i,k}}^2 + \gamma_{H,k}\frac{2\norm{\mathbf{B}_{i,k}}^2(\mathbf{B}_{i,k}\cdot\mathbf{A}_{i,k})}{\norm{\mathbf{B}_{i,k}}^2 + \norm{\mathbf{A}_{i,k}}^2 + \varepsilon}\bigr)$, scaling $\mathbf{B}_{\mathrm{cand},i}$ by $\sqrt{(I_0(i)+\varepsilon)/(I_{\mathrm{cur}}(i)+\varepsilon)}$ and recomputing $\mathbf{A}_{\mathrm{ret}} = (\Omega\otimes J_2)\mathbf{B}_{\mathrm{ret}}$.
+Stream~2 then updates via Alfv\'en coupling:
+\begin{equation}
+  \mathbf{u}_{\mathrm{mid}} = (1 - \alpha_{u,1})\odot\mathbf{u}_{\mathrm{sw},1} + \alpha_{u,1}\odot\bigl(\psi_{c_s}(\mathbf{F}_{u,1} + b_{u,1}\odot\mathbf{u}_{\mathrm{ext}}) - w_{\mathrm{alf}}\odot\mathbf{A}_{\mathrm{mid}}\bigr), \qquad \mathbf{h}_{\mathrm{mid}} = [\mathbf{B}_{\mathrm{mid}}, \mathbf{u}_{\mathrm{mid}}].
+  \label{eq:u_mid}
+\end{equation}
+
+\paragraph{Sub-step 2: Linear-Growth Ponderomotive SwiGLU (No $\mathrm{Cl}(1,2)$).}
+We concatenate $[\mathbf{h}_{\mathrm{mid}}, \mathbf{A}_{\mathrm{mid}}] \in \R^{N \times 3d_{\mathrm{half}}}$ into a dense linear-growth Ponderomotive SwiGLU feed-forward layer:
+\begin{equation}
+  [\mathbf{g}_0, \mathbf{u}_0] = W_{gu}[\mathbf{h}_{\mathrm{mid}}, \mathbf{A}_{\mathrm{mid}}], \qquad
+  \mathbf{m}_{\mathrm{hid}} = \mathrm{SiLU}\!\bigl(2\tanh(\mathbf{g}_0/2)\bigr)\odot\mathbf{u}_0, \qquad
+  \mathbf{e}_2 = W_{2,\mathrm{ebs}}\mathbf{m}_{\mathrm{hid}}.
+  \label{eq:swiglu}
+\end{equation}
+Applying \cref{eq:coil_t,eq:coil_s} ($m=2$, no external coils), $\mathbf{h}_{\mathrm{rot},2} = \mathcal{R}_2(\mathbf{t}_2)\mathbf{h}_{\mathrm{mid}}$, $\mathbf{u}_{\mathrm{sw},2} = \mathcal{S}_{\mathrm{Dirac}}(s_2)\mathbf{h}_{\mathrm{rot},2,d_{\mathrm{half}}+1:d}$, magnetic drive $\mathbf{B}_{\mathrm{cand},2} = (1-\eta_{B,2})\odot\mathbf{B}_{\mathrm{rot},2} + \eta_{B,2}\odot\psi_{c_s}(\mathbf{F}_{B,2} + b_{B,2}\odot\mathbf{B}_{\mathrm{ext}})$, second retraction $(\mathbf{B}^{(t+1)}, \mathbf{A}^{(t+1)}) = \Pi_{\mathcal{I}}(\mathbf{B}_{\mathrm{cand},2})$, and half-damped carrier update
+\begin{equation}
+  \mathbf{u}^{(t+1)} = (1 - \alpha_{u,2})\odot\mathbf{u}_{\mathrm{sw},2} + \alpha_{u,2}\odot\psi_{c_s}\!\bigl(0.5\,\mathbf{u}_{\mathrm{sw},2} + \mathbf{F}_{u,2} + b_{u,2}\odot\mathbf{u}_{\mathrm{ext}}\bigr)
+  \label{eq:u_next}
+\end{equation}
+completes one loop iteration with zero \texttt{LayerNorm}, \texttt{RMSNorm}, \texttt{BatchNorm}, \texttt{GroupNorm}, or \texttt{F.normalize} anywhere in the model.
+On algorithmic tasks, the readout linear head takes $[\mathbf{B}^{(T)}, \mathbf{u}^{(T)}, \mathbf{A}^{(T)}] \in \R^{N \times 3d_{\mathrm{half}}}$; on molecular tasks (\cref{sec:method_scf}), it takes $\mathbf{h}^{(T)} \in \R^{A \times d}$.
+We explicitly contrast \cref{eq:swiglu} against an indefinite-signature $\mathrm{Cl}(1,2)$ multivector FFN ($1/\sqrt{8}$-scaled left-regular $\mathrm{Cl}(1,2)$ multivector projections with the same bounded Ponderomotive SwiGLU gating \cref{eq:swiglu}) in \cref{sec:mechanistic}, where dense SwiGLU outperforms $\mathrm{Cl}(1,2)$ on every tested benchmark.
+
+\begin{theorem}[Schur Positive-Definiteness and Global Norm Locking]
+\label{thm:schur}
+For any sequence length $N \ge 1$, any row-stochastic attention matrix $P^{(h)} \in \R_{\ge 0}^{N \times N}$, and any learnable $\gamma_{H,k} \in (0, 0.60)$, the Els\"asser--Helicity quadratic form \cref{eq:I_cur_bidir} satisfies the strict uniform bounds
+\begin{equation}
+  0.20\,\overline{\norm{\mathbf{B}_k}^2} \;\le\; I_{\mathrm{cur},k}(\mathbf{B}; \Omega) \;\le\; 0.80\,\overline{\norm{\mathbf{B}_k}^2}, \qquad
+  \overline{\norm{\mathbf{B}_k}^2} := \frac{1}{N}\sum_{i=1}^N \norm{\mathbf{B}_{i,k}}_2^2,
+  \label{eq:schur_bound}
+\end{equation}
+with identical lower and upper bounds $0.20\,\overline{\norm{\mathbf{B}_i}^2} \le I_{\mathrm{cur}}(i) \le 0.80\,\overline{\norm{\mathbf{B}_i}^2}$ in causal mode, where $\overline{\norm{\mathbf{B}_i}^2} := \frac{1}{K}\sum_{k=1}^K \norm{\mathbf{B}_{i,k}}_2^2$.
+Consequently, retraction \cref{eq:elsasser_retract} is globally well-defined ($I_{\mathrm{cur}} > 0$ whenever $\mathbf{B} \neq \mathbf{0}$) and uniformly bounds $\overline{\norm{\mathbf{B}_k^{(t)}}^2} \le 5(I_{k,0} + \varepsilon)$ (with $\overline{\norm{\mathbf{B}_k^{(t)}}^2} \ge \tfrac{5}{4}(I_{k,0}+\varepsilon)\frac{0.80\,\overline{\norm{\mathbf{B}_{\mathrm{cand},k}}^2}}{0.80\,\overline{\norm{\mathbf{B}_{\mathrm{cand},k}}^2}+\varepsilon}$, approaching $[\tfrac{5}{4}I_{k,0},\, 5I_{k,0}]$ whenever $I_{\mathrm{cur},k} \gg \varepsilon$, and $\overline{\norm{\mathbf{B}_i^{(t)}}^2} \le 5(I_0(i)+\varepsilon)$ per token in causal mode) for every loop depth $t \ge 1$ and every $N \ge 1$.
+Moreover, in per-token root-mean-square norm $\mathrm{RMS}(\mathbf{z}) := \norm{\mathbf{z}}_2/\sqrt{d_{\mathrm{half}}}$, the carrier stream satisfies the $T$-independent uniform bound
+\begin{equation}
+  \mathrm{RMS}(\mathbf{u}_i^{(t)}) \;\le\; (1-\alpha_{\min})^{2t}\,\mathrm{RMS}(\mathbf{u}_i^{(0)}) + \frac{\alpha_{\max}}{\alpha_{\min}}\!\left(c_s + 0.45\sup_{0 \le s < t}\mathrm{RMS}(\mathbf{A}_{\mathrm{mid},i}^{(s)})\right)
+  \label{eq:u_bound}
+\end{equation}
+for $\alpha_{\min} := \min_{m,c}\alpha_{u,m,c} > 0.002$ and $\alpha_{\max} := \max_{m,c}\alpha_{u,m,c} < 0.60$.
+\end{theorem}
+
+\begin{proof}
+Let $c_j = \sum_{i=1}^N P_{ij}^{(h)} \ge 0$ be the $j$-th column sum of $P^{(h)}$.
+For $M_{ij}^{(h)} = P_{ij}^{(h)}/(1+c_j)$, the $\ell_1$ column norm satisfies $\norm{M^{(h)}}_1 = \max_j \frac{c_j}{1+c_j} < 1$, and the $\ell_\infty$ row norm satisfies $\norm{M^{(h)}}_\infty = \max_i \sum_j \frac{P_{ij}^{(h)}}{1+c_j} \le \max_i \sum_j P_{ij}^{(h)} = 1$.
+By Schur's test, $\norm{M^{(h)}}_2 \le \sqrt{\norm{M^{(h)}}_1 \norm{M^{(h)}}_\infty} < 1$, so $\norm{\Omega^{(h)}}_2 = \norm{\tfrac{1}{2}(M^{(h)} - (M^{(h)})^\top)}_2 \le \norm{M^{(h)}}_2 < 1$.
+Because $J_2^\top J_2 = I_2$, the Biot--Savart curl satisfies $\norm{\Omega^{(h)} \otimes J_2}_2 = \norm{\Omega^{(h)}}_2 < 1$.
+By Cauchy--Schwarz, $\abs{\frac{1}{N}\sum_i \mathbf{B}_{i,k}\cdot \mathbf{A}_{i,k}} \le \norm{\Omega^{(h(k))}}_2\,\overline{\norm{\mathbf{B}_k}^2} \le \overline{\norm{\mathbf{B}_k}^2}$.
+Since $0 < \gamma_{H,k} < 0.60$, substituting into $I_{\mathrm{cur},k} = \tfrac{1}{2}(\overline{\norm{\mathbf{B}_k}^2} + \gamma_{H,k}\overline{\mathbf{B}_k\cdot\mathbf{A}_k})$ yields $\tfrac{1-0.60}{2}\overline{\norm{\mathbf{B}_k}^2} = 0.20\,\overline{\norm{\mathbf{B}_k}^2} \le I_{\mathrm{cur},k} \le 0.80\,\overline{\norm{\mathbf{B}_k}^2}$.
+In causal mode, AM--GM ($\norm{\mathbf{B}_{i,k}}^2 + \norm{\mathbf{A}_{i,k}}^2 \ge 2\norm{\mathbf{B}_{i,k}}\norm{\mathbf{A}_{i,k}}$) implies $\abs{\frac{2\norm{\mathbf{B}_{i,k}}^2(\mathbf{B}_{i,k}\cdot\mathbf{A}_{i,k})}{\norm{\mathbf{B}_{i,k}}^2 + \norm{\mathbf{A}_{i,k}}^2 + \varepsilon}} \le \norm{\mathbf{B}_{i,k}}^2$, giving the identical bound pointwise per token $i$.
+Directly from \cref{eq:elsasser_retract}, $\overline{\norm{\mathbf{B}_{\mathrm{ret},k}}^2} = \frac{I_{k,0}+\varepsilon}{I_{\mathrm{cur},k}+\varepsilon}\overline{\norm{\mathbf{B}_{\mathrm{cand},k}}^2} \le \frac{I_{k,0}+\varepsilon}{0.20\,\overline{\norm{\mathbf{B}_{\mathrm{cand},k}}^2}+\varepsilon}\overline{\norm{\mathbf{B}_{\mathrm{cand},k}}^2} \le 5(I_{k,0}+\varepsilon)$, while $I_{\mathrm{cur},k} \le 0.80\,\overline{\norm{\mathbf{B}_{\mathrm{cand},k}}^2}$ yields the stated lower bound.
+In causal mode, the same pre-recompute inequality gives $\overline{\norm{\mathbf{B}_{\mathrm{ret},i}}^2} \le 5(I_0(i)+\varepsilon)$ directly prior to recomputing $\mathbf{A}_{\mathrm{ret}} = (\Omega \otimes J_2)\mathbf{B}_{\mathrm{ret}}$ (which mixes the token-wise retraction scales $s_j$ over $j < i$).
+Finally, because $\mathcal{R}_2(\mathbf{t}_m)$ and $\mathcal{S}_{\mathrm{Dirac}}(s_m)$ act on $\mathbf{u}_i$ as exact $\ell_2$ isometries ($Q_m^\top Q_m = I$), we have $\norm{(I-\mathrm{diag}(\alpha_{u,m}))Q_m}_2 \le 1-\alpha_{\min} < 0.998 < 1$, $\mathrm{RMS}(\psi_{c_s}(\cdot)) \le c_s$, and $\norm{w_{\mathrm{alf}}}_\infty < 0.45$.
+Applying the triangle inequality to \cref{eq:u_mid,eq:u_next} gives $\mathrm{RMS}(\mathbf{u}_{\mathrm{mid},i}) \le (1-\alpha_{\min})\mathrm{RMS}(\mathbf{u}_i^{(t)}) + \alpha_{\max}(c_s + 0.45\,\mathrm{RMS}(\mathbf{A}_{\mathrm{mid},i}^{(t)}))$ and $\mathrm{RMS}(\mathbf{u}_i^{(t+1)}) \le (1-\alpha_{\min})\mathrm{RMS}(\mathbf{u}_{\mathrm{mid},i}) + \alpha_{\max}c_s$, hence $\mathrm{RMS}(\mathbf{u}_i^{(t+1)}) \le (1-\alpha_{\min})^2\mathrm{RMS}(\mathbf{u}_i^{(t)}) + \alpha_{\max}(2-\alpha_{\min})(c_s + 0.45\,\mathrm{RMS}(\mathbf{A}_{\mathrm{mid},i}^{(t)}))$.
+Unrolling this contraction via $\frac{2-\alpha_{\min}}{1-(1-\alpha_{\min})^2} = \frac{1}{\alpha_{\min}}$ yields \cref{eq:u_bound}.
+\end{proof}
+
+\subsection{Conservative Weight-Tied Looped SCF Potential and Symplectic MD}
+\label{sec:method_scf}
+
+To eliminate the secular kinetic overheating of non-conservative neural force fields, we model the molecular potential energy as a strictly $E(3)$-invariant scalar function $E(\mathbf{R}; T)$ of 3D atomic coordinates $\mathbf{R} \in \R^{A \times 3}$ and obtain exact conservative forces via reverse-mode automatic differentiation:
+\begin{equation}
+  E(\mathbf{R}; T) = E_{0,\mathrm{cov}}(\mathbf{R}) + E_\theta(\mathbf{R}; T), \qquad
+  \mathbf{F}(\mathbf{R}; T) = -\nabla_{\mathbf{R}} E(\mathbf{R}; T).
+  \label{eq:scf_potential}
+\end{equation}
+
+\paragraph{Smooth $C^3$ Pairwise Geometry and Gaussian RBFs.}
+For all atom pairs $(i,j)$, we compute smoothed distances $d_{ij} = \sqrt{\norm{\mathbf{R}_i - \mathbf{R}_j}_2^2 + \varepsilon^2 + \delta_{ij}}$ with $\varepsilon = 10^{-8}\,\text{\AA}$ (guaranteeing $d_{ii} \equiv 1$ with identically zero first and second derivatives under \texttt{create\_graph=True}) and unit vectors $\hat{\mathbf{u}}_{ij} = (1 - \delta_{ij})(\mathbf{R}_i - \mathbf{R}_j)/d_{ij}$.
+Every pairwise interaction is modulated by the squared-cosine cutoff envelope
+\begin{equation}
+  f_{\mathrm{cut}}(d) = \begin{cases}
+    \left[\dfrac{1}{2}\!\left(\cos\!\left(\dfrac{\pi d}{r_{\mathrm{cut}}}\right) + 1\right)\right]^2 = \cos^4\!\left(\dfrac{\pi d}{2 r_{\mathrm{cut}}}\right), & d < r_{\mathrm{cut}}, \\[8pt]
+    0, & d \ge r_{\mathrm{cut}},
+  \end{cases}
+  \label{eq:fcut}
+\end{equation}
+which vanishes continuously through its 0th, 1st, 2nd, and 3rd derivatives at $d = r_{\mathrm{cut}}$ ($r_{\mathrm{cut}} = 6.0\,\text{\AA}$ for uracil, aspirin, Ac-Ala3-NHMe; $r_{\mathrm{cut}} = 8.0\,\text{\AA}$ for AT-AT), ensuring $C^2$-smooth forces and well-defined force training gradients across cutoff crossings.
+Distances are expanded in $K_{\mathrm{rbf}} = 16$ Gaussian radial basis functions $\phi_m(d_{ij}) = \exp(-\gamma(d_{ij}-\mu_m)^2)\,f_{\mathrm{cut}}(d_{ij})$ with centers $\mu_m$ spaced uniformly over $[0.5\,\text{\AA}, r_{\mathrm{cut}}]$, $\Delta r = (r_{\mathrm{cut}} - 0.5)/15$, and $\gamma = 1/(2\Delta r^2)$.
+
+\paragraph{Covalent Harmonic Prior $E_{0,\mathrm{cov}}$ (1--2 Bonds and 1--3 Geminal Angles Only).}
+Strictly from training-block median distances, we identify 1--2 covalent bonds $\mathcal{E}_{12} = \{(i,j) : d_{ij}^{\mathrm{med}} < 1.25(r_{\mathrm{cov},i} + r_{\mathrm{cov},j})\}$ and two-hop non-bond 1--3 geminal Urey--Bradley angle pairs $\mathcal{E}_{13}$ (with zero $\ge 1\text{--}4$ or intermolecular terms; verified by shifting one AT-AT base pair by $+20\,\text{\AA}$ with $0.0$ force leak in \cref{app:unit_tests}).
+The conservative prior is
+\begin{equation}
+  E_{0,\mathrm{cov}}(\mathbf{R}) = \sum_{(i,j)\in\mathcal{E}_{12}\cup\mathcal{E}_{13}} \frac{1}{2}\,k_{\tau(i,j)}\bigl(d_{ij} - d_{0,ij}\bigr)^2 + c_0,
+  \label{eq:layer0}
+\end{equation}
+where $k_\tau = \mathrm{softplus}(\theta_{k,\tau}) > 0$ (grouped by class, atomic-number pair, and $0.2\,\text{\AA}$ equilibrium-length bucket) and $d_{0,ij} = d_{0,ij}^{\mathrm{init}} + 0.15\tanh(\delta_{d_0,ij})$ are fitted in FP64 strictly on the $N=500$ training frames ($800$ Adam steps with loss $0.99\,\mathcal{L}_F + 0.01\,\mathcal{L}_E$, followed by an exact closed-form post-fit mean energy shift $c_0 \leftarrow c_0 + \overline{E_{\mathrm{tr}} - E_{0,\mathrm{cov}}}$, then frozen; $45$--$182$ scalar parameters total).
+We also evaluate pure-neural models ($E_{0,\mathrm{cov}} \equiv 0$, \texttt{-\/-no-layer0}) on uracil and aspirin in \cref{sec:rollouts_5ps}.
+
+\paragraph{Shared Smooth Molecular Encoder and Cutoff-Localized Attention.}
+All looped SCF models share the identical Zero-LN \texttt{MolGeometryEncoder} producing unit-RMS initial atom states $\mathbf{x}_0 \in \R^{A \times d}$ ($d=64, H=4$) and head-wise edge biases $B_{ij}^{(h)} \in \R$:
+\begin{equation}
+  \mathbf{x}_{0,i} = \mathbf{e}_{z_i} + \frac{1}{\sqrt{1 + \sum_{j} f_{\mathrm{cut}}(d_{ij})}}\sum_{j=1}^A f_{\mathrm{cut}}(d_{ij})\,\mathrm{MLP}_{\mathrm{env}}\!\left([\boldsymbol{\phi}(d_{ij}),\, f_{\mathrm{cut}}(d_{ij})\mathbf{o}_{z_j}]\right), \quad
+  B_{ij}^{(h)} = \mathrm{MLP}_{\mathrm{edge}}(\boldsymbol{\phi}(d_{ij}))_h,
+  \label{eq:mol_enc}
+\end{equation}
+where $\mathbf{e}_{z_i}$ is initialized with $\sigma = 0.8$ and $\mathbf{o}_{z_j}$ is a 4-class element one-hot vector ($\mathrm{H, C, N, O}$).
+Inside each loop step ($T_{\mathrm{train}} = 8$), attention weights are smoothly cutoff-localized with a strictly positive diagonal anchor:
+\begin{equation}
+  \ell_{ij}^{(h)} = \frac{\mathbf{Q}_i^{(h)}\cdot\mathbf{K}_j^{(h)}}{\sqrt{d_h}} + B_{ij}^{(h)}, \qquad
+  P_{ij}^{(h)} = \frac{\exp(\ell_{ij}^{(h)} - \max_{j'}\ell_{ij'}^{(h)})\bigl(f_{\mathrm{cut}}(d_{ij}) + \delta_{ij}\bigr)}{\sum_{j''}\exp(\ell_{ij''}^{(h)} - \max_{j'}\ell_{ij'}^{(h)})\bigl(f_{\mathrm{cut}}(d_{ij''}) + \delta_{ij''}\bigr) + 10^{-12}}.
+  \label{eq:cutoff_attn}
+\end{equation}
+After $T$ weight-tied iterations, an invariant atomic energy head ($\mathrm{Linear}(64,32) \to \mathrm{SiLU} \to \mathrm{Linear}(32,1)$) predicts atomic energies summed into $E_\theta(\mathbf{R}; T) = \sum_{i=1}^A \mathrm{MLP}_E(\mathbf{h}_i^{\mathrm{read}}) + b_E$.
+In our Cayley--Els\"asser SCF model ($h_{\mathrm{ff}}=20$, $39{,}154$ neural parameters), $\mathbf{h}^{\mathrm{read}} = \mathbf{h}^{(T)}$ directly with zero final normalization.
+
+\paragraph{Exact Conservation Laws and Symplectic Velocity Verlet vs.\ Non-Conservative Forces.}
+Because $E(\mathbf{R}; T)$ depends on $\mathbf{R}$ solely through pairwise Euclidean distances $d_{ij}$, it is strictly invariant to global translations and $O(3)$ rotations.
+Consequently, $\mathbf{F} = -\nabla_{\mathbf{R}} E$ is strictly $SO(3)$-equivariant, curl-free ($\nabla_{\mathbf{R}} \times \mathbf{F} \equiv \mathbf{0}$), and conserves both total linear momentum ($\sum_i \mathbf{F}_i \equiv \mathbf{0}$) and total angular momentum ($\sum_i \mathbf{R}_i \times \mathbf{F}_i \equiv \mathbf{0}$) to FP64 machine precision ($\le 5.83\times 10^{-14}$, \cref{app:unit_tests}).
+Rollouts are integrated strictly in FP64 using symplectic Velocity Verlet \cite{verlet1967computer} with unit conversion $K_{\mathrm{conv}} = 4.184\times 10^{-4}\;\text{\AA}^2\mathrm{amu}/(\mathrm{fs}^2\cdot\mathrm{kcal/mol})$ ($\mathbf{a}_i = K_{\mathrm{conv}}\mathbf{F}_i / m_i$):
+\begin{equation}
+  \mathbf{V}^{(n+1/2)} = \mathbf{V}^{(n)} + \frac{\Delta t}{2}\mathbf{a}^{(n)}, \qquad
+  \mathbf{R}^{(n+1)} = \mathbf{R}^{(n)} + \Delta t\,\mathbf{V}^{(n+1/2)}, \qquad
+  \mathbf{V}^{(n+1)} = \mathbf{V}^{(n+1/2)} + \frac{\Delta t}{2}\mathbf{a}^{(n+1)}.
+  \label{eq:verlet}
+\end{equation}
+For any smooth conservative potential, backward error analysis guarantees that Velocity Verlet exactly conserves a nearby symplectic shadow Hamiltonian $\tilde{H}(\mathbf{R},\mathbf{V}) = E(\mathbf{R}) + \mathrm{KE}(\mathbf{V}) + O(\Delta t^2)$ over exponentially long times without secular energy drift \cite{hairer2006geometric}.
+By contrast, non-conservative central pair-force heads such as our \texttt{SE3PairVectorHead} ($\mathbf{F}_i = \sum_j s_{ij}\hat{\mathbf{u}}_{ij}$ with symmetrized $s_{ij} = s_{ji} = f_{\max}\tanh(\mathrm{MLP}([\mathbf{p}_i+\mathbf{p}_j, (\mathbf{p}_i-\mathbf{p}_j)^2, \boldsymbol{\phi}(d_{ij})]))f_{\mathrm{cut}}(d_{ij})$) satisfy Newton's third law identically ($\sum_i \mathbf{F}_i = \mathbf{0}$, $\sum_i \mathbf{R}_i \times \mathbf{F}_i = \mathbf{0}$) yet admit nonzero curl ($\nabla_{\mathbf{R}} \times \mathbf{F} \neq \mathbf{0}$); closed trajectories in configuration space therefore perform nonzero net work $\oint \mathbf{F}\cdot d\mathbf{R} \neq 0$, pumping secular kinetic energy into NVE simulations (\cref{sec:boundaries}).
+
+\subsection{Fair Controlled Baselines, Chronological Splits, and Verification Protocol}
+\label{sec:protocol}
+
+\paragraph{Fair Algorithmic Baselines ($1\mathrm{M}$ Tier).}
+Following the fairness protocol established in v1.2.0 \cite{zenodo2026v12} to eliminate the initialization and architectural asymmetries uncovered in v1.1 \cite{zenodo2026v11}, all external looped baselines on Sudoku and $S_5$ use identical width $d=256$, $H=8$, exact unit-RMS token scaling (\cref{eq:unit_rms}), and residual initialization $\texttt{res\_scale} = 1/\sqrt{16} = 0.25$ on $W_u, W_o, W_{\mathrm{down}}$:
+\begin{itemize}
+  \item \textbf{\texttt{Pre-RMSNorm} / \texttt{Pre-RMSNorm + Conv}:} Standard gated-input Pre-RMSNorm + QK-RMSNorm looped Transformer ($d_{\mathrm{ff}}=768$; $983{,}872$ core params, or $984{,}896$ with matched strictly left-padded $k=3$ depthwise causal convolution on $S_5$; on $S_5$, this convolution acts on raw $\mathbf{h}^{(t)}$ in plasma models vs.\ pre-activated states---\texttt{norm1(h)}, \texttt{act1(h)}, or $\tanh(\mathbf{h})$---in the four fair baselines).
+  \item \textbf{\texttt{DyT} and \texttt{Derf} (Zero-LN):} Exact copy of the \texttt{Pre-RMSNorm} block with every \texttt{RMSNorm} (including QK-Norm and active \texttt{final\_act}) replaced by $\mathrm{DyT}(x) = \gamma\tanh(\alpha x) + \beta$ ($\alpha_{\mathrm{init}}=0.5$) \cite{zhu2025dyt} or $\mathrm{Derf}(x) = \gamma\,\mathrm{erf}(\alpha x + s) + \beta$ ($\alpha_{\mathrm{init}}=0.5, s_{\mathrm{init}}=0.0$) \cite{chen2025derf} ($984{,}709$--$985{,}738$ core params; zero norm modules verified programmatically).
+  \item \textbf{\texttt{scoRNN}-style Scaled-Cayley Orthogonal Transformer (Zero-LN):} Replaces residual identity skips with scaled Cayley orthogonal maps $W_1, W_2 = (I + A)^{-1}(I - A)D$ ($A^\top = -A$, balanced diagonal $D = \mathrm{diag}(+1_{d/2}, -1_{d/2})$ computed strictly in FP32 \cite{helfrich2018scornn}, skew parameters in the decayed AdamW group), bounded $\tanh(h)$ pre-activations, and bounded $\tanh$-gated FFN $W_{\mathrm{down}}(\tanh(W_{\mathrm{gate}} x_2)\odot\tanh(W_{\mathrm{up}} x_2))$ ($d_{\mathrm{ff}}=684$; $983{,}808$--$984{,}832$ core params, $0$ NaNs).
+\end{itemize}
+
+\paragraph{Fair Conservative Molecular Baselines ($\approx 39.2\mathrm{K}$ Neural Parameters).}
+On conservative MD, all looped baselines (\texttt{Pre-RMSNorm SCF}, $39{,}126$; \texttt{DyT SCF}, $39{,}355$; \texttt{Derf SCF}, $39{,}360$) share \texttt{MolGeometryEncoder} (\cref{eq:mol_enc}) and smooth cutoff-localized attention (\cref{eq:cutoff_attn}), $d=64, H=4, d_{\mathrm{ff}}=46$, $\texttt{res\_scale}=0.25$, and an \emph{active} \texttt{final\_norm} (\texttt{RMSNorm}/\texttt{DyT}/\texttt{Derf}) strictly before $\mathrm{MLP}_E$ (verified nonzero gradients in \cref{app:unit_tests}).
+Non-looped conservative baselines are 4-layer smooth \texttt{ConservativeEGNN} ($d_h = d_{\mathrm{msg}} = 37$, symmetrized equivariant 3D coordinate updates $\Delta\mathbf{x}_i = \sum_j 0.05\tanh(c^{\mathrm{sym}}_{ij})f_{\mathrm{cut}}(d_{ij})\hat{\mathbf{u}}_{ij}$, $39{,}480$ params \cite{satorras2021egnn}) and 4-layer smooth \texttt{ConservativeSchNet} ($d_h = d_{\mathrm{filter}} = 46$, shifted-softplus continuous-filter convolutions, $39{,}010$ params \cite{schutt2017schnet,schutt2018schnet}), matched within $\pm 0.8\%$ ($1.2\%$ total spread) alongside the 0-neural-parameter \texttt{Covalent Prior} $E_{0,\mathrm{cov}}$.
+
+\paragraph{Chronological Splits, FP64 Energy Centering, and Trajectory Metrics.}
+We evaluate on raw contiguous DFT trajectories from \texttt{MD17} \cite{chmiela2017md17} (uracil: $133{,}770$ frames, $A=12$, $\Delta t=0.5\,\mathrm{fs}$; aspirin: $211{,}762$ frames, $A=21$, $\Delta t=0.5\,\mathrm{fs}$) and \texttt{MD22} \cite{chmiela2023md22} (Ac-Ala3-NHMe: $85{,}109$ frames, $A=42$, $\Delta t=1.0\,\mathrm{fs}$; AT-AT: $20{,}001$ frames, $A=60$, $\Delta t=1.0\,\mathrm{fs}$, 4 fragments, 4 Watson--Crick H-bonds).
+Unlike frame-shuffled \texttt{rMD17} \cite{christensen2020rmd17}, contiguous trajectories allow exact central-difference DFT velocities $\mathbf{V}_t = (\mathbf{R}_{t+1}-\mathbf{R}_{t-1})/(2\Delta t)$ and direct $1.0\,\mathrm{ps}$--$5.0\,\mathrm{ps}$ ground-truth trajectory comparison; we verified trajectory contiguity directly ($a_{\cos} \in [0.9826, 0.9926]$, $F_{\cos} \in [0.9598, 0.9769]$, $0$ NaNs).
+Train ($N=500$), validation ($N=200$), and test ($N=200$) frames are drawn from strictly chronological, non-overlapping blocks separated by $\ge 2{,}000$ frames ($2{,}003$ actual; exact ranges in \cref{app:unit_tests}).
+Raw DFT energies ($-2.60\times 10^5$ to $-1.155\times 10^6\,\mathrm{kcal/mol}$) are centered in FP64 by subtracting the training-set mean at load time, eliminating FP32 catastrophic cancellation (cutting max FP32 quantization error from $0.0976\,\mathrm{kcal/mol}$ on AT-AT to $\le 3.38\times 10^{-6}\,\mathrm{kcal/mol}$).
+
+For every model and molecule, learning rates are selected strictly on validation force MAE (\texttt{seed=42}, grid $\{3\times 10^{-3}, 1\times 10^{-3}, 3\times 10^{-4}\}$, $1{,}200$ steps), followed by full training ($2{,}000$ steps, batch size $32$, AdamW weight decay $10^{-4}$, loss $0.99\,\mathcal{L}_F + 0.01\,\mathcal{L}_E$, grad clip $1.0$, non-finite step guard, trainable-only EMA $0.995$) across $n=3$ seeds $\{42, 123, 7\}$.
+Rollouts evaluate $20$ test trajectories per seed ($60$ total across $3$ seeds) at $1.0\,\mathrm{ps}$ and $5.0\,\mathrm{ps}$ using: (i)~proper-rotation ($\det R = +1$) Kabsch-aligned 3D RMSD \cite{kabsch1976solution} (verified $\le$ unaligned RMSD everywhere); (ii)~bin-width-invariant radial distribution error $h(r)\,L_1 = \sum_{b=1}^{100} \abs{p_{\mathrm{pred},b} - p_{\mathrm{true},b}}\,\Delta r$ ($\Delta r = 0.1\,\text{\AA}$ on normalized density histograms over $[0,10)\,\text{\AA}$); (iii)~late-half kinetic energy ratio $\mathrm{KE}_{\mathrm{late}} = \overline{\mathrm{KE}}_{\mathrm{pred}}/\overline{\mathrm{KE}}_{\mathrm{DFT}}$ and late-half within-trajectory temporal kinetic-energy standard-deviation ratio $\mathrm{Fluct}$ (population std, $\texttt{ddof}=0$), with a strict thermal gate ($0.75 \le \mathrm{KE}_{\mathrm{late}} \le 1.35$ and $0.65 \le \mathrm{Fluct} \le 1.50$); (iv)~shadow total-energy drift $\Delta E_{\mathrm{rel}} = \max_t \abs{E_{\mathrm{tot}}(t) - E_{\mathrm{tot}}(0)}/\mathrm{KE}(0)$ (averaged across intact trajectories) and COM drift (maximum over intact trajectories and frames); and (v)~both covalent bond integrity ($0.4 \le d_{\mathrm{bond}} \le 3.5\,\text{\AA}$) and exact Kabsch-aligned displacement ($>10\,\text{\AA}$).
+
+\paragraph{Statistical and Rounding Convention.}
+All multi-seed results report $\text{mean} \pm \text{std}$ with sample standard deviation ($\texttt{ddof}=1$, $n=3$).
+Unless noted otherwise, percentages use two decimal places on algorithmic tables and one decimal place on molecular rollout percentages; static force/energy MAEs, RMSDs, norm ratios, and thermal ratios use three decimal places; $h(r)\,L_1$ uses four decimal places; and scientific-notation quantities use two decimal places.
+
+% ==============================================================================
+% SECTION 4: MECHANISTIC PROOF OF ZERO-LN DEEP RECURRENCE
+% ==============================================================================
+\section{Mechanistic Proof of Zero-LN Deep Recurrence}
+\label{sec:mechanistic}
+
+\subsection{Erratum for Prior Version v1.1 and Archival Closure in v1.2.0}
+\label{sec:erratum}
+
+Before presenting our controlled mechanistic dissociation, we record an adversarial audit of our prior preprint version v1.1 (Version DOI \texttt{10.5281/zenodo.25415265}; Concept DOI \texttt{10.5281/zenodo.25399849}) \cite{zenodo2026v11}.
+The audit confirmed \emph{zero fabricated numbers} ($0$ discrepancies across all 9 tables and 24 multi-seed $4\mathrm{M}$ runs), \emph{zero train/test leakage} across all five benchmarks, and exact Triton-vs.-eager kernel equivalence ($32/32$ FP32/BF16 checks).
+However, it identified three P0 technical defects and one key P1 omission, all of which have already been formally corrected and closed in our published archival revision v1.2.0 (Version DOI \texttt{10.5281/zenodo.25453925}; Concept DOI \texttt{10.5281/zenodo.25399849}; licensed under \texttt{MITNC-1.0}) \cite{zenodo2026v12}:
+\begin{enumerate}
+  \item \textbf{Asymmetric Input-Injection Scaling in \texttt{Pre-RMSNorm} Baseline (P0-1).}
+  In v1.1, discrete embeddings were initialized at $\sigma = 1/\sqrt{d}$; our architecture rescaled them by $\sqrt{d}$ (\cref{eq:unit_rms}) with an orthogonal coil, whereas the \texttt{Pre-RMSNorm} baseline omitted $\sqrt{d}$ and additionally multiplied $W_u$ by $0.25$ and $\sigma(W_g h) \approx 0.5$ before Pre-RMSNorm amplified residual updates to $O(1)$.
+  By loop 16, the baseline's input-injection-to-state RMS ratio was \textbf{394$\times$--829$\times$ weaker} across the width ladder ($394\times$ at $d=256$, $591\times$ at $d=512$, $730\times$ at $d=768$, $829\times$ at $d=1024$), confounding its auxiliary-gate starvation on Strict Echo ($27.4\%$ at $4\mathrm{M}$ vs.\ $87.65\%$ at $1\mathrm{M}$) and high variance on $S_5$.
+  \item \textbf{Unmatched Causal $k=3$ Depthwise Convolution on $S_5$ (P0-2).}
+  In v1.1, \texttt{vlasov\_conv} was active on $S_5$ at $4\mathrm{M}$, $9\mathrm{M}$, and multi-task scales, whereas the $4\mathrm{M}$/$9\mathrm{M}$ \texttt{Pre-RMSNorm} baselines set \texttt{use\_causal\_conv=False} (the conv control was run only at $1\mathrm{M}$, where both models scored $0.0\%$ ID).
+  \item \textbf{Figure~1 / Eq.~(5) Curl Operator Order (P0-3) and Incomplete Coil Specification (P1-2).}
+  v1.1's architecture figure placed $\mathbf{A}_1^{\mathrm{pre}} = (\Omega \otimes J_2)\mathbf{B}^{(t)}$ upstream of $\mathcal{R}_2(\mathbf{t}_1)$ and omitted the closed-form dynamic-coil equations.
+  In code, $\mathcal{R}_2(\mathbf{t}_1)$ is applied \emph{first} and $\mathbf{A}_1^{\mathrm{pre}} = (\Omega \otimes J_2)\mathbf{B}_{\mathrm{rot}}$, corrected in v1.2.0 \cite{zenodo2026v12} and stated in \cref{eq:coil_t,eq:coil_s,eq:curl_order}.
+  \item \textbf{Adaptive-Halting Loop Count Omission (P1-1).}
+  On converged $4\mathrm{M}$--$16\mathrm{M}$ Sudoku at $\mathrm{tol}=0.02$, v1.1 noted $0.0\%$ accuracy delta vs.\ fixed $T=128$ without stating that our model used $128.0$ ID loops ($0.0\%$--$0.8\%$ halted) and $122.0$--$127.6$ OOD loops ($0.91\times$--$0.96\times$ wall-clock slowdown), whereas converged \texttt{Pre-RMSNorm} halted $99.6\%$--$100.0\%$ of boards in $50.1$--$66.6$ loops ($1.58\times$--$1.88\times$ speedup).
+\end{enumerate}
+All three P0 defects and the P1-1 adaptive-halting disclosure have already been formally corrected and closed with full $4\mathrm{M}$/$16\mathrm{M}$ fairness controls---covering scale-matched $\sqrt{d}$ \texttt{Pre-RMSNorm} on Strict Echo ($n=3$), causal-convolution parity on $4\mathrm{M}$ and $16\mathrm{M}$ $S_5$, $4\mathrm{M}$ multi-task convolution controls ($n=3$), exact code-to-equation parity, and full $1\mathrm{M}$--$16\mathrm{M}$ adaptive-halting loop counts---in our published archival revision v1.2.0 (\texttt{10.5281/zenodo.25453925}; Concept DOI \texttt{10.5281/zenodo.25399849}) \cite{zenodo2026v12}.
+Rather than duplicating that $4\mathrm{M}$--$16\mathrm{M}$ scaling suite here, this paper focuses on (i)~the unified-recipe $1\mathrm{M}$ causal double dissociation under matched initialization, matched $k=3$ convolution, and fair \texttt{DyT}/\texttt{Derf}/\texttt{scoRNN}-style controls (including pure no-$\mathrm{Cl}(1,2)$ Sudoku at $n=3$, below), and (ii)~our new conservative weight-tied looped SCF 3D molecular force fields and quantitative scope boundaries (\cref{sec:conservative_md,sec:boundaries,sec:latency}).
+
+\subsection{Causal Double Dissociation on Sudoku and Non-Abelian \texorpdfstring{$S_5$}{S5}}
+\label{sec:double_dissoc}
+
+We test every architectural primitive and fair baseline at the matched $1\mathrm{M}$-core-parameter tier ($983.8\mathrm{K}$--$990.3\mathrm{K}$ core params, $n=3$ seeds $\{42, 123, 7\}$, BF16 with FP32 geometry, AdamW weight decay $0.01$, EMA $0.995$, 1-bit ID validation selection between raw and EMA weights as detailed in \cref{app:mech_perseed}, and shared last-4-step deep supervision weights $(0.1, 0.2, 0.3, 0.4)$ on loops $[T-3, T-2, T-1, T]$) on two structurally orthogonal algorithmic benchmarks:
+\begin{itemize}
+  \item \textbf{Sudoku Constraint Propagation ($1{,}500$ steps, batch size $128$, $\mathrm{lr}=2.4\times 10^{-3}$, $T_{\mathrm{train}} \sim \mathrm{Unif}\{12,\dots,20\}$):} Synthetic $9\times 9$ boards with strict clue separation ($8{,}000$ train boards with $32$--$44$ clues; $1{,}000$ \texttt{test\_id} with $32$--$38$ clues; $1{,}000$ \texttt{ood\_hard} with $24$--$28$ clues; $500$ \texttt{ood\_extreme} with $21$--$23$ clues; distinct from external 17-clue Sudoku-Extreme; trained with a shared $0.25\times$ clue-preservation auxiliary cross-entropy), evaluated on $500$-board grids at $T \in \{16, 64, 128, 256\}$.
+  \item \textbf{Non-Abelian $S_5$ Group Composition ($5{,}000$ steps, batch size $256$, $\mathrm{lr}=3.0\times 10^{-3}$, $T_{\mathrm{train}} \sim \mathrm{Unif}\{10,\dots,16\}$, length curriculum $2\text{--}4 \to 2\text{--}8 \to 4\text{--}16$, random RoPE offsets, $0$ train/eval hash overlap):} Online prefix-product prediction over $\abs{S_5}=120$ elements with strictly causal attention and matched $k=3$ causal depthwise convolution across all models, evaluated on $1{,}000$ held-out sequences at ID $L=16$ ($T=16, 64$) and OOD $L=32, 48$ ($T=64, 128$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Matched $1{,}500$-step Sudoku ablation and fair Zero-LN baseline comparison ($1\mathrm{M}$ tier, $n=3$ seeds, $\texttt{ddof}=1$, $\mathrm{lr}=2.4\times 10^{-3}$, $T_{\mathrm{train}}\in[12,20]$). Exact board match (\%) over $500$ boards and latent norm ratio $\norm{h_{256}}/\norm{h_{16}}$ over the first $128$-sample batch slice. Legacy unscaled \texttt{DyT}/\texttt{Derf}/\texttt{scoRNN} rows are omitted from the headline comparison in favor of fair unit-RMS/\texttt{res\_scale}$=0.25$ controls (see \cref{app:mech_perseed} for full per-seed and $\mathrm{lr}=10^{-3}$ check).}
+\label{tab:sudoku_1500}
+\begin{fittable}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l r c r r r r r r r r}
+\toprule
+Model ($1\mathrm{M}$ Tier) & $P_{\mathrm{core}}$ & Zero-LN & ID $T{=}16$ & ID $T{=}64$ & ID $T{=}128$ & \textbf{ID $T{=}256$} & Hard $T{=}64$ & \textbf{Hard $T{=}256$} & Ext $T{=}256$ & $\norm{h_{256}}/\norm{h_{16}}$ \\
+\midrule
+\rowcolor{rowhl}
+\textbf{\CE{} (No $\mathrm{Cl}(1,2)$)} & 988,592 & Yes & 72.80$\pm$8.27 & \textbf{98.93$\pm$1.36} & \textbf{99.13$\pm$0.64} & \textbf{98.67$\pm$1.45} & 35.93$\pm$6.70 & \textbf{38.27$\pm$10.68} & 0.67$\pm$0.42 & \textbf{0.994$\pm$0.002} \\
+Cayley $\mathrm{SU}(2)$ Only & 983,820 & Yes & 73.33$\pm$8.81 & 95.20$\pm$2.80 & 95.47$\pm$1.67 & 95.47$\pm$0.92 & \textbf{37.73$\pm$13.54} & 37.60$\pm$14.20 & \textbf{1.47$\pm$1.22} & 1.023$\pm$0.008 \\
+\CE{} + $\mathrm{Cl}(1,2)$ & 990,300 & Yes & 62.67$\pm$12.06 & 95.20$\pm$4.61 & 92.53$\pm$6.66 & 91.20$\pm$7.41 & 11.07$\pm$4.41 & 11.07$\pm$4.81 & 0.00$\pm$0.00 & 0.998$\pm$0.003 \\
+Cayley $\mathrm{SU}(2)$ + $\mathrm{Cl}(1,2)$ & 984,812 & Yes & 20.80$\pm$6.04 & 68.80$\pm$16.78 & 57.33$\pm$23.76 & 53.47$\pm$24.02 & 1.07$\pm$1.51 & 0.93$\pm$1.29 & 0.00$\pm$0.00 & 1.048$\pm$0.038 \\
+Els\"asser Only & 985,840 & Yes & \textbf{93.33$\pm$2.72} & 67.33$\pm$39.36 & 1.07$\pm$1.85 & 0.00$\pm$0.00 & 32.80$\pm$19.87 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 1.290$\pm$0.098 \\
+$\mathrm{Cl}(1,2)$ + Ext.\ Coil Only & 986,880 & Yes & 57.60$\pm$46.41 & 40.27$\pm$51.19 & 3.47$\pm$6.00 & 0.00$\pm$0.00 & 22.93$\pm$36.31 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 3.652$\pm$1.501 \\
+\midrule
+Pre-RMSNorm & 983,872 & No & 36.13$\pm$34.21 & 23.60$\pm$36.11 & 12.40$\pm$21.48 & 3.20$\pm$5.54 & 0.53$\pm$0.92 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 14.318$\pm$1.419 \\
+DyT (Fair, Zero-LN) & 984,709 & Yes & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 17.559$\pm$0.455 \\
+Derf (Fair, Zero-LN) & 984,714 & Yes & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 17.811$\pm$0.318 \\
+scoRNN-style (Fair, Zero-LN) & 983,808 & Yes & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 9.220$\pm$1.105 \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Matched $5{,}000$-step non-Abelian $S_5$ composition with matched $k=3$ causal depthwise convolution across all models ($1\mathrm{M}$ tier, $n=3$ seeds, $\texttt{ddof}=1$, $\mathrm{lr}=3.0\times 10^{-3}$, $T_{\mathrm{train}}\in[10,16]$). Accuracy is final-token group product exact match (\texttt{acc\_final}, \%; full \texttt{seq\_em} and \texttt{acc\_all} per seed in \cref{app:mech_perseed}). Note protocol disclosure: $\norm{h_{128}}/\norm{h_{16}}$ is measured at $L=32$ for the four top plasma ablations and at $L=48$ for the four bottom fair baselines (accuracy over all $1{,}000$ eval sequences; norm ratios over the first $128$-sample batch slice; $0$ NaNs across all $24$ runs).}
+\label{tab:s5_5k}
+\begin{fittable}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l r c c r r r r r r}
+\toprule
+Model ($1\mathrm{M}$ Tier, $+k{=}3$ Conv) & $P_{\mathrm{core}}$ & Zero-LN & Grokked & ID $L16\,T16$ & ID $L16\,T64$ & OOD $L32\,T64$ & OOD $L32\,T128$ & OOD $L48\,T128$ & $\norm{h_{128}}/\norm{h_{16}}$ \\
+\midrule
+\rowcolor{rowhl}
+\textbf{\CE{} (No $\mathrm{Cl}(1,2)$)} & 988,592 & Yes & \textbf{2/3} & \textbf{67.00$\pm$56.47} & \textbf{67.23$\pm$56.75} & \textbf{52.60$\pm$46.29} & \textbf{52.07$\pm$45.87} & 1.03$\pm$0.45 & 1.035$\pm$0.031$^{\dagger}$ \\
+Els\"asser Only & 985,840 & Yes & 0/3 & 33.77$\pm$57.01 & 9.30$\pm$14.64 & 10.73$\pm$17.55 & 1.40$\pm$0.70 & 1.30$\pm$0.10 & 1.133$\pm$0.134$^{\dagger}$ \\
+Cayley $\mathrm{SU}(2)$ Only & 983,820 & Yes & 0/3 & 1.07$\pm$0.64 & 1.20$\pm$0.95 & 1.00$\pm$0.44 & 0.97$\pm$0.38 & 1.07$\pm$0.47 & 0.998$\pm$0.005$^{\dagger}$ \\
+\CE{} + $\mathrm{Cl}(1,2)$ & 990,300 & Yes & 0/3 & 1.27$\pm$0.31 & 1.20$\pm$0.17 & 1.23$\pm$0.47 & 1.33$\pm$0.35 & 0.83$\pm$0.25 & 1.002$\pm$0.004$^{\dagger}$ \\
+\midrule
+Pre-RMSNorm + Conv & 984,896 & No & 0/3 & 1.97$\pm$0.81 & 1.70$\pm$0.60 & 1.13$\pm$0.32 & 0.97$\pm$0.46 & 0.73$\pm$0.21 & 11.828$\pm$5.699$^{\ddagger}$ \\
+DyT + Conv (Fair, Zero-LN) & 985,733 & Yes & 0/3 & 0.73$\pm$0.32 & 0.77$\pm$0.31 & 0.67$\pm$0.25 & 0.80$\pm$0.26 & 1.03$\pm$0.21 & 8.920$\pm$0.323$^{\ddagger}$ \\
+Derf + Conv (Fair, Zero-LN) & 985,738 & Yes & 0/3 & 1.07$\pm$0.55 & 1.07$\pm$0.55 & 0.83$\pm$0.12 & 0.77$\pm$0.12 & 0.77$\pm$0.15 & 8.550$\pm$0.086$^{\ddagger}$ \\
+scoRNN-style + Conv (Fair) & 984,832 & Yes & 0/3 & 0.97$\pm$0.31 & 0.90$\pm$0.30 & 0.50$\pm$0.10 & 0.60$\pm$0.26 & 0.97$\pm$0.12 & 3.500$\pm$0.229$^{\ddagger}$ \\
+\bottomrule
+\multicolumn{10}{l}{\scriptsize $^{\dagger}$Norm ratio evaluated at sequence length $L=32$. $^{\ddagger}$Norm ratio evaluated at sequence length $L=48$. Grokked criterion: ID $L16\,T64 \ge 95\%$.}
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_mechanistic_recurrence.pdf}
+  \caption{Mechanistic causal double dissociation at the $1\mathrm{M}$-parameter tier ($n=3$ seeds, $\texttt{ddof}=1$). \textbf{(a)}~Sudoku ID exact match across loop depths ($T_{\mathrm{train}}=16$ marks the midpoint of $\mathrm{Unif}\{12,\dots,20\}$). \textbf{(b)}~$16\times$ depth latent norm ratio $\norm{h_{256}}/\norm{h_{16}}$. \textbf{(c)}~Non-Abelian $S_5$ all-token accuracy (\texttt{acc\_all}) under matched $k=3$ causal convolution, with individual per-seed dots. Combining Cayley $\mathrm{SU}(2)$ rotations with Els\"asser--Helicity retraction and dense Ponderomotive SwiGLU (without $\mathrm{Cl}(1,2)$) uniquely locks norms to $O(1)$ while solving both benchmarks.}
+  \label{fig:mech_dissoc}
+\end{figure}
+
+\paragraph{Causal Double Dissociation (\cref{tab:sudoku_1500,tab:s5_5k}, \cref{fig:mech_dissoc}).}
+The ablations expose a sharp functional separation between our two geometric primitives:
+\begin{itemize}
+  \item \textbf{Cayley $\mathrm{SU}(2)$ alone} locks deep norms ($\norm{h_{256}}/\norm{h_{16}} = 1.023 \pm 0.008$) and extrapolates cleanly on Sudoku ($95.47 \pm 0.92\%$ ID $T=256$, $37.60 \pm 14.20\%$ Hard $T=256$), \emph{yet completely fails $S_5$} ($0/3$ grokked, $1.20 \pm 0.95\%$ at $L=16, T=64$).
+  \item \textbf{Els\"asser coupling alone} accelerates in-distribution learning---achieving the highest Sudoku ID $T=16$ ($93.33 \pm 2.72\%$) and grokking $S_5$ on seed~42 at $L=16, T=16$ ($99.6\%$ \texttt{acc\_final}, $99.3\%$ \texttt{seq\_em})---\emph{yet collapses at extrapolated depth} ($0.00\%$ Sudoku at $T=256$; $S_5$ seed~42 drops from $99.6\%$ at $T=16$ to $26.2\%$ at $T=64$ and $2.2\%$ at $L=32, T=128$).
+  \item \textbf{Only their combination without $\mathrm{Cl}(1,2)$ wins both:} on matched $1{,}500$-step Sudoku it achieves $98.67 \pm 1.45\%$ ID $T=256$ (seeds $97.0\%, 99.6\%, 99.4\%$), $38.27 \pm 10.68\%$ Hard $T=256$ ($29.6\%, 35.0\%, 50.2\%$), and $\norm{h_{256}}/\norm{h_{16}} = 0.994 \pm 0.002$ ($0$ NaNs). On $5{,}000$-step $S_5$ it is the \emph{sole} architecture to grok: $2/3$ seeds (seeds 123 and 7) reach $100.0\%$ ID $L=16, T=64$ and extrapolate to $65.8\%$ and $89.5\%$ OOD $L=32, T=128$ (full \texttt{seq\_em} $53.9\%$ and $85.9\%$, \texttt{acc\_all} $93.4\%$ and $98.2\%$), while seed~42 does not grok within $5{,}000$ steps ($1.7\%$ ID, transparently raising the 3-seed std to $\pm 56.75\%$). At $L=48$ ($3\times$ training length), all models fail \texttt{acc\_final} ($\le 1.5\%$), though seeds 123 and 7 still preserve $68.0\%$ and $72.1\%$ prefix accuracy (\texttt{acc\_all}).
+\end{itemize}
+
+\paragraph{Failure of Pointwise Zero-LN and Orthogonal Baselines.}
+Under exact initialization parity ($\texttt{res\_scale}=0.25$, $\sqrt{d}$ embeddings, $0$ NaNs), fair \texttt{DyT}, \texttt{Derf}, and \texttt{scoRNN}-style models still suffer $8.55$--$17.81\times$ residual norm growth across $T=128\text{--}256$ ($3.50$--$9.22\times$ for \texttt{scoRNN}-style) and score $0.00\%$ board match on Sudoku (reaching $38.4\%$--$44.2\%$ blank accuracy at $T=16$; an additional $\mathrm{lr}=10^{-3}$ check on seed~42 also scored $0.00\%$, \cref{app:mech_perseed}) and $0/3$ grokking on $S_5$.
+\texttt{Pre-RMSNorm} attains $36.13 \pm 34.21\%$ ID Sudoku at $T=16$ but decays to $3.20 \pm 5.54\%$ at $T=256$ with $14.32 \pm 1.42\times$ norm drift, and fails $S_5$ even with matched $k=3$ convolution ($0/3$ grokked, $11.83\times$ norm growth).
+
+\paragraph{Decisive Negative Ablation on $\mathrm{Cl}(1,2)$.}
+Adding an indefinite-signature $\mathrm{Cl}(1,2)$ multivector FFN (\CE{} + $\mathrm{Cl}(1,2)$, $d=320, h_{\mathrm{ff}}=1600$ matched at $990.3\mathrm{K}$ core params) degrades Sudoku ID $T=256$ by $-7.47\,\mathrm{pp}$ ($91.20\%$ vs.\ $98.67\%$), cuts Sudoku Hard $T=256$ by $3.46\times$ ($11.07\%$ vs.\ $38.27\%$), and drops $S_5$ grokking from $2/3$ to $0/3$ ($1.20\%$ ID $L=16, T=64$).
+We note transparently that the $\mathrm{Cl}(1,2)$ ablation used $d=320$ at the same $\mathrm{lr}=3\times 10^{-3}$ on $S_5$, but its consistent degradation on Sudoku (at matched $\mathrm{lr}=2.4\times 10^{-3}$) and on earlier molecular direct-force ablations rules out any benefit from $\mathrm{Cl}(1,2)$.
+
+% ==============================================================================
+% SECTION 5: CONSERVATIVE LOOPED SCF POTENTIALS ON MD17 AND MD22
+% ==============================================================================
+\section{Conservative Looped SCF Potentials on \texttt{MD17} and \texttt{MD22}}
+\label{sec:conservative_md}
+
+We next transfer the pure Zero-LN \CE{} loop block (zero $\mathrm{Cl}(1,2)$, zero LayerNorm) to conservative 3D molecular force fields (\cref{sec:method_scf}), training $84$ full runs ($4$ molecules $\times$ $7$ models $\times$ $3$ seeds) plus $12$ pure-neural (\texttt{-\/-no-layer0}) ablations ($0$ NaN training steps across all $96$ runs; $4{,}834$ independent verification checks with $0$ discrepancies).
+
+\subsection{Static Force and Energy Accuracy (\texorpdfstring{$N=500$}{N=500}, \texorpdfstring{$\approx 39.2\mathrm{K}$}{39.2K} Neural Params)}
+\label{sec:static_md}
+
+\begin{table}[t]
+\centering
+\caption{Static test force MAE ($\mathrm{kcal/mol/\text{\AA}}$), test energy MAE ($\mathrm{kcal/mol}$), extrapolated $T=64$ force MAE, and $T=8 \to 64$ latent norm ratio on chronological \texttt{MD17}/\texttt{MD22} splits ($N_{\mathrm{train}}=500$, $n=3$ seeds, $\texttt{ddof}=1$, per-(molecule, arch) validation-selected LR). Bold marks best test force MAE per molecule.}
+\label{tab:cand1_static}
+\begin{fittable}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ll r r r r r r}
+\toprule
+Molecule & Model & Neural Params & Best LR & \textbf{Test Force MAE} & Test Energy MAE & $T{=}64$ Force MAE & $\norm{h_{64}}/\norm{h_8}$ \\
+\midrule
+\multirow{7}{*}{Uracil ($A{=}12$)}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}39,154 & \cellcolor{rowhl}3e-3 & \cellcolor{rowhl}\textbf{2.157$\pm$0.225} & \cellcolor{rowhl}1.039$\pm$0.579 & \cellcolor{rowhl}12.06$\pm$1.07 & \cellcolor{rowhl}\textbf{1.984$\pm$0.259} \\
+ & Pre-RMSNorm SCF & 39,126 & 3e-3 & 2.282$\pm$0.216 & 0.690$\pm$0.138 & 21.53$\pm$11.32 & 11.341$\pm$1.562 \\
+ & DyT SCF & 39,355 & 1e-3 & 4.105$\pm$0.187 & 1.214$\pm$0.138 & 71.73$\pm$5.74 & 29.696$\pm$12.272 \\
+ & Derf SCF & 39,360 & 1e-3 & 3.934$\pm$0.140 & 1.636$\pm$0.948 & 71.48$\pm$37.43 & 27.791$\pm$6.141 \\
+ & Conservative EGNN & 39,480 & 3e-3 & 3.132$\pm$0.321 & 1.108$\pm$0.283 & --- & --- \\
+ & Conservative SchNet & 39,010 & 3e-3 & 2.998$\pm$0.122 & 1.611$\pm$0.232 & --- & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0 & --- & 9.346$\pm$0.000 & 1.813$\pm$0.000 & --- & --- \\
+\midrule
+\multirow{7}{*}{Aspirin ($A{=}21$)}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}39,154 & \cellcolor{rowhl}3e-3 & \cellcolor{rowhl}\textbf{2.679$\pm$0.081} & \cellcolor{rowhl}1.754$\pm$0.292 & \cellcolor{rowhl}15.93$\pm$7.70 & \cellcolor{rowhl}\textbf{1.583$\pm$0.374} \\
+ & Pre-RMSNorm SCF & 39,126 & 3e-3 & 3.037$\pm$0.103 & 2.229$\pm$0.417 & 13.02$\pm$7.17 & 9.340$\pm$1.753 \\
+ & DyT SCF & 39,355 & 3e-3 & 2.775$\pm$0.090 & 1.574$\pm$0.162 & 130.46$\pm$51.26 & 9.472$\pm$0.939 \\
+ & Derf SCF & 39,360 & 3e-3 & 4.694$\pm$3.331 & 2.068$\pm$0.513 & 43.06$\pm$36.38 & 10.383$\pm$1.592 \\
+ & Conservative EGNN & 39,480 & 3e-3 & 4.157$\pm$0.310 & 3.576$\pm$0.778 & --- & --- \\
+ & Conservative SchNet & 39,010 & 3e-3 & 4.139$\pm$0.176 & 2.469$\pm$0.326 & --- & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0 & --- & 8.541$\pm$0.000 & 2.654$\pm$0.000 & --- & --- \\
+\midrule
+\multirow{7}{*}{Ac-Ala3-NHMe ($A{=}42$)}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}39,154 & \cellcolor{rowhl}3e-3 & \cellcolor{rowhl}3.202$\pm$0.519 & \cellcolor{rowhl}2.683$\pm$0.514 & \cellcolor{rowhl}99.16$\pm$64.08 & \cellcolor{rowhl}\textbf{1.078$\pm$0.120} \\
+ & Pre-RMSNorm SCF & 39,126 & 3e-3 & 4.110$\pm$0.986 & 3.386$\pm$0.741 & 14.58$\pm$9.12 & 8.564$\pm$4.466 \\
+ & DyT SCF & 39,355 & 3e-3 & 3.240$\pm$0.020 & 2.627$\pm$0.151 & 137.68$\pm$8.79 & 9.914$\pm$0.659 \\
+ & Derf SCF & 39,360 & 3e-3 & \textbf{3.048$\pm$0.125} & 2.582$\pm$0.132 & 162.75$\pm$13.34 & 9.874$\pm$0.590 \\
+ & Conservative EGNN & 39,480 & 3e-3 & 4.316$\pm$0.290 & 3.791$\pm$0.651 & --- & --- \\
+ & Conservative SchNet & 39,010 & 3e-3 & 4.494$\pm$0.083 & 4.144$\pm$0.078 & --- & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0 & --- & 8.113$\pm$0.000 & 4.063$\pm$0.000 & --- & --- \\
+\midrule
+\multirow{7}{*}{AT-AT ($A{=}60$)}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}39,154 & \cellcolor{rowhl}3e-3 & \cellcolor{rowhl}\textbf{4.763$\pm$0.400} & \cellcolor{rowhl}11.155$\pm$3.419 & \cellcolor{rowhl}12.61$\pm$2.76 & \cellcolor{rowhl}\textbf{1.337$\pm$0.110} \\
+ & Pre-RMSNorm SCF & 39,126 & 3e-3 & 6.793$\pm$0.521 & 10.266$\pm$4.346 & 18.23$\pm$10.43 & 11.459$\pm$0.421 \\
+ & DyT SCF & 39,355 & 3e-3 & 5.432$\pm$0.219 & 8.165$\pm$3.580 & 71.32$\pm$30.71 & 10.437$\pm$1.413 \\
+ & Derf SCF & 39,360 & 3e-3 & 5.340$\pm$0.431 & 9.518$\pm$4.003 & 90.25$\pm$25.85 & 9.933$\pm$0.304 \\
+ & Conservative EGNN & 39,480 & 3e-3 & 5.674$\pm$0.334 & 10.865$\pm$5.018 & --- & --- \\
+ & Conservative SchNet & 39,010 & 3e-3 & 6.571$\pm$0.263 & 14.753$\pm$6.369 & --- & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0 & --- & 9.315$\pm$0.000 & 10.602$\pm$0.000 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\Cref{tab:cand1_static} shows that \CE{} SCF beats parameter-matched \texttt{Conservative EGNN}, \texttt{Conservative SchNet}, and \texttt{Pre-RMSNorm SCF} on test force MAE across \emph{all four molecules}: it ranks \#1 overall on uracil ($2.157 \pm 0.225$ vs.\ $2.282$--$4.105$), aspirin ($2.679 \pm 0.081$ vs.\ $2.775$--$4.694$), and AT-AT ($4.763 \pm 0.400$ vs.\ $5.340$--$6.793$), and ranks \#2 on Ac-Ala3-NHMe ($3.202 \pm 0.519$, within $1\sigma$ of \texttt{Derf SCF} at $3.048 \pm 0.125$, and $26\%$--$29\%$ lower error than \texttt{EGNN} at $4.316$ and \texttt{SchNet} at $4.494$).
+When unrolled zero-shot from $T=8$ to $T=64$, \CE{} SCF locks hidden norms to $1.078$--$1.984\times$ across all four molecules, whereas \texttt{Pre-RMSNorm SCF} ($8.56$--$11.46\times$), \texttt{DyT SCF} ($9.47$--$29.70\times$), and \texttt{Derf SCF} ($9.87$--$27.79\times$) grow by an order of magnitude.
+We analyze the high $T=64$ force MAE under single-depth $T=8$ training separately as Scope Boundary~(a) in \cref{sec:boundaries}.
+
+\subsection{Symplectic FP64 NVE Rollouts (\texorpdfstring{$1.0\,\mathrm{ps}$}{1.0 ps} and \texorpdfstring{$5.0\,\mathrm{ps}$}{5.0 ps}) and Pure-Neural Ablation}
+\label{sec:rollouts_5ps}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_conservative_scf_md.pdf}
+  \caption{Conservative weight-tied looped SCF potentials on \texttt{MD17} and \texttt{MD22} ($\approx 39.2\mathrm{K}$ neural params, $N=500$, FP64 Velocity Verlet). \CE{} SCF achieves the lowest force MAE on $3/4$ molecules (beating \texttt{EGNN}, \texttt{SchNet}, and \texttt{Pre-RMSNorm} on $4/4$), preserves symplectic NVE conservation with $0.0\%$ explosion at $1.0\,\mathrm{ps}$, wins complex-molecule structural/$h(r)$ accuracy, and is the sole $0.0\%$-rupture pure-neural survivor at $5.0\,\mathrm{ps}$ on uracil.}
+  \label{fig:cons_md}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Symplectic FP64 NVE rollouts at $1.0\,\mathrm{ps}$ ($T=8$ looped / $T=1$ non-looped, $20$ trajectories/seed $\times 3$ seeds $= 60$ trajectories/model, $\texttt{ddof}=1$). Strict thermal gate requires $0.75 \le \mathrm{KE}_{\mathrm{late}} \le 1.35$ and $0.65 \le \mathrm{Fluct} \le 1.50$.}
+\label{tab:cand1_1ps}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{ll r r r r r c r r r}
+\toprule
+Molecule & Model & Expl\% (Intact) & Kabsch (\AA) & $h(r)\;L_1$ & $\mathrm{KE}_{\mathrm{late}}$ & Fluct & Therm & $\Delta E_{\mathrm{rel}}$ & COM Drift (\AA) & WC MAE (\AA) \\
+\midrule
+\multirow{7}{*}{Uracil}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}0.0$\pm$0.0 (60/60) & \cellcolor{rowhl}0.219$\pm$0.005 & \cellcolor{rowhl}0.0263$\pm$0.0020 & \cellcolor{rowhl}1.044$\pm$0.004 & \cellcolor{rowhl}0.762$\pm$0.012 & \cellcolor{rowhl}3/3 & \cellcolor{rowhl}6.41e-3$\pm$1.05e-4 & \cellcolor{rowhl}1.41e-14$\pm$2.21e-15 & \cellcolor{rowhl}--- \\
+ & Pre-RMSNorm SCF & 0.0$\pm$0.0 (60/60) & 0.213$\pm$0.002 & 0.0257$\pm$0.0048 & 1.062$\pm$0.003 & 0.767$\pm$0.005 & 3/3 & 6.26e-3$\pm$2.19e-4 & 1.40e-14$\pm$3.43e-15 & --- \\
+ & DyT SCF & 0.0$\pm$0.0 (60/60) & 0.228$\pm$0.009 & 0.0347$\pm$0.0031 & 1.068$\pm$0.008 & 0.763$\pm$0.016 & 3/3 & 6.07e-3$\pm$9.60e-5 & 1.61e-14$\pm$8.71e-16 & --- \\
+ & Derf SCF & 0.0$\pm$0.0 (60/60) & 0.230$\pm$0.006 & 0.0339$\pm$0.0037 & 1.062$\pm$0.009 & 0.770$\pm$0.010 & 3/3 & 5.95e-3$\pm$2.32e-4 & 1.29e-14$\pm$9.95e-16 & --- \\
+ & Conservative EGNN & 0.0$\pm$0.0 (60/60) & 0.214$\pm$0.002 & \textbf{0.0256$\pm$0.0020} & 1.077$\pm$0.003 & 0.775$\pm$0.005 & 3/3 & 6.58e-3$\pm$3.94e-4 & 1.45e-14$\pm$1.48e-15 & --- \\
+ & Conservative SchNet & 0.0$\pm$0.0 (60/60) & \textbf{0.213$\pm$0.013} & 0.0303$\pm$0.0031 & 1.059$\pm$0.004 & 0.771$\pm$0.023 & 3/3 & 6.44e-3$\pm$1.12e-4 & 1.41e-14$\pm$2.60e-15 & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.0$\pm$0.0 (60/60) & 0.527$\pm$0.000 & 0.1784$\pm$0.0000 & 1.006$\pm$0.000 & 0.716$\pm$0.000 & 3/3 & 4.09e-3$\pm$0.00e+0 & 1.68e-14$\pm$0.00e+0 & --- \\
+\midrule
+\multirow{7}{*}{Aspirin}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}0.0$\pm$0.0 (60/60) & \cellcolor{rowhl}0.785$\pm$0.016 & \cellcolor{rowhl}0.0382$\pm$0.0025 & \cellcolor{rowhl}1.122$\pm$0.159 & \cellcolor{rowhl}0.858$\pm$0.206 & \cellcolor{rowhl}3/3 & \cellcolor{rowhl}4.23e-3$\pm$3.76e-4 & \cellcolor{rowhl}1.32e-14$\pm$3.25e-15 & \cellcolor{rowhl}--- \\
+ & Pre-RMSNorm SCF & 0.0$\pm$0.0 (60/60) & 0.795$\pm$0.040 & 0.0459$\pm$0.0078 & 1.042$\pm$0.037 & 0.750$\pm$0.027 & 3/3 & 4.15e-3$\pm$1.49e-4 & 1.08e-14$\pm$3.55e-15 & --- \\
+ & DyT SCF & 0.0$\pm$0.0 (60/60) & \textbf{0.703$\pm$0.089} & \textbf{0.0288$\pm$0.0055} & 1.024$\pm$0.023 & 0.746$\pm$0.015 & 3/3 & 3.98e-3$\pm$6.70e-5 & 9.56e-15$\pm$1.90e-15 & --- \\
+ & Derf SCF & 0.0$\pm$0.0 (60/60) & 0.854$\pm$0.287 & 0.0664$\pm$0.0608 & 0.973$\pm$0.065 & 0.699$\pm$0.063 & 2/3 & 3.57e-3$\pm$6.23e-4 & 9.74e-15$\pm$5.85e-16 & --- \\
+ & Conservative EGNN & 1.7$\pm$2.9 (59/60) & 0.967$\pm$0.005 & 0.0736$\pm$0.0085 & 1.168$\pm$0.022 & 0.870$\pm$0.031 & 3/3 & 4.43e-3$\pm$1.19e-3 & 1.18e-14$\pm$2.52e-15 & --- \\
+ & Conservative SchNet & 0.0$\pm$0.0 (60/60) & 0.918$\pm$0.032 & 0.0660$\pm$0.0083 & 1.061$\pm$0.012 & 0.759$\pm$0.028 & 3/3 & 4.35e-3$\pm$3.51e-4 & 1.08e-14$\pm$1.94e-15 & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.0$\pm$0.0 (60/60) & 1.178$\pm$0.000 & 0.1365$\pm$0.0000 & 0.898$\pm$0.000 & 0.627$\pm$0.000 & 0/3 & 2.85e-3$\pm$0.00e+0 & 8.84e-15$\pm$0.00e+0 & --- \\
+\midrule
+\multirow{7}{*}{Ac-Ala3}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}0.0$\pm$0.0 (60/60) & \cellcolor{rowhl}\textbf{1.529$\pm$0.153} & \cellcolor{rowhl}\textbf{0.1006$\pm$0.0133} & \cellcolor{rowhl}1.306$\pm$0.215 & \cellcolor{rowhl}1.123$\pm$0.233 & \cellcolor{rowhl}2/3 & \cellcolor{rowhl}1.56e-2$\pm$2.42e-4 & \cellcolor{rowhl}7.36e-15$\pm$7.14e-16 & \cellcolor{rowhl}--- \\
+ & Pre-RMSNorm SCF & 0.0$\pm$0.0 (60/60) & 1.708$\pm$0.198 & 0.1413$\pm$0.0396 & 1.376$\pm$0.254 & 1.290$\pm$0.528 & 2/3 & 4.13e-1$\pm$6.82e-1 & 8.06e-15$\pm$1.26e-15 & --- \\
+ & DyT SCF & 0.0$\pm$0.0 (60/60) & 1.620$\pm$0.075 & 0.1409$\pm$0.0051 & 1.355$\pm$0.422 & 1.146$\pm$0.533 & 2/3 & 1.86e-2$\pm$4.90e-3 & 7.11e-15$\pm$1.01e-15 & --- \\
+ & Derf SCF & 0.0$\pm$0.0 (60/60) & 1.665$\pm$0.111 & 0.1279$\pm$0.0187 & 1.339$\pm$0.188 & 1.223$\pm$0.391 & 1/3 & 1.68e-2$\pm$1.79e-3 & 6.95e-15$\pm$1.38e-15 & --- \\
+ & Conservative EGNN & 0.0$\pm$0.0 (60/60) & 1.724$\pm$0.061 & 0.1481$\pm$0.0308 & 1.221$\pm$0.017 & 0.941$\pm$0.015 & 3/3 & 1.57e-2$\pm$1.14e-3 & 5.96e-15$\pm$1.22e-15 & --- \\
+ & Conservative SchNet & 28.3$\pm$27.5 (43/60) & 1.952$\pm$0.028 & 0.1525$\pm$0.0115 & 2.023$\pm$0.653 & 7.375$\pm$9.355 & 0/3 & 4.46e-1$\pm$6.64e-1 & 7.05e-15$\pm$2.16e-16 & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.0$\pm$0.0 (60/60) & 1.620$\pm$0.000 & 0.1754$\pm$0.0000 & 0.924$\pm$0.000 & 0.676$\pm$0.000 & 3/3 & 1.27e-2$\pm$0.00e+0 & 5.66e-15$\pm$0.00e+0 & --- \\
+\midrule
+\multirow{7}{*}{AT-AT}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}0.0$\pm$0.0 (60/60) & \cellcolor{rowhl}1.324$\pm$0.096 & \cellcolor{rowhl}\textbf{0.0453$\pm$0.0030} & \cellcolor{rowhl}1.014$\pm$0.030 & \cellcolor{rowhl}0.789$\pm$0.021 & \cellcolor{rowhl}3/3 & \cellcolor{rowhl}9.43e-3$\pm$4.08e-4 & \cellcolor{rowhl}6.62e-15$\pm$2.09e-15 & \cellcolor{rowhl}1.041$\pm$0.116 \\
+ & Pre-RMSNorm SCF & 0.0$\pm$0.0 (60/60) & 1.758$\pm$0.126 & 0.0678$\pm$0.0063 & 1.131$\pm$0.085 & 0.934$\pm$0.166 & 3/3 & 1.02e-2$\pm$1.81e-3 & 6.44e-15$\pm$6.09e-16 & 2.126$\pm$0.118 \\
+ & DyT SCF & 0.0$\pm$0.0 (60/60) & 1.282$\pm$0.276 & 0.0499$\pm$0.0045 & 1.032$\pm$0.012 & 0.814$\pm$0.012 & 3/3 & 8.46e-3$\pm$5.06e-4 & 6.76e-15$\pm$3.28e-16 & 0.940$\pm$0.792 \\
+ & Derf SCF & 0.0$\pm$0.0 (60/60) & \textbf{1.245$\pm$0.202} & 0.0519$\pm$0.0099 & 1.042$\pm$0.030 & 0.839$\pm$0.056 & 3/3 & 8.52e-3$\pm$4.92e-4 & 7.14e-15$\pm$5.72e-16 & \textbf{0.698$\pm$0.220} \\
+ & Conservative EGNN & 3.3$\pm$2.9 (58/60) & 1.852$\pm$0.095 & 0.0753$\pm$0.0060 & 1.123$\pm$0.049 & 0.909$\pm$0.106 & 3/3 & 8.87e-3$\pm$8.37e-5 & 6.65e-15$\pm$1.92e-16 & 1.915$\pm$0.321 \\
+ & Conservative SchNet & 23.3$\pm$27.5 (46/60) & 2.120$\pm$0.104 & 0.0824$\pm$0.0046 & 1.513$\pm$0.206 & 1.866$\pm$1.301 & 1/3 & 6.08e-1$\pm$1.03e+0 & 5.95e-15$\pm$3.05e-16 & 2.814$\pm$0.367 \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 15.0$\pm$0.0 (51/60) & 1.900$\pm$0.000 & 0.0701$\pm$0.0000 & 0.893$\pm$0.000 & 0.681$\pm$0.000 & 3/3 & 6.41e-3$\pm$0.00e+0 & 5.77e-15$\pm$0.00e+0 & 2.741$\pm$0.000 \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\paragraph{1.0\,ps Symplectic NVE Performance (\cref{tab:cand1_1ps}, \cref{fig:cons_md}).}
+Across all four molecules, \CE{} SCF achieves $0.0\%$ explosion ($240/240$ trajectories intact), FP64 COM drift $6.62\times 10^{-15}$--$1.41\times 10^{-14}\,\text{\AA}$, shadow total-energy conservation $\Delta E_{\mathrm{rel}} = 4.23\times 10^{-3}$--$1.56\times 10^{-2}$, and $\mathrm{KE}_{\mathrm{late}} = 1.014$--$1.306$ ($11/12$ seeds pass the strict thermal gate; the single miss is one seed on Ac-Ala3-NHMe where $\mathrm{KE}_{\mathrm{late}} = 1.306 \pm 0.215$).
+On the two complex \texttt{MD22} systems, \CE{} SCF wins \#1 on Ac-Ala3-NHMe Kabsch RMSD ($1.529 \pm 0.153\,\text{\AA}$) and $h(r)\,L_1$ ($0.1006 \pm 0.0133$, $32\%$ lower than \texttt{EGNN} $0.1481$ and $29\%$ lower than \texttt{Pre-RMSNorm} $0.1413$), and wins \#1 on AT-AT $h(r)\,L_1$ ($0.0453 \pm 0.0030$ vs.\ \texttt{EGNN} $0.0753$, \texttt{SchNet} $0.0824$, \texttt{Pre-RMSNorm} $0.0678$).
+Meanwhile, \texttt{Conservative SchNet} ruptures $28.3\%$ of Ac-Ala3-NHMe and $23.3\%$ of AT-AT trajectories, and \texttt{Conservative EGNN} ruptures $1.7\%$ on aspirin and $3.3\%$ on AT-AT.
+Honest non-wins at $1.0\,\mathrm{ps}$: on aspirin, \texttt{DyT SCF} attains lower Kabsch RMSD ($0.703$ vs.\ $0.785\,\text{\AA}$) and $h(r)\,L_1$ ($0.0288$ vs.\ $0.0382$); on AT-AT, \texttt{Derf SCF} ($0.698 \pm 0.220\,\text{\AA}$) and \texttt{DyT SCF} ($0.940 \pm 0.792\,\text{\AA}$) achieve lower mean Watson--Crick H-bond MAE than \CE{} SCF ($1.041 \pm 0.116\,\text{\AA}$), though \CE{} SCF has the lowest cross-seed variance ($\pm 0.116\,\text{\AA}$) and improves H-bond MAE by $\mathbf{1.84\times}$ over \texttt{EGNN} ($1.915\,\text{\AA}$), $\mathbf{2.04\times}$ over \texttt{Pre-RMSNorm} ($2.126\,\text{\AA}$), and $\mathbf{2.70\times}$ over \texttt{SchNet} ($2.814\,\text{\AA}$).
+All $7/7$ models fail the strict 5-criterion AT-AT Watson--Crick gate ($0/3$ seeds at $N=500$), which conjunctively requires $0\%$ explosion, per-bond trajectory-mean error $\abs{\overline{d}_{\mathrm{pred},b} - \overline{d}_{\mathrm{DFT},b}} < 0.30\,\text{\AA}$ across all four canonical WC H-bonds, intact-frame fraction ratio $\ge 0.85$ in $[1.5, 2.5]\,\text{\AA}$ across all four H-bonds, max within-base-pair monomer COM separation MAE $< 0.50\,\text{\AA}$, and passing the thermal gate (whereas \texttt{WC MAE} in \cref{tab:cand1_1ps,tab:cand1_5ps} reports the 4-bond mean instantaneous distance MAE $\frac{1}{4}\sum_{b=1}^4 \overline{\abs{d_{\mathrm{pred},b}(t) - d_{\mathrm{DFT},b}(t)}}$).
+
+\paragraph{Methodological Correction: Non-Kabsch Rigid-Body Rotation Artifact at 5.0\,ps.}
+Over $5.0\,\mathrm{ps}$, a naive lab-frame explosion check $\max_t \norm{\mathbf{R}_c(t) - \mathbf{R}_c(0)}_2 > 10.0\,\text{\AA}$ (without $SO(3)$ rotational alignment) falsely flags rigid-body molecular tumbling as catastrophic explosion: on \emph{exact DFT ground truth} ($n=20$ test trajectories), this unaligned check marks $\mathbf{55.0\%}$ of Ac-Ala3-NHMe trajectories (max unaligned displacement $11.59\,\text{\AA}$ vs.\ $7.11\,\text{\AA}$ Kabsch-aligned) and $\mathbf{65.0\%}$ of AT-AT trajectories ($11.89\,\text{\AA}$ vs.\ $8.56\,\text{\AA}$ Kabsch-aligned, $2.47\,\text{\AA}$ intra-fragment Kabsch) as ``exploded,'' even with $0.0\%$ bond rupture!
+Exact proper-rotation Kabsch alignment restores DFT ground truth to $\mathbf{0.0\%}$ explosion across all four molecules (\cref{tab:cand1_5ps}, top block).
+
+\begin{table}[t]
+\centering
+\caption{Kabsch-corrected $5.0\,\mathrm{ps}$ NVE rollout recomputation directly from raw \texttt{seed=42} \texttt{.npz} trajectories ($20$ trajectories/model; bond-intact subset). Top block proves the legacy non-Kabsch $>10\,\text{\AA}$ metric falsely flags exact DFT ground truth as $55\%$--$65\%$ exploded. Exact live FP64 Verlet COM drift from raw \texttt{seed=42} JSONs is $9.55\times 10^{-14}$--$2.35\times 10^{-13}\,\text{\AA}$ on uracil/aspirin and $1.82\times 10^{-14}$--$7.10\times 10^{-14}\,\text{\AA}$ on Ac-Ala3/AT-AT (full 3-seed $5.0\,\mathrm{ps}$ JSON stats in \cref{app:cand1_full}).}
+\label{tab:cand1_5ps}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{ll r r r r r r r r r r r}
+\toprule
+Molecule & Model & Bond Rup\% & Legacy\% & \textbf{Kabsch $>10$\AA\%} & Intra-Frag\% & Intact & Kabsch (\AA) & $h(r)\;L_1$ & $\mathrm{KE}_{\mathrm{late}}$ & Fluct & $\Delta E_{\mathrm{rel}}$ & WC (\AA) \\
+\midrule
+\multicolumn{13}{l}{\textit{Proof on Exact DFT Ground Truth $\mathbf{R}_{\mathrm{true}}$ ($5.0\,\mathrm{ps}$, $20$ test trajectories):}} \\
+Uracil / Aspirin & DFT Ground Truth & 0.0 / 0.0 & 0.0 / 0.0 & \textbf{0.0 / 0.0} & 0.0 / 0.0 & 20/20 & 0.000 & 0.0000 & 1.000 & 1.000 & --- & 0.000 \\
+Ac-Ala3 / AT-AT & DFT Ground Truth & 0.0 / 0.0 & \textbf{55.0 / 65.0} & \textbf{0.0 / 0.0} & 0.0 / 0.0 & 20/20 & 0.000 & 0.0000 & 1.000 & 1.000 & --- & 0.000 \\
+\midrule
+\multirow{7}{*}{Uracil}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}20/20 & \cellcolor{rowhl}0.240 & \cellcolor{rowhl}0.0215 & \cellcolor{rowhl}1.048 & \cellcolor{rowhl}0.751 & \cellcolor{rowhl}7.18e-3 & \cellcolor{rowhl}--- \\
+ & Pre-RMSNorm SCF & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 0.235 & 0.0310 & 1.061 & 0.765 & 6.79e-3 & --- \\
+ & DyT SCF & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 0.237 & 0.0283 & 1.076 & 0.758 & 5.97e-3 & --- \\
+ & Derf SCF & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 0.240 & 0.0265 & 1.073 & 0.756 & 6.38e-3 & --- \\
+ & Conservative EGNN & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & \textbf{0.226} & \textbf{0.0210} & 1.073 & 0.763 & 7.67e-3 & --- \\
+ & Conservative SchNet & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 0.241 & 0.0277 & 1.056 & 0.771 & 7.10e-3 & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 0.533 & 0.1794 & 1.002 & 0.706 & 4.28e-3 & --- \\
+\midrule
+\multirow{7}{*}{Aspirin}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}20/20 & \cellcolor{rowhl}1.088 & \cellcolor{rowhl}0.0871 & \cellcolor{rowhl}1.594 & \cellcolor{rowhl}1.144 & \cellcolor{rowhl}8.10e-3 & \cellcolor{rowhl}--- \\
+ & Pre-RMSNorm SCF & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 1.090 & 0.0797 & 1.093 & 0.795 & 4.76e-3 & --- \\
+ & DyT SCF & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 0.871 & 0.0267 & 1.014 & 0.724 & 4.37e-3 & --- \\
+ & Derf SCF & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & \textbf{0.862} & \textbf{0.0248} & 1.007 & 0.724 & 4.13e-3 & --- \\
+ & Conservative EGNN & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 1.160 & 0.0852 & 1.435 & 1.133 & 1.14e-2 & --- \\
+ & Conservative SchNet & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 1.003 & 0.0719 & 1.130 & 0.854 & 5.77e-3 & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.0 & 0.0 & 0.0 & 0.0 & 20/20 & 1.375 & 0.1506 & 0.897 & 0.606 & 3.12e-3 & --- \\
+\midrule
+\multirow{7}{*}{Ac-Ala3}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}75.0 & \cellcolor{rowhl}\textbf{0.0} & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}20/20 & \cellcolor{rowhl}2.456 & \cellcolor{rowhl}0.1672 & \cellcolor{rowhl}1.434 & \cellcolor{rowhl}1.205 & \cellcolor{rowhl}1.91e-2 & \cellcolor{rowhl}--- \\
+ & Pre-RMSNorm SCF & 0.0 & 75.0 & \textbf{0.0} & 0.0 & 20/20 & \textbf{2.360} & \textbf{0.1205} & 1.359 & 1.302 & 1.87e-2 & --- \\
+ & DyT SCF & 0.0 & 90.0 & \textbf{0.0} & 0.0 & 20/20 & 2.393 & 0.2003 & 1.104 & 0.859 & 1.69e-2 & --- \\
+ & Derf SCF & 0.0 & 90.0 & \textbf{0.0} & 0.0 & 20/20 & 2.498 & 0.2049 & 1.141 & 0.867 & 1.59e-2 & --- \\
+ & Conservative EGNN & 0.0 & 50.0 & \textbf{0.0} & 0.0 & 20/20 & 2.741 & 0.2334 & 1.492 & 1.349 & 2.27e-2 & --- \\
+ & Conservative SchNet & \textbf{90.0} & 90.0 & \textbf{90.0} & 90.0 & 2/20 & 2.831 & 0.1870 & 1.386 & 1.092 & 1.66e-2 & --- \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.0 & 75.0 & \textbf{0.0} & 0.0 & 20/20 & 2.630 & 0.2468 & 0.931 & 0.676 & 1.31e-2 & --- \\
+\midrule
+\multirow{7}{*}{AT-AT}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}100.0 & \cellcolor{rowhl}90.0 & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}20/20 & \cellcolor{rowhl}4.028 & \cellcolor{rowhl}0.1890 & \cellcolor{rowhl}1.238 & \cellcolor{rowhl}1.260 & \cellcolor{rowhl}1.45e-2 & \cellcolor{rowhl}3.770 \\
+ & Pre-RMSNorm SCF & 0.0 & 100.0 & 100.0 & 0.0 & 20/20 & 6.358 & 0.2701 & 1.201 & 1.002 & 1.30e-1 & 8.446 \\
+ & DyT SCF & 0.0 & 100.0 & \textbf{65.0} & 0.0 & 20/20 & \textbf{3.275} & 0.1668 & 1.111 & 0.914 & 1.38e-2 & \textbf{2.544} \\
+ & Derf SCF & 0.0 & 95.0 & 85.0 & 0.0 & 20/20 & 3.946 & \textbf{0.1661} & 1.153 & 0.919 & 1.08e-2 & 2.792 \\
+ & Conservative EGNN & 0.0 & 95.0 & 80.0 & 0.0 & 20/20 & 5.916 & 0.2095 & 1.227 & 1.250 & 2.01e-2 & 8.107 \\
+ & Conservative SchNet & 0.0 & 100.0 & 90.0 & 0.0 & 20/20 & 6.855 & 0.3491 & 1.505 & 1.136 & 1.35e-2 & 7.952 \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.0 & 100.0 & 100.0 & 0.0 & 20/20 & 7.247 & 0.2941 & 0.909 & 0.626 & 6.49e-3 & 13.044 \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+Recomputing all $44$ main $5.0\,\mathrm{ps}$ \texttt{seed=42} \texttt{.npz} trajectories under exact Kabsch alignment (\cref{tab:cand1_5ps}) yields two clear physical findings:
+\begin{itemize}
+  \item \textbf{Ac-Ala3-NHMe $5.0\,\mathrm{ps}$:} Six of seven models (including \CE{} SCF) achieve $\mathbf{0.0\%}$ covalent bond rupture and $\mathbf{0.0\%}$ Kabsch explosion ($20/20$ intact); \emph{only} \texttt{Conservative SchNet} genuinely fails ($90.0\%$ bond rupture, $2/20$ intact).
+  \item \textbf{AT-AT $5.0\,\mathrm{ps}$:} All $7/7$ models achieve $0.0\%$ covalent bond rupture and $0.0\%$ intra-fragment Kabsch explosion---every nucleobase remains chemically intact---yet whole-dimer Kabsch displacement exceeds $10\,\text{\AA}$ on $65\%$--$100\%$ of trajectories because non-covalently bound Watson--Crick base pairs physically dissociate over $5.0\,\mathrm{ps}$ when trained on $N=500$ frames. On the $20/20$ bond-intact set, Zero-LN looped SCF models (\texttt{DyT} $2.544\,\text{\AA}$, \texttt{Derf} $2.792\,\text{\AA}$, \CE{} $3.770\,\text{\AA}$) keep the dimer $2.1$--$3.3\times$ tighter than \texttt{SchNet} ($7.952\,\text{\AA}$), \texttt{EGNN} ($8.107\,\text{\AA}$), and \texttt{Pre-RMSNorm} ($8.446\,\text{\AA}$, whose shadow energy degrades to $\Delta E_{\mathrm{rel}} = 0.130$), and $3.5$--$5.1\times$ tighter than $E_{0,\mathrm{cov}}$ ($13.044\,\text{\AA}$).
+  \item \textbf{Thermal nuance on $5.0\,\mathrm{ps}$ aspirin:} Over 3 seeds on aspirin $5.0\,\mathrm{ps}$, \CE{} SCF has $\mathrm{KE}_{\mathrm{late}} = 1.300 \pm 0.270$ ($2/3$ thermal pass; \texttt{seed=42} $\mathrm{KE}_{\mathrm{late}} = 1.594$ with $\Delta E_{\mathrm{rel}} = 8.10\times 10^{-3}$). Because total energy $E_{\mathrm{pot}} + \mathrm{KE}$ is conserved to $0.81\%$, elevated $\mathrm{KE}_{\mathrm{late}}$ reflects conformational relaxation into a slightly deeper learned PES minimum rather than non-conservative energy injection; \texttt{DyT SCF} ($\mathrm{KE}_{\mathrm{late}} = 1.031 \pm 0.024$) and \texttt{Pre-RMSNorm SCF} ($1.046 \pm 0.041$) maintain closer $5.0\,\mathrm{ps}$ aspirin kinetic balance (\cref{app:cand1_full}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Pure-neural ablation (\texttt{-\/-no-layer0}, $E_{0,\mathrm{cov}} \equiv 0$, \texttt{seed=42}, $N=500$, per-(molecule, arch) validation-selected LR). \CE{} SCF achieves \#1 force MAE on both molecules and is the sole $0.0\%$-rupture survivor over $5.0\,\mathrm{ps}$ on uracil, whereas all six pure-neural models suffer high bond rupture on flexible aspirin without $E_{0,\mathrm{cov}}$.}
+\label{tab:no_layer0}
+\begin{fittable}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{ll r r r r r r r r r}
+\toprule
+Molecule & Model (Pure Neural) & LR & $T8/T1$ F-MAE & $T64$ F-MAE & $\norm{h_{64}}/\norm{h_8}$ & $1.0\,\mathrm{ps}$ Expl\% & \textbf{$5.0\,\mathrm{ps}$ Rup\%} & $5.0\,\mathrm{ps}$ $\mathrm{KE}_{\mathrm{late}}$ & $5.0\,\mathrm{ps}$ $\Delta E_{\mathrm{rel}}$ & $5.0\,\mathrm{ps}$ Kab (\AA) \\
+\midrule
+\multirow{6}{*}{Uracil}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}3e-3 & \cellcolor{rowhl}\textbf{2.323} & \cellcolor{rowhl}21.20 & \cellcolor{rowhl}\textbf{3.336} & \cellcolor{rowhl}0.0 & \cellcolor{rowhl}\textbf{0.0} & \cellcolor{rowhl}1.048 & \cellcolor{rowhl}7.40e-3 & \cellcolor{rowhl}0.243 \\
+ & Pre-RMSNorm SCF & 3e-3 & 2.955 & 19.28 & 7.918 & 10.0 & 20.0 & 0.995 & 8.16e-3 & 0.242 \\
+ & DyT SCF & 3e-3 & 2.566 & 41.52 & 18.550 & 0.0 & 10.0 & 1.011 & 7.85e-3 & 0.248 \\
+ & Derf SCF & 1e-3 & 5.668 & 21.90 & 29.671 & 100.0 & 100.0 & --- & --- & --- \\
+ & Conservative EGNN & 3e-3 & 4.071 & --- & --- & 10.0 & 15.0 & 1.023 & 7.75e-3 & 0.230 \\
+ & Conservative SchNet & 3e-3 & 3.205 & --- & --- & 15.0 & 30.0 & 0.957 & 8.65e-3 & 0.234 \\
+\midrule
+\multirow{6}{*}{Aspirin}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF} & \cellcolor{rowhl}3e-3 & \cellcolor{rowhl}\textbf{3.205} & \cellcolor{rowhl}33.85 & \cellcolor{rowhl}\textbf{2.336} & \cellcolor{rowhl}35.0 & \cellcolor{rowhl}80.0 & \cellcolor{rowhl}0.969 & \cellcolor{rowhl}5.87e-3 & \cellcolor{rowhl}0.867 \\
+ & Pre-RMSNorm SCF & 3e-3 & 3.825 & 27.28 & 8.201 & 20.0 & 55.0 & 1.000 & 1.21e-2 & 0.913 \\
+ & DyT SCF & 3e-3 & 3.519 & 85.67 & 11.203 & 5.0 & \textbf{35.0} & 1.029 & 6.24e-3 & 1.021 \\
+ & Derf SCF & 3e-3 & 3.922 & 20.55 & 19.116 & 30.0 & 95.0 & 1.119 & 8.35e-3 & 0.861 \\
+ & Conservative EGNN & 3e-3 & 4.657 & --- & --- & 45.0 & 95.0 & 0.922 & 4.51e-3 & 1.104 \\
+ & Conservative SchNet & 3e-3 & 4.523 & --- & --- & 30.0 & 85.0 & 0.957 & 5.21e-3 & 1.163 \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\paragraph{Pure-Neural Ablation Without $E_{0,\mathrm{cov}}$ (\cref{tab:no_layer0}).}
+Removing the harmonic covalent prior entirely (\texttt{-\/-no-layer0}, \texttt{seed=42}) confirms that \CE{} SCF retains \#1 static force MAE on both uracil ($2.323$ vs.\ $2.566$--$5.668$) and aspirin ($3.205$ vs.\ $3.519$--$4.657$).
+On uracil, \CE{} SCF is the \emph{sole} pure-neural architecture to achieve $0.0\%$ bond rupture ($20/20$ intact) over $5.0\,\mathrm{ps}$ ($\mathrm{KE}_{\mathrm{late}} = 1.048$, $\Delta E_{\mathrm{rel}} = 7.40\times 10^{-3}$, Kabsch $0.243\,\text{\AA}$), whereas every other pure-neural model ruptures $10\%$--$100\%$ of trajectories.
+On flexible aspirin at $N=500$, however, \emph{all} six pure-neural models experience severe $5.0\,\mathrm{ps}$ bond rupture ($35\%$--$95\%$; $80\%$ for \CE{} SCF), demonstrating that the lightweight 1--2/1--3 harmonic prior $E_{0,\mathrm{cov}}$ remains essential for multi-torsion data efficiency at $N=500$.
+
+% ==============================================================================
+% SECTION 6: FUNDAMENTAL SCOPE BOUNDARIES
+% ==============================================================================
+\section{Fundamental Scope Boundaries: Necessity vs.\ Sufficiency of Unitary Norm Locking}
+\label{sec:boundaries}
+
+Across every stress test in this study---algorithmic loops ($T=256$), conservative SCF unrolling ($T=64$), coordinate-supervised conformer relaxation ($T=256$), and heavy-atom Mori--Zwanzig rollouts ($5{,}000$ Verlet steps)---our Cayley--Els\"asser architecture consistently locks hidden-state norms to $O(1)$ ($0.88$--$1.98\times$), empirically confirming \cref{thm:schur}, while \texttt{Pre-RMSNorm}, \texttt{DyT}, and \texttt{Derf} grow $8.6$--$502\times$ and unnormalized \texttt{Looped EGNN} explodes to $10^4$--$10^{10}\times$.
+Yet three quantitative stress tests (\cref{fig:boundaries}, \cref{tab:boundaries}) prove that \emph{unitary norm locking is necessary for deep boundedness but not sufficient for either contractive fixed-point convergence or thermodynamic stability}:
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_norm_lock_boundaries.pdf}
+  \caption{Three fundamental scope boundaries separating unitary norm locking from contractive convergence and thermodynamic stability. \textbf{(a)}~Single-depth $T=8$ SCF training causes unitary phase oscillation ($\abs{\lambda}=1$) at $T=16,32,64$. \textbf{(b)}~Coordinate-supervised 3D conformer optimization ($T=16 \to 256$) uniquely preserves $81.7\%$ aspirin bond validity at $T=256$ (vs.\ $0.0\%$ for all baselines) yet achieves $0.0\%$ strict MMFF94s convergence. \textbf{(c)}~Non-conservative heavy-atom Mori--Zwanzig memory locks latent norms ($0.88$--$0.93\times$ over $5{,}000$ steps vs.\ $417$--$502\times$) yet still pumps secular NVE kinetic energy.}
+  \label{fig:boundaries}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Compact quantitative summary of the three mechanistic scope boundaries ($n=3$ seeds, $\texttt{ddof}=1$; full multi-molecule and noisy-split tables in \cref{app:cand1_full,app:cand23}).}
+\label{tab:boundaries}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{ll r r r r r}
+\toprule
+\multicolumn{7}{l}{\textbf{(a) Single-Depth SCF Unitary Phase Oscillation ($T_{\mathrm{train}}=8 \to T=16, 32, 64$ static F-MAE; $T=32$ $1.0\,\mathrm{ps}$ rollout):}} \\
+Molecule & Model & $T{=}8$ F-MAE & $T{=}16$ F-MAE & $T{=}32$ F-MAE & $T{=}64$ F-MAE & $T{=}32$ Expl\% / $\mathrm{KE}_{\mathrm{late}}$ \\
+\midrule
+Uracil & \CE{} SCF & 2.16$\pm$0.23 & 52.59$\pm$38.16 & 144.99$\pm$116.63 & 12.06$\pm$1.07 & 33.3$\pm$57.7 / 2.24$\pm$1.84 \\
+Uracil & Pre-RMSNorm SCF & 2.28$\pm$0.22 & 9.37$\pm$4.11 & 21.00$\pm$14.44 & 21.53$\pm$11.32 & 0.0$\pm$0.0 / 2.39$\pm$1.27 \\
+Aspirin & \CE{} SCF & 2.68$\pm$0.08 & 43.06$\pm$6.64 & 84.01$\pm$53.98 & 15.93$\pm$7.70 & 50.0$\pm$26.5 / 8.92$\pm$7.53 \\
+Aspirin & Pre-RMSNorm SCF & 3.04$\pm$0.10 & 7.45$\pm$1.38 & 11.76$\pm$0.18 & 13.02$\pm$7.17 & 0.0$\pm$0.0 / 2.11$\pm$0.78 \\
+\midrule
+\multicolumn{7}{l}{\textbf{(b) Coordinate-Supervised 3D Conformer Optimization ($T_{\mathrm{train}}=16 \to T=256$, External \texttt{RDKit MMFF94s}, Aspirin \texttt{test\_dft}):}} \\
+Split & Model ($\approx 40.2\mathrm{K}$) & $T{=}16$ Valid\% & $T{=}16$ $\abs{\Delta E}$ & \textbf{$T{=}256$ Valid\%} & $T{=}256$ Conv\&Basin\% & $\norm{h_{256}}/\norm{h_{16}}$ \\
+\midrule
+Aspirin & RDKit MMFF94s (256 it, 32T: $0.153\,\mathrm{ms}$) & --- & --- & 100.0 & 100.0 ($\abs{\Delta E}{=}0.00$) & --- \\
+Aspirin & Opt \CE{} ($B{=}100$: $6.27\,\mathrm{ms}$) & 99.7$\pm$0.6 & 13.65$\pm$5.27 & \textbf{81.7$\pm$15.9} & 0.0$\pm$0.0 ($\abs{\Delta E}{=}68.61$) & \textbf{0.968$\pm$0.011} \\
+Aspirin & Opt Pre-RMSNorm / DyT / Derf & 98.0--99.7 & 16.83--53.15 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & 15.99--17.15 \\
+Aspirin & Looped EGNN & 97.3$\pm$3.8 & 72.22$\pm$36.53 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & $1.15\times 10^{6}$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{(c) Non-Conservative Heavy-Atom Mori--Zwanzig Heating ($\approx 47.5\mathrm{K}$, unified $765$ frames, $3{,}300$ steps, $5{,}000$-step norm lock):}} \\
+Molecule & Model & $\norm{h_{5000}}/\norm{h_{16}}$ & $1\,\mathrm{ps}$ Expl\% & $1\,\mathrm{ps}$ $\mathrm{KE}_{\mathrm{late}}$ & $1\,\mathrm{ps}$ ThermPass & $5\,\mathrm{ps}$ $\mathrm{KE}_{\mathrm{late}}$ \\
+\midrule
+Ac-Ala3 & Stateless PMF (EGNN, conservative) & --- & 0.0$\pm$0.0 & \textbf{1.895$\pm$0.611} & 1/3 & 4.975$\pm$5.757 \\
+Ac-Ala3 & MZ \CE{} (non-conservative) & \textbf{0.881$\pm$0.024} & 0.0$\pm$0.0 & 5.991$\pm$6.057 & 1/3 & 16.798$\pm$13.011 \\
+Ac-Ala3 & MZ Pre-RMSNorm / DyT / Derf & 417.3--501.8 & 0.0$\pm$0.0 & 5.737--17.513 & 0/3 & 13.049--24.855 \\
+AT-AT & Stateless PMF (EGNN, conservative) & --- & 0.0$\pm$0.0 & \textbf{1.171$\pm$0.098} & \textbf{3/3} & \textbf{1.144$\pm$0.129} \\
+AT-AT & MZ \CE{} (non-conservative) & \textbf{0.928$\pm$0.014} & 13.3$\pm$23.1 & 2.373$\pm$0.903 & 0/3 & EXPL (100\%) \\
+AT-AT & MZ Pre-RMSNorm / DyT / Derf & 441.8--447.0 & 18.3--75.0 & 2.511--35.836 & 0/3 & EXPL (100\%) \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\paragraph{(a) Single-Depth SCF Unitary Phase Oscillation ($T_{\mathrm{train}} = 8 \to 16, 32, 64$).}
+When \CE{} SCF is trained at a single fixed loop depth $T_{\mathrm{train}} = 8$, its test force MAE oscillates non-monotonically with depth---e.g., on uracil $2.16 \to 52.59 \to 144.99 \to 12.06$, on aspirin $2.68 \to 43.06 \to 84.01 \to 15.93$, and on AT-AT $4.76 \to 22.47 \to 16.76 \to 12.61\,\mathrm{kcal/mol/\text{\AA}}$ across $T \in \{8, 16, 32, 64\}$---causing $33.3\%$--$96.7\%$ explosions during $T=32$ $1.0\,\mathrm{ps}$ rollouts (\cref{tab:boundaries}a, \cref{app:cand1_full}).
+The mechanism is elementary spectral geometry: Cayley $\mathrm{SU}(2)$ rotations have eigenvalues on the unit circle ($\abs{\lambda} = 1$), so training solely at $T=8$ aligns the state's \emph{phase} with the energy readout at $t=8$ rather than creating a contractive fixed point ($\abs{\lambda} < 1$).
+Evaluating at $t=16, 32$ rotates the state out of phase before partially re-phasing near $t=64$.
+Contrast this directly with Sudoku ($T_{\mathrm{train}} \sim \mathrm{Unif}\{12,\dots,20\}$) and $S_5$ ($T_{\mathrm{train}} \sim \mathrm{Unif}\{10,\dots,16\}$), where randomized training depths force a genuine invariant fixed point ($98.67\%$ at $T=256$).
+Meanwhile, \texttt{Pre-RMSNorm SCF}'s active \texttt{final\_norm} projects radial norm growth back onto the unit sphere before readout, yielding smoother $T=32$ rollouts ($0.0\%$ explosion on $3/4$ molecules, though with elevated $\mathrm{KE}_{\mathrm{late}} = 1.34$--$2.44$).
+
+\paragraph{(b) Coordinate-Supervised 3D Conformer Optimization Under External \texttt{RDKit MMFF94s}.}
+We trained five weight-tied $SE(3)$-equivariant coordinate optimizers ($\approx 40.2\mathrm{K}$ params, \texttt{SE3PairVectorHead} step bound $0.25\,\text{\AA}$, zero force-field inputs, trained for $2{,}000$ AdamW steps ($B=32$, $\mathrm{wd}=10^{-4}$, EMA $0.995$, per-(molecule, arch) validation-selected LR from $\{3\times 10^{-3}, 10^{-3}, 3\times 10^{-4}\}$) at $T_{\mathrm{train}}=16$ minimizing $\mathcal{L}_{\mathrm{opt}} = \sum_{t=1}^{16} w_t\,\mathrm{MSE}(\mathbf{R}_c^{(t)}, \mathcal{K}_{\mathrm{FP64}}(\mathbf{R}_c^*, \mathbf{R}_c^{(t)})) + 0.5\sum_{t=1}^{16} w_t\,\mathrm{MSE}(D(\mathbf{R}^{(t)}), D(\mathbf{R}^*)) + 0.25\,\mathrm{MSE}(\mathbf{R}^{(16)}, \mathbf{R}^{(15)})$ with quadratic step weights $w_t = t^2/\sum_{s=1}^{16} s^2$ and elementwise mean normalization $\mathrm{MSE}(\mathbf{X},\mathbf{Y}) = \frac{1}{3A}\norm{\mathbf{X}-\mathbf{Y}}_F^2$ on coordinates ($\frac{1}{A^2}\norm{\cdot}_F^2$ on pairwise distance matrices $D$)) to relax 500\,K DFT snapshots (and harder $+0.25\,\text{\AA}$ noisy conformers) toward exact \texttt{RDKit MMFF94s} minima, evaluated externally under \texttt{MMFF94s} with \texttt{ignoreInterfragInteractions=False} (fixing a critical \texttt{RDKit} default that otherwise deletes $37.1\,\mathrm{kcal/mol}$ of AT-AT intermolecular binding energy; \cref{app:unit_tests}).
+As a practical conformer optimizer, \emph{all five neural models fail completely}: on all three flexible molecules (aspirin, Ac-Ala3-NHMe, AT-AT), every neural model achieves $0.0\%$ strict convergence-and-basin accuracy (chemically valid covalent bonds $d_b \in [0.65\,d_{0,b}, 1.45\,d_{0,b}]$ and non-self distances $d_{ij} \ge 0.50\,\text{\AA}$, two-sided $\abs{\Delta E_{\mathrm{MMFF}}} < 1.0\,\mathrm{kcal/mol}$, stationary RMS force $f_{\mathrm{MMFF,rms}} < 5.0\,\mathrm{kcal/(mol\cdot\text{\AA})}$, and heavy-atom Kabsch RMSD $< 0.25\,\text{\AA}$) at both $T=16$ and $T=256$, whereas multi-threaded C++ \texttt{RDKit MMFF94s} ($256$ iters, 32 threads) achieves $97.0\%$--$100.0\%$ convergence ($\abs{\Delta E} \le 0.087\,\mathrm{kcal/mol}$) in $0.034$--$1.938\,\mathrm{ms/conformer}$---both faster and qualitatively more accurate than neural \CE{} on an idle RTX~3090 ($6.27\,\mathrm{ms/conf}$ at $B=100$, $608.1\,\mathrm{ms/conf}$ at $B=1$ on aspirin $T=256$; full tables in \cref{app:cand23}).
+Even on rigid uracil at $T=16$, \texttt{Opt Derf} ($61.3\%$) beats \texttt{Opt \CE{}} ($49.7\%$).
+The sole clean diagnostic signal reinforces Boundary~(a): on aspirin (\texttt{test\_dft}), \texttt{Opt \CE{}} locks $\norm{h_{256}}/\norm{h_{16}} = 0.968 \pm 0.011$ (and $0.963$--$1.033\times$ across all four molecules) and preserves $\mathbf{81.7 \pm 15.9\%}$ chemical validity ($d_b \in [0.65\,d_{0,b}, 1.45\,d_{0,b}]$, $d_{ij} \ge 0.50\,\text{\AA}$) at $T=256$ ($16.3 \pm 8.4\%$ on noisy conformers), whereas \emph{all four baselines collapse to $0.0\%$ validity} under $16.0$--$17.2\times$ (\texttt{Pre-RMSNorm}/\texttt{DyT}/\texttt{Derf}) and $1.15\times 10^6\times$ (\texttt{Looped EGNN} on aspirin; up to $4.34\times 10^{10}\times$ on AT-AT \texttt{test\_dft}) norm blowup.
+Yet even on those $81.7\%$ chemically valid aspirin outputs, MMFF94s energy error drifts from $13.65$ ($T=16$) to $68.61\,\mathrm{kcal/mol}$ ($T=256$): unitary norm locking prevents catastrophic collapse without guaranteeing energy-descent contraction.
+
+\paragraph{(c) Non-Conservative Energy Pumping in Direct-Force and Heavy-Atom Mori--Zwanzig MD.}
+In non-conservative all-atom direct-force MD (using \texttt{SE3PairVectorHead} without $-\nabla_{\mathbf{R}} E$), we first exposed a subtle velocity-damping failure mode: architectures fed explicit atomic velocities achieved artificially low explosion rates only by cryo-freezing thermal motion ($\mathrm{KE}_{\mathrm{late}} = 0.024$--$0.186$ on Ac-Ala3-NHMe and AT-AT, $0.112$--$0.413$ on aspirin/uracil, confirmed independently from both saved velocities and finite-difference $d\mathbf{R}/dt$).
+Removing velocity inputs eliminated cryo-freezing but exposed systematic NVE heating ($\mathrm{KE}_{\mathrm{late}} = 7.31$--$12.09$ on aspirin/uracil, $100\%$ explosion on AT-AT across all neural models).
+To test whether recurrent unitary memory alone can stabilize coarse-grained heavy-atom dynamics (hydrogens stripped: $A_{\mathrm{heavy}}=20$ on Ac-Ala3-NHMe, $38$ on AT-AT), we evaluated a frozen conservative base potential of mean force ($23.3\mathrm{K}$ \texttt{EGNN}) plus recurrent velocity-free central pair-force memory ($24.2\mathrm{K}$, total $\approx 47.5\mathrm{K}$, memory pair-force cap $f_{\max} = 50.0\,\mathrm{kcal/(mol\cdot\text{\AA})}$, exact 16-step BPTT verified to $\cos=1.0$ vs.\ finite differences; Stage~1: $1{,}800$ static zero-net MS-CG force-matching steps on the unified $45$ disjoint $16$-step windows $= 765$ unique frames; Stage~2 / 1b: $1{,}500$ exact $16$-step Velocity-Verlet BPTT steps minimizing $\mathcal{L}_{\mathrm{MZ}} = 1000\,\mathcal{L}_{\mathrm{pos}} + 50000\,\mathcal{L}_{\mathrm{vel}} + 0.01\,\mathcal{L}_F$, totaling $3{,}300$ steps across all conservative stateless PMF baselines, MZ models, and the strictly Markovian reset control; \cref{tab:boundaries}c, \cref{app:cand23}).
+Across $5{,}000$ Verlet steps, \texttt{MZ \CE{}} locks memory norm to $0.881 \pm 0.024\times$ (Ac-Ala3-NHMe) and $0.928 \pm 0.014\times$ (AT-AT) with $0$ NaNs, while \texttt{MZ Pre-RMSNorm}, \texttt{DyT}, and \texttt{Derf} blow up $417$--$502\times$.
+Yet non-conservative memory forces \emph{still} pump NVE kinetic energy ($\mathrm{KE}_{\mathrm{late}} = 5.99 \pm 6.06$ at $1\,\mathrm{ps}$ and $16.80 \pm 13.01$ at $5\,\mathrm{ps}$ on Ac-Ala3-NHMe; $2.37 \pm 0.90$ at $1\,\mathrm{ps}$ and $100\%$ $5\,\mathrm{ps}$ explosion on AT-AT), losing decisively to conservative \texttt{Stateless PMF (EGNN)} (AT-AT $1\,\mathrm{ps}$ $\mathrm{KE}_{\mathrm{late}} = 1.171 \pm 0.098$, $3/3$ thermal pass, Kabsch $1.183\,\text{\AA}$, $h(r)\;L_1 = 0.097$).
+Bounded unitary recurrence cannot substitute for $-\nabla_{\mathbf{R}} E$ or an explicit fluctuation--dissipation thermostat in NVE dynamics.
+
+% ==============================================================================
+% SECTION 7: RUNTIME LATENCY AND NUMERICAL PARITY
+% ==============================================================================
+\section{Runtime Latency and Numerical Parity}
+\label{sec:latency}
+
+\begin{table}[htbp]
+\centering
+\caption{Honest eager-mode GPU latency for conservative $\mathbf{F} = -\nabla_{\mathbf{R}} E(\mathbf{R}; T)$ on an idle NVIDIA RTX~3090 (PyTorch 2.16.0, CUDA 13.2, 7-trial median, $\approx 39.2\mathrm{K}$ neural params; $T=8$ looped vs.\ $T=1$ \texttt{EGNN}/\texttt{SchNet}). Unfused \CE{} SCF is kernel-launch-bound at $B=1$ but overtakes conservative \texttt{EGNN} on batched FP64 AT-AT ($B=32$).}
+\label{tab:cand1_latency}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{ll r r r r r}
+\toprule
+Molecule ($A$) & Model ($T$) & Params & FP32 $B{=}1$ (ms) & FP32 $B{=}32$ (ms; ms/mol) & FP64 $B{=}1$ (ms) & \textbf{FP64 $B{=}32$ (ms; ms/mol)} \\
+\midrule
+\multirow{6}{*}{Uracil (12)}
+ & \cellcolor{rowhl}\CE{} SCF ($T{=}8$) & \cellcolor{rowhl}39,154 & \cellcolor{rowhl}46.49 & \cellcolor{rowhl}48.07 (1.502) & \cellcolor{rowhl}47.21 & \cellcolor{rowhl}48.28 (1.509) \\
+ & Pre-RMSNorm SCF ($T{=}8$) & 39,126 & 10.47 & 10.61 (0.332) & 10.28 & 10.59 (0.331) \\
+ & DyT SCF ($T{=}8$) & 39,355 & 8.48 & 8.68 (0.271) & 8.39 & 8.74 (0.273) \\
+ & Derf SCF ($T{=}8$) & 39,360 & 9.07 & 9.45 (0.295) & 9.16 & 9.54 (0.298) \\
+ & Conservative EGNN ($T{=}1$) & 39,480 & 4.26 & 4.38 (0.137) & 4.34 & 4.38 (0.137) \\
+ & Conservative SchNet ($T{=}1$) & 39,010 & 2.14 & 2.26 (0.071) & 2.31 & 2.46 (0.077) \\
+\midrule
+\multirow{6}{*}{Aspirin (21)}
+ & \cellcolor{rowhl}\CE{} SCF ($T{=}8$) & \cellcolor{rowhl}39,154 & \cellcolor{rowhl}47.13 & \cellcolor{rowhl}48.33 (1.510) & \cellcolor{rowhl}47.75 & \cellcolor{rowhl}48.59 (1.519) \\
+ & Pre-RMSNorm SCF ($T{=}8$) & 39,126 & 10.34 & 10.66 (0.333) & 10.25 & 10.67 (0.334) \\
+ & DyT SCF ($T{=}8$) & 39,355 & 8.40 & 8.80 (0.275) & 8.52 & 8.90 (0.278) \\
+ & Derf SCF ($T{=}8$) & 39,360 & 9.03 & 9.50 (0.297) & 9.24 & 9.54 (0.298) \\
+ & Conservative EGNN ($T{=}1$) & 39,480 & 4.26 & 4.38 (0.137) & 4.33 & 8.70 (0.272) \\
+ & Conservative SchNet ($T{=}1$) & 39,010 & 2.36 & 2.38 (0.074) & 2.23 & 4.92 (0.154) \\
+\midrule
+\multirow{6}{*}{Ac-Ala3 (42)}
+ & \cellcolor{rowhl}\CE{} SCF ($T{=}8$) & \cellcolor{rowhl}39,154 & \cellcolor{rowhl}47.44 & \cellcolor{rowhl}48.43 (1.513) & \cellcolor{rowhl}47.96 & \cellcolor{rowhl}48.43 (1.514) \\
+ & Pre-RMSNorm SCF ($T{=}8$) & 39,126 & 10.34 & 10.69 (0.334) & 10.36 & 16.76 (0.524) \\
+ & DyT SCF ($T{=}8$) & 39,355 & 8.39 & 8.92 (0.279) & 8.55 & 16.11 (0.504) \\
+ & Derf SCF ($T{=}8$) & 39,360 & 9.07 & 9.58 (0.299) & 9.24 & 17.19 (0.537) \\
+ & Conservative EGNN ($T{=}1$) & 39,480 & 4.33 & 5.36 (0.168) & 4.33 & 29.48 (0.921) \\
+ & Conservative SchNet ($T{=}1$) & 39,010 & 2.24 & 3.91 (0.122) & 2.24 & 15.86 (0.496) \\
+\midrule
+\multirow{6}{*}{AT-AT (60)}
+ & \cellcolor{rowhl}\textbf{\CE{} SCF ($T{=}8$)} & \cellcolor{rowhl}39,154 & \cellcolor{rowhl}47.63 & \cellcolor{rowhl}48.24 (1.508) & \cellcolor{rowhl}47.83 & \cellcolor{rowhl}\textbf{48.91 (1.529)} \\
+ & Pre-RMSNorm SCF ($T{=}8$) & 39,126 & 10.28 & 10.73 (0.335) & 10.53 & 22.19 (0.694) \\
+ & DyT SCF ($T{=}8$) & 39,355 & 8.40 & 8.85 (0.277) & 8.65 & 21.50 (0.672) \\
+ & Derf SCF ($T{=}8$) & 39,360 & 9.10 & 9.58 (0.299) & 9.23 & 22.61 (0.707) \\
+ & Conservative EGNN ($T{=}1$) & 39,480 & 4.32 & 9.75 (0.305) & 4.24 & 56.90 (1.778) \\
+ & Conservative SchNet ($T{=}1$) & 39,010 & 2.38 & 7.24 (0.226) & 2.38 & 29.85 (0.933) \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_latency_lyapunov.pdf}
+  \caption{Runtime latency profiling and numerical parity on idle RTX~3090 and 32-thread AVX2 CPU. \textbf{(a)}~Exact FP32 single-step parity ($2.4$--$4.8\times 10^{-7}\,\text{\AA}$ position / $\le 7.80\times 10^{-7}\,\text{\AA}/\mathrm{fs}^2$ acceleration) transitions into classical chaotic Lyapunov divergence ($\tau_e = 21.1$--$26.4\,\mathrm{fs}$) identical across C++ AVX2, CUDA vs.\ CPU, and \texttt{torch.compile} vs.\ eager. \textbf{(b)}~Full-Verlet throughput on Ac-Ala3-NHMe for the $16\mathrm{K}$ pair-force reference (\texttt{torch.compile} vs.\ eager and 1T/32T C++ AVX2 at $B=1, 256$). \textbf{(c)}~Eager conservative $39\mathrm{K}$ $-\nabla_{\mathbf{R}} E$ batch latency on AT-AT ($B=32$, FP64), where \CE{} SCF ($48.9\,\mathrm{ms}$) runs $1.16\times$ faster than conservative \texttt{EGNN} ($56.9\,\mathrm{ms}$).}
+  \label{fig:latency}
+\end{figure}
+
+\paragraph{Honest Conservative $39\mathrm{K}$ Eager GPU Timing (\cref{tab:cand1_latency}, \cref{fig:latency}c).}
+We benchmarked $\mathbf{F} = -\nabla_{\mathbf{R}} E(\mathbf{R}; T)$ on an idle RTX~3090 across 7 timed trials.
+In unfused eager PyTorch, \CE{} SCF ($T=8$) takes $46.49$--$47.83\,\mathrm{ms/step}$ at $B=1$---$4.5\times$ slower than \texttt{Pre-RMSNorm SCF} ($10.25$--$10.53\,\mathrm{ms}$), $5.5\times$ slower than \texttt{DyT SCF} ($8.39$--$8.65\,\mathrm{ms}$), $11\times$ slower than \texttt{EGNN} ($4.24$--$4.34\,\mathrm{ms}$), and $20\times$ slower than \texttt{SchNet} ($2.14$--$2.38\,\mathrm{ms}$).
+Crucially, its latency stays virtually flat from $(B=1, A=12)$ ($46.49\,\mathrm{ms}$) to $(B=32, A=60)$ ($48.91\,\mathrm{ms}$): the overhead is \emph{entirely} Python kernel-launch overhead from unfused quaternion Cayley and Els\"asser micro-ops inside reverse-mode autograd, not FLOP saturation.
+Once GPU compute saturates on batched FP64 AT-AT ($B=32, A=60$), \CE{} SCF ($48.91\,\mathrm{ms}$, $1.529\,\mathrm{ms/mol}$) already outperforms \texttt{Conservative EGNN} ($56.90\,\mathrm{ms}$, $1.778\,\mathrm{ms/mol}$), whose $O(A^2)$ 3-layer edge-MLP FLOPs grow rapidly with atom count, while remaining $2.2\times$ slower than \texttt{Pre-RMSNorm}/\texttt{DyT} SCF ($21.50$--$22.19\,\mathrm{ms}$) and $1.6\times$ slower than \texttt{SchNet} ($29.85\,\mathrm{ms}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Full-Verlet kernel-fusion latency (7-trial median, $\mu\mathrm{s/batch}$ and trajectory-steps/s) and FP32 single-step parity / chaotic Lyapunov e-folding time $\tau_e$ on an exported $16\mathrm{K}$-core-parameter ($16{,}054$ params; $d=32, H=2$, precomputed-$\mathrm{Cl}(1,2)$) velocity-feature pair-force binary executing predictor-velocity Verlet ($\mathbf{V}_e = \mathbf{V}^{(n)} + \mathbf{a}^{(n)}\Delta t$ before step $n+1$ force evaluation; idle Intel i9-13900 32T AVX2 and NVIDIA RTX~3090). The covalent-only velocity-free pair-force kernel benchmarked against $16{,}038$-param \texttt{EGNN} under standard position-only Velocity Verlet uses $1.68\%$--$3.30\%$ fewer FLOPs than the exported C++ binary.}
+\label{tab:latency_parity}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{l r r r r r r r r r}
+\toprule
+Molecule ($A$) & C++ IEEE $B{=}1$ & C++ Fast $B{=}1$ & GPU Eager $B{=}1$ & \textbf{GPU Comp $B{=}1$} & C++ Fast $B{=}256$ (32T) & \textbf{GPU Comp $B{=}256$} & $T{=}0/1$ Max Diff & $\tau_e$ (C++/Torch) & $\tau_e$ (CUDA/CPU) \\
+\midrule
+Aspirin (21) & 264.18\,$\mu$s & 138.54\,$\mu$s & 2539.03\,$\mu$s & \textbf{140.63\,$\mu$s} & 3381.65\,$\mu$s (75.7K/s) & \textbf{816.23\,$\mu$s (313.6K/s)} & 3.53e-8 / 5.59e-8 & 22.81\,fs & 25.52\,fs \\
+Ac-Ala3 (42) & 845.87\,$\mu$s & 392.72\,$\mu$s & 2589.05\,$\mu$s & \textbf{158.39\,$\mu$s} & 8510.81\,$\mu$s (30.1K/s) & \textbf{1684.30\,$\mu$s (152.0K/s)} & 1.94e-7 / 2.94e-7 & 22.48\,fs & 21.06\,fs \\
+AT-AT (60) & 1705.77\,$\mu$s & 689.12\,$\mu$s & 2629.62\,$\mu$s & \textbf{172.97\,$\mu$s} & 14877.24\,$\mu$s (17.2K/s) & \textbf{2875.16\,$\mu$s (89.0K/s)} & 1.79e-7 / 7.80e-7 & 26.39\,fs & 25.05\,fs \\
+\bottomrule
+\multicolumn{10}{l}{\scriptsize $T=0/1$ Max Diff reports $\max\abs{a_{\mathrm{C++\,IEEE}} - a_{\mathrm{Torch\,CPU}}}$ ($\text{\AA}/\mathrm{fs}^2$); \texttt{-ffast-math} $T=0/1$ diff is $\le 2.53\times 10^{-7}$ / $5.33\times 10^{-7}\,\text{\AA}/\mathrm{fs}^2$.}
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\paragraph{Kernel Fusion Speedup, Exact $T=0/1$ Parity, and Chaotic Lyapunov Divergence (\cref{tab:latency_parity}, \cref{fig:latency}a--b).}
+To verify that the eager $B=1$ slowdown is purely a launch-overhead artifact rather than an intrinsic FLOP handicap, we profiled an exported $16\mathrm{K}$-core-parameter ($16{,}054$ params; $d=32, H=2$, precomputed-$\mathrm{Cl}(1,2)$) velocity-feature pair-force binary executing predictor-velocity Verlet ($\mathbf{V}_e = \mathbf{V}^{(n)} + \mathbf{a}^{(n)}\Delta t$ prior to step $n+1$ force evaluation) inside the timed loop across C++ AVX2 (strict IEEE and \texttt{-ffast-math}, 1T and 32T) and RTX~3090 (\texttt{eager} vs.\ \texttt{torch.compile}).
+Graph fusion cuts $B=1$ GPU latency by \textbf{15.2$\times$--18.1$\times$} ($2{,}629.6 \to 173.0\,\mu\mathrm{s}$ on AT-AT; $2{,}539.0 \to 140.6\,\mu\mathrm{s}$ on aspirin, matching 1T C++ AVX2 \texttt{-ffast-math} at $138.5\,\mu\mathrm{s}$).
+At batched throughput ($B=256$), \texttt{torch.compile} delivers $89.0\mathrm{K}$--$313.6\mathrm{K}$ trajectory-steps/s ($4.1$--$5.2\times$ faster than 32T \texttt{-ffast-math} CPU and $6.7$--$13.9\times$ faster than 32T IEEE CPU), and on the covalent-only velocity-free pair-force kernel under standard position-only Velocity Verlet (matched against a $16{,}038$-param \texttt{EGNN}, whose FLOPs are $1.69\times$, $2.70\times$, and $3.32\times$ higher on aspirin, Ac-Ala3, and AT-AT), \texttt{torch.compile} achieves $\mathbf{1.74\times}$/$1.62\times$ (aspirin), $\mathbf{2.59\times}$/$2.30\times$ (Ac-Ala3), and $\mathbf{2.99\times}$/$2.64\times$ (AT-AT) higher FP32/FP64 throughput at $B=256$ ($3.33$ vs.\ $9.95\,\mathrm{ms}$ FP32; $4.12$ vs.\ $10.88\,\mathrm{ms}$ FP64 on AT-AT).
+Numerically, C++ AVX2 matches PyTorch CPU to $\le 2.53\times 10^{-7}\,\text{\AA}/\mathrm{fs}^2$ at $T=0$ and $\le 7.80\times 10^{-7}\,\text{\AA}/\mathrm{fs}^2$ at $T=1$ (and \texttt{torch.compile} matches eager to $\le 2.09\times 10^{-7}$).
+By $T=256$, FP32 rounding perturbations amplify exponentially into $0.088$--$0.155\,\text{\AA}$ coordinate differences on Ac-Ala3-NHMe and AT-AT with Lyapunov e-folding time $\tau_e = 21.7$--$26.4\,\mathrm{fs}$---statistically indistinguishable from PyTorch CUDA vs.\ CPU ($0.087$--$0.184\,\text{\AA}$, $\tau_e = 21.1$--$25.1\,\mathrm{fs}$) and \texttt{torch.compile} vs.\ eager ($0.132$--$0.245\,\text{\AA}$, $\tau_e = 25.7$--$27.5\,\mathrm{fs}$), confirming classical molecular chaos rather than any implementation bug.
+Writing a fused Triton/CUDA-Graph double-backward kernel for conservative $\mathbf{F} = -\nabla_{\mathbf{R}} E$ is therefore straightforward systems engineering future work.
+
+% ==============================================================================
+% SECTION 8: LIMITATIONS, REPRODUCIBILITY, AND CONCLUSION
+% ==============================================================================
+\section{Limitations, Reproducibility, and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Limitations.}
+Five explicit boundaries qualify our results:
+(1)~At $N=500$ training frames and $39\mathrm{K}$ parameters, no tested model passes the strict 5-criterion Watson--Crick H-bond gate on AT-AT ($0/7$; requiring $0\%$ explosion, $<0.30\,\text{\AA}$ per-bond mean error, $\ge 0.85$ intact-fraction ratio in $[1.5, 2.5]\,\text{\AA}$, $<0.50\,\text{\AA}$ within-BP COM MAE, and thermal pass), and non-covalent base pairs still dissociate over $5.0\,\mathrm{ps}$; scaling to larger datasets, higher-body-order descriptors \cite{batatia2022mace}, or explicit dispersion terms is needed for long-horizon biomolecular complexes.
+(2)~Training looped SCF potentials at a single fixed depth ($T=8$) produces unitary phase oscillation at $T=16$--$64$; randomized training depths ($T_{\mathrm{train}} \sim \mathrm{Unif}[T_{\min}, T_{\max}]$) or explicit contraction/DEQ penalties \cite{bai2021stabilizing} are required to convert norm-locked recurrence into an attractive fixed point on continuous potentials.
+(3)~On flexible aspirin without $E_{0,\mathrm{cov}}$, all six pure-neural models suffer high $5.0\,\mathrm{ps}$ bond rupture at $N=500$.
+(4)~Current unfused eager PyTorch execution of conservative \CE{} SCF incurs severe Python launch overhead at $B=1$ ($47\,\mathrm{ms/step}$), requiring a fused Triton/CUDA-Graph backward kernel for practical single-trajectory MD.
+(5)~On algorithmic recurrence, this paper restricts its controlled mechanistic double dissociation to the unified-recipe $1\mathrm{M}$-parameter tier ($2/3$ seeds grokked on $S_5$, $n=3$ pure no-$\mathrm{Cl}(1,2)$ Sudoku); the full $4\mathrm{M}$--$16\mathrm{M}$ fairness controls closing the v1.1 Strict Echo, $S_5$, and multi-tasking audit items are published separately in our archival revision v1.2.0 (\texttt{10.5281/zenodo.25453925}) \cite{zenodo2026v12}.
+
+\paragraph{Reproducibility and Independent Verification.}
+All runs use fixed seeds $\{42, 123, 7\}$, deterministic chronological data splits ($\ge 2{,}000$-frame gaps), train-only covalent topology inference, FP64 energy centering, per-(molecule, arch) validation-only LR selection, and automated unit tests covering $SO(3)$ equivariance, translation invariance, exact autograd-vs.-finite-difference force agreement, momentum/angular-momentum conservation, and full-tree Zero-LN purity (\cref{app:unit_tests}).
+Every reported table was cross-checked programmatically against raw per-seed JSON logs and raw \texttt{.npz} trajectories with zero discrepancies across $27{,}173$ independent physics checks and $1{,}540+$ algorithmic/non-conservative checks.
+
+\paragraph{Conclusion.}
+We established the exact causal mechanism of Zero-LayerNorm deep recurrence---a strict double dissociation requiring both double-angle Cayley $\mathrm{SU}(2)$ spinor rotations and Schur-bounded Els\"asser--Helicity retraction paired with standard Ponderomotive SwiGLU (and explicitly excluding $\mathrm{Cl}(1,2)$)---and demonstrated that embedding this loop inside a smooth $C^3$-cutoff conservative potential $E = E_{0,\mathrm{cov}} + E_\theta$ ($\mathbf{F} = -\nabla_{\mathbf{R}} E$) yields accurate, momentum- and energy-conserving FP64 NVE molecular dynamics across \texttt{MD17} and \texttt{MD22}.
+Equally importantly, our negative and boundary experiments sharpen the theoretical distinction between \emph{bounded unitary dynamics} (which prevents explosion and norm drift over $256$--$5{,}000$ steps) and \emph{contractive or symplectic physics} (which requires randomized-depth/contractive training or exact conservative gradients).
+
+\bibliographystyle{plainnat}
+\bibliography{references_v2}
+
+% ==============================================================================
+% APPENDIX
+% ==============================================================================
+\clearpage
+\appendix
+\crefalias{section}{appendix}
+
+\section{Complete Unit-Test, Symmetry, and Split Integrity Audit}
+\label{app:unit_tests}
+
+\Cref{tab:unit_tests} summarizes the automated FP64 mathematical, symmetry, conservation, split-hygiene, and Zero-LN purity checks verified across all molecular models before and after training.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete unit-test, symmetry, conservation, and dataset-integrity verification ledger (all checks PASS, $0$ violations).}
+\label{tab:unit_tests}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{l l l c}
+\toprule
+Verification Dimension & Scope Tested & Measured Value (FP64 unless noted) & Status \\
+\midrule
+Cayley $\mathrm{SU}(2)$ / Dirac Norm Preservation & \texttt{quat\_left\_boris\_double}, \texttt{dirac\_chirality\_swap\_u} & $\le 1.33\times 10^{-15}$ / $\le 1.42\times 10^{-14}$ & PASS \\
+Chronological Split Gaps & Uracil, Aspirin, Ac-Ala3, AT-AT & Gap $= 2{,}003$ frames ($\ge 2{,}000$ required) & PASS \\
+Dataset Contiguity (DFT) & Raw \texttt{MD17}/\texttt{MD22} ($0$ NaNs) & $a_{\cos} \in [0.9826, 0.9926]$, $F_{\cos} \in [0.9598, 0.9769]$ & PASS \\
+FP64 Train Energy Centering & $E_{\mathrm{offset}} \in [-1.155\times 10^6, -2.601\times 10^5]\,\mathrm{kcal/mol}$ & $\abs{\bar{E}_{\mathrm{tr}}} \le 9.55\times 10^{-11}$; FP32 err $\le 3.38\times 10^{-6}\,\mathrm{kcal/mol}$ & PASS \\
+AT-AT $E_{0,\mathrm{cov}}$ Inter-Frag Isolation & $+20\,\text{\AA}$ shift on 30-atom base pair & $0$ inter-frag/NB edges; force leak $= 0.0$ (ULP $3.69\times 10^{-13}$) & PASS \\
+Conservative Autograd vs.\ FD Forces & All $7$ conservative SCF models & Max rel err $= 4.76\times 10^{-10}$, abs err $\le 1.02\times 10^{-8}$ & PASS \\
+Conservative $SO(3)$ / Translation Invariance & All $7$ conservative SCF models & $SO(3) \le 5.98\times 10^{-15}$, Trans $\le 9.49\times 10^{-15}$ & PASS \\
+Conservative Linear / Angular Momentum & All $7$ conservative SCF models & $\norm{\sum\mathbf{F}} \le 3.26\times 10^{-14}$, $\norm{\sum\mathbf{R}\times\mathbf{F}} \le 5.83\times 10^{-14}$ & PASS \\
+Active \texttt{final\_norm} Gradients & \texttt{Pre-RMSNorm}, \texttt{DyT}, \texttt{Derf} SCF & $100\%$ norm params nonzero grad ($\ge 9.87\times 10^{-11}$) & PASS \\
+Full-Tree Zero-LN Purity Scan & All declared Zero-LN models (\texttt{named\_modules()}) & $0$ forbidden norm layers across all models & PASS \\
+Trainable-Only EMA Hygiene & \texttt{ModelEMA} across frozen $E_{0,\mathrm{cov}}$ / $\mathrm{PMF}_{\mathrm{base}}$ & $36/36$ trainable shadow tensors; excludes frozen priors & PASS \\
+Exact 16-Step BPTT vs.\ FD (Mori--Zwanzig) & \texttt{MZ \CE{}}, \texttt{MZ Pre-RMSNorm} & Cosine $= 1.000000$; rel err $3.13\times 10^{-6}$ / $9.45\times 10^{-8}$ & PASS \\
+Markovian Control Isolation & \texttt{MZ Markovian} vs.\ \texttt{MZ \CE{}} & History diff $= 0.0$ vs.\ $2.08\times 10^{-2}$ & PASS \\
+MMFF94s Inter-Fragment Forces & AT-AT \texttt{ignoreInterfragInteractions=False} & $+20\,\text{\AA}$ shift $\abs{\Delta E} = 13.47\,\mathrm{kcal/mol}$ ($37.15$ 4-monomer) & PASS \\
+Conformer $SO(3)$ / Trans / COM & All $5$ neural conformer optimizers & $SO(3) \le 1.33\times 10^{-15}$, Trans $\le 2.22\times 10^{-15}$, COM $\le 1.47\times 10^{-16}\,\text{\AA}$ & PASS \\
+Detached FP64 Kabsch Alignment & Torch vs.\ NumPy Kabsch ($\det R = +1$) & Max RMSD diff $= 4.15\times 10^{-8}\,\text{\AA}$; $\abs{\det R - 1} \le 3.11\times 10^{-15}$ & PASS \\
+Live 33-Checkpoint Pair-Force Audit & $11$ models $\times 3$ mols (\texttt{seed=42}) & $SO(3) \le 2.28\times 10^{-7}$, Mom $\le 1.04\times 10^{-16}$, Trq $\le 5.58\times 10^{-16}$ & PASS \\
+Independent Raw Verification Totals & $200+$ JSONs + $64+$ \texttt{.npz} trajectories & $27{,}173$ physics checks + $1{,}540+$ legacy checks, $0$ discrepancies & PASS \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\paragraph{Exact Chronological Split Ranges.}
+Static train/val/test splits draw $500$, $200$, and $200$ evenly strided frames strictly inside $[b_s+1, b_e-2]$ so central-difference velocities at $t\pm 1$ never cross block boundaries:
+\begin{itemize}
+  \item \textbf{Uracil} ($133{,}770$ frames): train $[0, 60{,}000)$, val $[62{,}000, 82{,}000)$, test $[84{,}000, 133{,}770)$.
+  \item \textbf{Aspirin} ($211{,}762$ frames): train $[0, 100{,}000)$, val $[102{,}000, 132{,}000)$, test $[134{,}000, 211{,}762)$.
+  \item \textbf{Ac-Ala3-NHMe} ($85{,}109$ frames): train $[0, 45{,}000)$, val $[47{,}000, 61{,}000)$, test $[63{,}000, 85{,}109)$.
+  \item \textbf{AT-AT} ($20{,}001$ frames): train $[0, 6{,}000)$, val $[8{,}000, 11{,}500)$, test $[13{,}500, 20{,}001)$.
+\end{itemize}
+
+% ==============================================================================
+\section{Per-Seed Algorithmic Breakdowns (Sudoku and \texorpdfstring{$S_5$}{S5})}
+\label{app:mech_perseed}
+
+\Cref{tab:app_sudoku_seeds,tab:app_s5_seeds} provide complete per-seed metrics across seeds $\{42, 123, 7\}$, including the 1-bit raw-vs.-EMA weight selection flag (chosen strictly on ID $T=16$ validation accuracy) and full $S_5$ metrics (\texttt{acc\_final}, \texttt{seq\_em}, and \texttt{acc\_all}).
+On Sudoku, an additional $\mathrm{lr}=1.0\times 10^{-3}$ check (\texttt{seed=42}) on fair \texttt{DyT}, \texttt{Derf}, and \texttt{scoRNN}-style also yielded $0.00\%$ board match across $T \in \{16, 64, 128, 256\}$ (ID $T=16$ blank accuracy $35.52\%$, $35.99\%$, and $44.28\%$; $\norm{h_{256}}/\norm{h_{16}} = 16.802$, $16.944$, and $7.253$).
+
+\begin{table}[htbp]
+\centering
+\caption{Per-seed $1{,}500$-step Sudoku breakdown ($1\mathrm{M}$ tier, $\mathrm{lr}=2.4\times 10^{-3}$, $0$ NaNs across all $30$ runs).}
+\label{tab:app_sudoku_seeds}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{l c c r r r r r r r r}
+\toprule
+Model & Seed & Sel & ID $T{=}16$ & ID $T{=}64$ & ID $T{=}128$ & ID $T{=}256$ & Hard $T{=}64$ & Hard $T{=}256$ & Ext $T{=}256$ & $\norm{h_{256}}/\norm{h_{16}}$ \\
+\midrule
+\CE{} (No $\mathrm{Cl}(1,2)$) & 42 / 123 / 7 & r / e / r & 64.0 / 80.4 / 74.0 & 97.4 / 100.0 / 99.4 & 98.4 / 99.6 / 99.4 & 97.0 / 99.6 / 99.4 & 31.2 / 33.0 / 43.6 & 29.6 / 35.0 / 50.2 & 0.8 / 0.2 / 1.0 & 0.993 / 0.993 / 0.997 \\
+Cayley $\mathrm{SU}(2)$ Only & 42 / 123 / 7 & r / r / r & 77.6 / 63.2 / 79.2 & 98.0 / 92.4 / 95.2 & 96.8 / 93.6 / 96.0 & 96.0 / 94.4 / 96.0 & 50.0 / 23.2 / 40.0 & 51.6 / 23.2 / 38.0 & 2.8 / 0.4 / 1.2 & 1.032 / 1.016 / 1.021 \\
+\CE{} + $\mathrm{Cl}(1,2)$ & 42 / 123 / 7 & r / r / r & 50.0 / 74.0 / 64.0 & 90.8 / 100.0 / 94.8 & 90.4 / 100.0 / 87.2 & 88.4 / 99.6 / 85.6 & 6.0 / 14.0 / 13.2 & 6.4 / 16.0 / 10.8 & 0.0 / 0.0 / 0.0 & 0.996 / 1.002 / 0.996 \\
+Cayley $\mathrm{SU}(2)$ + $\mathrm{Cl}(1,2)$ & 42 / 123 / 7 & r / r / r & 26.4 / 21.6 / 14.4 & 84.0 / 71.6 / 50.8 & 84.0 / 49.6 / 38.4 & 81.2 / 40.0 / 39.2 & 2.8 / 0.4 / 0.0 & 2.4 / 0.4 / 0.0 & 0.0 / 0.0 / 0.0 & 1.009 / 1.086 / 1.050 \\
+Els\"asser Only & 42 / 123 / 7 & r / e / e & 96.4 / 91.2 / 92.4 & 92.8 / 87.2 / 22.0 & 3.2 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 42.0 / 46.4 / 10.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 1.210 / 1.400 / 1.260 \\
+$\mathrm{Cl}(1,2)$ + Ext.\ Coil & 42 / 123 / 7 & r / e / r & 72.4 / 94.8 / 5.6 & 22.4 / 98.0 / 0.4 & 0.0 / 10.4 / 0.0 & 0.0 / 0.0 / 0.0 & 4.0 / 64.8 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 4.228 / 1.948 / 4.781 \\
+Pre-RMSNorm & 42 / 123 / 7 & r / r / r & 35.2 / 2.4 / 70.8 & 5.2 / 0.4 / 65.2 & 0.0 / 0.0 / 37.2 & 0.0 / 0.0 / 9.6 & 0.0 / 0.0 / 1.6 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 14.691 / 12.751 / 15.514 \\
+DyT (Fair) & 42 / 123 / 7 & r / r / r & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 18.020 / 17.548 / 17.109 \\
+Derf (Fair) & 42 / 123 / 7 & r / r / r & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 18.163 / 17.724 / 17.545 \\
+scoRNN-style (Fair) & 42 / 123 / 7 & r / r / r & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 0.0 / 0.0 / 0.0 & 8.393 / 8.793 / 10.474 \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-seed $5{,}000$-step $S_5$ breakdown ($1\mathrm{M}$ tier, matched $k=3$ causal conv, $\mathrm{lr}=3.0\times 10^{-3}$). Reports \texttt{acc\_final} (\%), full-sequence \texttt{seq\_em} (\%), and all-prefix \texttt{acc\_all} (\%).}
+\label{tab:app_s5_seeds}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{l c c r r r r r}
+\toprule
+Model ($+k{=}3$ Conv) & Seed & Sel & ID $L16\,T16$ (fin / em) & ID $L16\,T64$ (fin / em) & OOD $L32\,T128$ (fin / em / all) & OOD $L48\,T128$ (fin / all) & $\norm{h_{128}}/\norm{h_{16}}$ \\
+\midrule
+\CE{} (No $\mathrm{Cl}(1,2)$) & 42 & raw & 1.8 / 0.0 & 1.7 / 0.0 & 0.9 / 0.0 / 6.15 & 1.5 / 4.55 & 0.999$^\dagger$ \\
+\CE{} (No $\mathrm{Cl}(1,2)$) & 123 & ema & 99.4 / 99.1 & \textbf{100.0 / 100.0} & \textbf{65.8 / 53.9 / 93.39} & 1.0 / 68.00 & 1.059$^\dagger$ \\
+\CE{} (No $\mathrm{Cl}(1,2)$) & 7 & ema & 99.8 / 99.7 & \textbf{100.0 / 99.9} & \textbf{89.5 / 85.9 / 98.16} & 0.6 / 72.11 & 1.046$^\dagger$ \\
+\midrule
+Els\"asser Only & 42 / 123 / 7 & e / e / r & 99.6 / 0.8 / 0.9 (fin) & 26.2 / 0.5 / 1.2 (fin) & 2.2 / 0.9 / 1.1 (fin) & 1.4 / 1.3 / 1.2 (fin) & 1.274 / 1.118 / 1.008$^\dagger$ \\
+Cayley $\mathrm{SU}(2)$ Only & 42 / 123 / 7 & e / r / e & 0.7 / 1.8 / 0.7 (fin) & 0.7 / 2.3 / 0.6 (fin) & 0.7 / 1.4 / 0.8 (fin) & 1.6 / 0.9 / 0.7 (fin) & 1.004 / 0.996 / 0.994$^\dagger$ \\
+\CE{} + $\mathrm{Cl}(1,2)$ & 42 / 123 / 7 & r / r / r & 1.2 / 1.6 / 1.0 (fin) & 1.1 / 1.4 / 1.1 (fin) & 1.3 / 1.7 / 1.0 (fin) & 0.6 / 0.8 / 1.1 (fin) & 1.000 / 1.007 / 1.000$^\dagger$ \\
+Pre-RMSNorm + Conv & 42 / 123 / 7 & r / r / e & 2.7 / 1.1 / 2.1 (fin) & 1.7 / 1.1 / 2.3 (fin) & 0.7 / 1.5 / 0.7 (fin) & 0.8 / 0.5 / 0.9 (fin) & 11.870 / 6.108 / 17.506$^\ddagger$ \\
+DyT + Conv (Fair) & 42 / 123 / 7 & r / r / e & 1.1 / 0.6 / 0.5 (fin) & 1.1 / 0.7 / 0.5 (fin) & 0.5 / 1.0 / 0.9 (fin) & 0.8 / 1.2 / 1.1 (fin) & 9.282 / 8.664 / 8.812$^\ddagger$ \\
+Derf + Conv (Fair) & 42 / 123 / 7 & r / e / e & 0.8 / 1.7 / 0.7 (fin) & 0.8 / 1.7 / 0.7 (fin) & 0.7 / 0.7 / 0.9 (fin) & 0.9 / 0.8 / 0.6 (fin) & 8.590 / 8.452 / 8.609$^\ddagger$ \\
+scoRNN-style + Conv & 42 / 123 / 7 & e / r / e & 1.3 / 0.7 / 0.9 (fin) & 1.2 / 0.6 / 0.9 (fin) & 0.8 / 0.3 / 0.7 (fin) & 0.9 / 1.1 / 0.9 (fin) & 3.236 / 3.614 / 3.649$^\ddagger$ \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize $^{\dagger}$Evaluated at $L=32$. $^{\ddagger}$Evaluated at $L=48$. For non-grokked rows, \texttt{seq\_em} $= 0.0\%$ across all $L32$ and $L48$ seeds.}
+\end{tabular}
+\end{fittable}
+\end{table}
+
+% ==============================================================================
+\section{Full Conservative MD Rollout, Depth-Oscillation, and LR-Sweep Tables}
+\label{app:cand1_full}
+
+\Cref{tab:app_cand1_t32} reports complete zero-shot $T=8 \to 16, 32, 64$ static force MAEs and $T=32$ $1.0\,\mathrm{ps}$ rollout metrics across all four molecules ($n=3$), and \cref{tab:app_cand1_5ps_3seed} reports the 3-seed $5.0\,\mathrm{ps}$ JSON statistics for uracil and aspirin (where unaligned displacement coincides with Kabsch explosion at $0.0\%$) plus $1.0\,\mathrm{ps}$ VACF cosine similarity across all four molecules.
+Hyperparameter sweep grids tested $\mathrm{lr} \in \{3\times 10^{-3}, 1\times 10^{-3}, 3\times 10^{-4}\}$ ($1{,}200$ steps, \texttt{seed=42}, validation force MAE) independently for every (molecule, architecture) pair; selected LRs are listed in \cref{tab:cand1_static,tab:no_layer0}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete zero-shot SCF depth extrapolation ($T_{\mathrm{train}}=8 \to T=16, 32, 64$ static F-MAE in $\mathrm{kcal/mol/\text{\AA}}$ and $T=32$ $1.0\,\mathrm{ps}$ rollout, $n=3$, $\texttt{ddof}=1$).}
+\label{tab:app_cand1_t32}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{ll r r r r r r r}
+\toprule
+Molecule & Model & $T{=}8$ F-MAE & $T{=}16$ F-MAE & $T{=}32$ F-MAE & $T{=}64$ F-MAE & $\norm{h_{64}}/\norm{h_8}$ & $T{=}32$ Expl\% & $T{=}32$ $\mathrm{KE}_{\mathrm{late}}$ \\
+\midrule
+\multirow{4}{*}{Uracil}
+ & \CE{} SCF & 2.16$\pm$0.23 & 52.59$\pm$38.16 & 144.99$\pm$116.63 & 12.06$\pm$1.07 & 1.984$\pm$0.259 & 33.3$\pm$57.7 & 2.24$\pm$1.84 \\
+ & Pre-RMSNorm SCF & 2.28$\pm$0.22 & 9.37$\pm$4.11 & 21.00$\pm$14.44 & 21.53$\pm$11.32 & 11.341$\pm$1.562 & 0.0$\pm$0.0 & 2.39$\pm$1.27 \\
+ & DyT SCF & 4.10$\pm$0.19 & 45.02$\pm$17.69 & 84.52$\pm$40.46 & 71.73$\pm$5.74 & 29.696$\pm$12.272 & 70.0$\pm$10.0 & 20.38$\pm$5.37 \\
+ & Derf SCF & 3.93$\pm$0.14 & 43.50$\pm$7.21 & 65.59$\pm$19.40 & 71.48$\pm$37.43 & 27.791$\pm$6.141 & 50.0$\pm$43.6 & 15.17$\pm$12.59 \\
+\midrule
+\multirow{4}{*}{Aspirin}
+ & \CE{} SCF & 2.68$\pm$0.08 & 43.06$\pm$6.64 & 84.01$\pm$53.98 & 15.93$\pm$7.70 & 1.583$\pm$0.374 & 50.0$\pm$26.5 & 8.92$\pm$7.53 \\
+ & Pre-RMSNorm SCF & 3.04$\pm$0.10 & 7.45$\pm$1.38 & 11.76$\pm$0.18 & 13.02$\pm$7.17 & 9.340$\pm$1.753 & 0.0$\pm$0.0 & 2.11$\pm$0.78 \\
+ & DyT SCF & 2.77$\pm$0.09 & 24.16$\pm$2.65 & 69.82$\pm$17.09 & 130.46$\pm$51.26 & 9.472$\pm$0.939 & 66.7$\pm$40.4 & 18.28$\pm$12.58 \\
+ & Derf SCF & 4.69$\pm$3.33 & 13.61$\pm$4.39 & 23.50$\pm$14.87 & 43.06$\pm$36.38 & 10.383$\pm$1.592 & 60.0$\pm$52.0 & 17.35$\pm$14.51 \\
+\midrule
+\multirow{4}{*}{Ac-Ala3}
+ & \CE{} SCF & 3.20$\pm$0.52 & 28.59$\pm$1.81 & 73.33$\pm$64.38 & 99.16$\pm$64.08 & 1.078$\pm$0.120 & 96.7$\pm$5.8 & 21.07 ($n{=}1$) \\
+ & Pre-RMSNorm SCF & 4.11$\pm$0.99 & 7.98$\pm$3.03 & 11.64$\pm$6.77 & 14.58$\pm$9.12 & 8.564$\pm$4.466 & 0.0$\pm$0.0 & 1.34$\pm$0.54 \\
+ & DyT SCF & 3.24$\pm$0.02 & 22.12$\pm$2.33 & 57.71$\pm$2.79 & 137.68$\pm$8.79 & 9.914$\pm$0.659 & 100.0$\pm$0.0 & N/A \\
+ & Derf SCF & 3.05$\pm$0.12 & 21.45$\pm$4.94 & 58.12$\pm$7.71 & 162.75$\pm$13.34 & 9.874$\pm$0.590 & 100.0$\pm$0.0 & N/A \\
+\midrule
+\multirow{4}{*}{AT-AT}
+ & \CE{} SCF & 4.76$\pm$0.40 & 22.47$\pm$9.22 & 16.76$\pm$4.56 & 12.61$\pm$2.76 & 1.337$\pm$0.110 & 93.3$\pm$11.5 & 2.67 ($n{=}1$) \\
+ & Pre-RMSNorm SCF & 6.79$\pm$0.52 & 10.15$\pm$2.26 & 16.65$\pm$8.36 & 18.23$\pm$10.43 & 11.459$\pm$0.421 & 40.0$\pm$36.1 & 2.44$\pm$1.49 \\
+ & DyT SCF & 5.43$\pm$0.22 & 17.99$\pm$0.90 & 39.58$\pm$4.61 & 71.32$\pm$30.71 & 10.437$\pm$1.413 & 100.0$\pm$0.0 & N/A \\
+ & Derf SCF & 5.34$\pm$0.43 & 22.61$\pm$1.21 & 49.83$\pm$6.29 & 90.25$\pm$25.85 & 9.933$\pm$0.304 & 100.0$\pm$0.0 & N/A \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Three-seed $5.0\,\mathrm{ps}$ conservative MD metrics on uracil and aspirin ($0.0\%$ rotation artifact) plus $1.0\,\mathrm{ps}$ VACF cosine similarity ($n=3$, $\texttt{ddof}=1$).}
+\label{tab:app_cand1_5ps_3seed}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{ll r r r r r r c}
+\toprule
+Molecule & Model & $1\,\mathrm{ps}$ VACF cos & $5\,\mathrm{ps}$ Expl\% & $5\,\mathrm{ps}$ Kabsch (\AA) & $5\,\mathrm{ps}$ $h(r)\;L_1$ & $5\,\mathrm{ps}$ $\mathrm{KE}_{\mathrm{late}}$ & $5\,\mathrm{ps}$ $\Delta E_{\mathrm{rel}}$ & $5\,\mathrm{ps}$ Therm \\
+\midrule
+\multirow{7}{*}{Uracil}
+ & \CE{} SCF & 0.969$\pm$0.010 & 0.0$\pm$0.0 & 0.242$\pm$0.005 & 0.0242$\pm$0.0024 & 1.046$\pm$0.005 & 7.81e-3$\pm$3.65e-4 & 3/3 \\
+ & Pre-RMSNorm SCF & 0.974$\pm$0.006 & 0.0$\pm$0.0 & 0.237$\pm$0.004 & 0.0257$\pm$0.0048 & 1.062$\pm$0.003 & 7.59e-3$\pm$1.56e-4 & 3/3 \\
+ & DyT SCF & 0.928$\pm$0.018 & 0.0$\pm$0.0 & 0.243$\pm$0.006 & 0.0322$\pm$0.0027 & 1.067$\pm$0.008 & 6.81e-3$\pm$2.65e-4 & 3/3 \\
+ & Derf SCF & 0.939$\pm$0.007 & 0.0$\pm$0.0 & 0.245$\pm$0.005 & 0.0290$\pm$0.0035 & 1.064$\pm$0.009 & 6.89e-3$\pm$3.27e-4 & 3/3 \\
+ & Conservative EGNN & 0.970$\pm$0.022 & 0.0$\pm$0.0 & 0.226$\pm$0.001 & 0.0235$\pm$0.0049 & 1.076$\pm$0.002 & 8.15e-3$\pm$4.43e-4 & 3/3 \\
+ & Conservative SchNet & 0.966$\pm$0.005 & 0.0$\pm$0.0 & 0.240$\pm$0.001 & 0.0295$\pm$0.0073 & 1.062$\pm$0.006 & 7.85e-3$\pm$2.26e-4 & 3/3 \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.591$\pm$0.000 & 0.0$\pm$0.0 & 0.533$\pm$0.000 & 0.1791$\pm$0.0000 & 1.002$\pm$0.000 & 4.56e-3$\pm$0.00e+0 & 3/3 \\
+\midrule
+\multirow{7}{*}{Aspirin}
+ & \CE{} SCF & 0.982$\pm$0.012 & 0.0$\pm$0.0 & 1.040$\pm$0.044 & 0.0615$\pm$0.0222 & 1.300$\pm$0.270 & 7.02e-3$\pm$2.42e-3 & 2/3 \\
+ & Pre-RMSNorm SCF & 0.987$\pm$0.008 & 0.0$\pm$0.0 & 0.986$\pm$0.090 & 0.0525$\pm$0.0235 & 1.046$\pm$0.041 & 5.06e-3$\pm$2.39e-4 & 3/3 \\
+ & DyT SCF & 0.984$\pm$0.006 & 0.0$\pm$0.0 & 0.916$\pm$0.058 & 0.0372$\pm$0.0180 & 1.031$\pm$0.024 & 5.40e-3$\pm$3.32e-4 & 3/3 \\
+ & Derf SCF & 0.931$\pm$0.103 & 0.0$\pm$0.0 & 1.067$\pm$0.271 & 0.0735$\pm$0.0675 & 0.980$\pm$0.073 & 4.31e-3$\pm$8.57e-4 & 2/3 \\
+ & Conservative EGNN & 0.922$\pm$0.018 & 1.7$\pm$2.9 & 1.144$\pm$0.055 & 0.0885$\pm$0.0034 & 1.298$\pm$0.121 & 7.97e-3$\pm$4.57e-3 & 2/3 \\
+ & Conservative SchNet & 0.956$\pm$0.004 & 0.0$\pm$0.0 & 1.043$\pm$0.045 & 0.0738$\pm$0.0086 & 1.085$\pm$0.040 & 5.73e-3$\pm$1.03e-3 & 3/3 \\
+ & Covalent Prior $E_{0,\mathrm{cov}}$ & 0.812$\pm$0.000 & 0.0$\pm$0.0 & 1.374$\pm$0.000 & 0.1505$\pm$0.0000 & 0.898$\pm$0.000 & 3.32e-3$\pm$0.00e+0 & 0/3 \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+% ==============================================================================
+\section{Complete Heavy-Atom Mori--Zwanzig and 3D Conformer Optimizer Diagnostics}
+\label{app:cand23}
+
+\Cref{tab:app_cand2,tab:app_cand3} provide the complete multi-seed diagnostic tables supporting the negative controls and scope boundaries in \cref{sec:boundaries}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete heavy-atom Mori--Zwanzig negative-control table ($42$ JSONs + $14$ \texttt{.npz}, $n=3$, $\texttt{ddof}=1$, unified $45$ disjoint $16$-step training windows $= 765$ unique frames; Stage~1: $1{,}800$ static zero-net MS-CG steps + Stage~2/1b: $1{,}500$ $16$-step Verlet BPTT steps minimizing $\mathcal{L}_{\mathrm{MZ}} = 1000\,\mathcal{L}_{\mathrm{pos}} + 50000\,\mathcal{L}_{\mathrm{vel}} + 0.01\,\mathcal{L}_F$ with memory force cap $f_{\max} = 50.0\,\mathrm{kcal/(mol\cdot\text{\AA})}$, $3{,}300$ total steps across all $7$ models).}
+\label{tab:app_cand2}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{ll r r r r c r r r r}
+\toprule
+Molecule & Model & Params & $\norm{h_{5000}}/\norm{h_{16}}$ & $1\,\mathrm{ps}$ Expl\% & $1\,\mathrm{ps}$ $\mathrm{KE}_{\mathrm{late}}$ & Therm & $1\,\mathrm{ps}$ Kab (\AA) & $1\,\mathrm{ps}$ $h(r)$ & $5\,\mathrm{ps}$ Expl\% & $5\,\mathrm{ps}$ $\mathrm{KE}_{\mathrm{late}}$ \\
+\midrule
+\multirow{7}{*}{Ac-Ala3 ($A_h{=}20$)}
+ & Stateless PMF (EGNN) & 48,094 & --- & 0.0$\pm$0.0 & 1.895$\pm$0.611 & 1/3 & 1.212$\pm$0.120 & 0.162$\pm$0.021 & 20.0$\pm$10.0 & 4.975$\pm$5.757 \\
+ & Stateless PMF (SchNet) & 47,431 & --- & 1.7$\pm$2.9 & 4.126$\pm$5.087 & 2/3 & 1.200$\pm$0.108 & 0.184$\pm$0.039 & 46.7$\pm$30.6 & 11.075$\pm$16.684 \\
+ & MZ \CE{} & 47,557 & \textbf{0.881$\pm$0.024} & 0.0$\pm$0.0 & 5.991$\pm$6.057 & 1/3 & 1.377$\pm$0.208 & 0.273$\pm$0.113 & 30.0$\pm$13.2 & 16.798$\pm$13.011 \\
+ & Markovian Control (Reset) & 47,557 & 1.170$\pm$0.115 & 0.0$\pm$0.0 & 14.916$\pm$19.318 & 0/3 & 1.424$\pm$0.090 & 0.275$\pm$0.076 & 76.7$\pm$20.8 & 29.237$\pm$4.159 \\
+ & MZ Pre-RMSNorm & 47,463 & 501.847$\pm$148.192 & 0.0$\pm$0.0 & 10.010$\pm$11.089 & 0/3 & 1.577$\pm$0.336 & 0.359$\pm$0.273 & 6.7$\pm$7.6 & 13.049$\pm$11.340 \\
+ & MZ DyT & 47,484 & 417.284$\pm$46.662 & 0.0$\pm$0.0 & 17.513$\pm$12.059 & 0/3 & 1.743$\pm$0.209 & 0.447$\pm$0.181 & 18.3$\pm$15.3 & 24.855$\pm$11.638 \\
+ & MZ Derf & 47,489 & 460.176$\pm$70.585 & 0.0$\pm$0.0 & 5.737$\pm$1.603 & 0/3 & 1.590$\pm$0.103 & 0.300$\pm$0.020 & 13.3$\pm$7.6 & 14.134$\pm$2.726 \\
+\midrule
+\multirow{7}{*}{AT-AT ($A_h{=}38$)}
+ & Stateless PMF (EGNN) & 48,094 & --- & 0.0$\pm$0.0 & \textbf{1.171$\pm$0.098} & \textbf{3/3} & \textbf{1.183$\pm$0.209} & \textbf{0.097$\pm$0.008} & 95.0$\pm$5.0 & 1.144$\pm$0.129 \\
+ & Stateless PMF (SchNet) & 47,431 & --- & 6.7$\pm$2.9 & 1.371$\pm$0.129 & 1/3 & 1.862$\pm$0.209 & 0.184$\pm$0.019 & 96.7$\pm$5.8 & 1.385 ($n{=}1$) \\
+ & MZ \CE{} & 47,557 & \textbf{0.928$\pm$0.014} & 13.3$\pm$23.1 & 2.373$\pm$0.903 & 0/3 & 1.897$\pm$0.522 & 0.183$\pm$0.067 & 100.0$\pm$0.0 & N/A \\
+ & Markovian Control (Reset) & 47,557 & 1.057$\pm$0.026 & 18.3$\pm$15.3 & 3.974$\pm$1.454 & 0/3 & 1.960$\pm$0.251 & 0.139$\pm$0.011 & 100.0$\pm$0.0 & N/A \\
+ & MZ Pre-RMSNorm & 47,463 & 444.695$\pm$79.337 & 18.3$\pm$17.6 & 2.511$\pm$1.077 & 0/3 & 2.029$\pm$0.190 & 0.159$\pm$0.027 & 100.0$\pm$0.0 & N/A \\
+ & MZ DyT & 47,484 & 441.765$\pm$39.930 & 75.0$\pm$25.0 & 35.836$\pm$18.461 & 0/3 & 2.762$\pm$0.069 & 0.586$\pm$0.122 & 100.0$\pm$0.0 & N/A \\
+ & MZ Derf & 47,489 & 447.027$\pm$28.768 & 70.0$\pm$25.0 & 21.361$\pm$15.805 & 0/3 & 2.846$\pm$0.321 & 0.483$\pm$0.201 & 100.0$\pm$0.0 & N/A \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 3D conformer optimization diagnostic on \texttt{test\_dft} evaluated strictly under external \texttt{RDKit MMFF94s} (\texttt{ignoreInterfragInteractions=False}, $n=3$, $\texttt{ddof}=1$, $2{,}000$ training steps, neural params $40{,}133$--$40{,}367$; \texttt{Valid\%} requires $d_b \in [0.65\,d_{0,b}, 1.45\,d_{0,b}]$ and $d_{ij} \ge 0.50\,\text{\AA}$, and \texttt{Conv\&Basin\%} additionally requires $\abs{\Delta E_{\mathrm{MMFF}}} < 1.0\,\mathrm{kcal/mol}$, $f_{\mathrm{MMFF,rms}} < 5.0\,\mathrm{kcal/(mol\cdot\text{\AA})}$, and heavy-atom Kabsch $< 0.25\,\text{\AA}$). On \texttt{test\_noisy} ($+0.25\,\text{\AA}$ perturbation), \texttt{RDKit MMFF94s} ($256$ iters) achieves $100\% / 100\% / 100\% / 84\%$ strict \texttt{Conv\&Basin}, while all neural models score $0.0\%$ at both $T=16$ and $T=256$ (aspirin $T=256$ validity: $16.3 \pm 8.4\%$ for \texttt{Opt \CE{}} vs.\ $0.0\%$ for all four baselines).}
+\label{tab:app_cand3}
+\begin{fittable}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{ll r r r r r r r}
+\toprule
+Molecule & Model & $T{=}16$ Valid\% & $T{=}16$ $\abs{\Delta E}$ & $T{=}16$ Conv\&Basin\% & $T{=}256$ Valid\% & $T{=}256$ $\abs{\Delta E}$ & $T{=}256$ Conv\&Basin\% & $\norm{h_{256}}/\norm{h_{16}}$ \\
+\midrule
+\multirow{6}{*}{Uracil}
+ & RDKit MMFF94s (1T $0.449$ / 32T $0.034\,\mathrm{ms}$) & --- & --- & --- & 100.0 & 0.0000 & 100.0 & --- \\
+ & Opt \CE{} ($B{=}100$: $6.38\,\mathrm{ms}$) & 100.0$\pm$0.0 & 0.77$\pm$0.38 & 49.7$\pm$41.0 & 33.3$\pm$57.7 & 0.33 ($n{=}1$) & 0.0$\pm$0.0 & \textbf{0.963$\pm$0.023} \\
+ & Opt Pre-RMSNorm & 100.0$\pm$0.0 & 1.44$\pm$0.29 & 9.7$\pm$9.8 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 16.198$\pm$1.214 \\
+ & Opt DyT & 100.0$\pm$0.0 & 0.87$\pm$0.30 & 44.0$\pm$29.1 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 14.162$\pm$1.681 \\
+ & Opt Derf & 100.0$\pm$0.0 & 0.69$\pm$0.17 & 61.3$\pm$25.2 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 14.449$\pm$0.507 \\
+ & Looped EGNN & 100.0$\pm$0.0 & 1.75$\pm$0.23 & 5.3$\pm$4.5 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & $2.71\times 10^{4}$ \\
+\midrule
+\multirow{6}{*}{Aspirin}
+ & RDKit MMFF94s (1T $1.878$ / 32T $0.153\,\mathrm{ms}$) & --- & --- & --- & 100.0 & 0.0000 & 100.0 & --- \\
+ & Opt \CE{} ($B{=}100$: $6.27\,\mathrm{ms}$) & 99.7$\pm$0.6 & 13.65$\pm$5.27 & 0.0$\pm$0.0 & \textbf{81.7$\pm$15.9} & 68.61$\pm$32.09 & 0.0$\pm$0.0 & \textbf{0.968$\pm$0.011} \\
+ & Opt Pre-RMSNorm & 98.0$\pm$1.0 & 53.15$\pm$22.49 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 15.985$\pm$4.127 \\
+ & Opt DyT & 99.7$\pm$0.6 & 26.46$\pm$12.07 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 17.154$\pm$0.267 \\
+ & Opt Derf & 98.3$\pm$0.6 & 16.83$\pm$4.42 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 16.621$\pm$0.307 \\
+ & Looped EGNN & 97.3$\pm$3.8 & 72.22$\pm$36.53 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & $1.15\times 10^{6}$ \\
+\midrule
+\multirow{6}{*}{Ac-Ala3}
+ & RDKit MMFF94s (1T $10.199$ / 32T $0.860\,\mathrm{ms}$) & --- & --- & --- & 100.0 & 0.0018 & 100.0 & --- \\
+ & Opt \CE{} ($B{=}100$: $7.90\,\mathrm{ms}$) & 90.3$\pm$1.5 & 491.87$\pm$87.29 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & \textbf{0.969$\pm$0.058} \\
+ & Opt Pre-RMSNorm & 96.7$\pm$2.5 & 240.09$\pm$33.55 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 19.224$\pm$0.252 \\
+ & Opt DyT & 94.7$\pm$2.1 & 249.03$\pm$35.29 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 17.098$\pm$0.482 \\
+ & Opt Derf & 90.0$\pm$4.0 & 238.19$\pm$28.31 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 18.664$\pm$1.199 \\
+ & Looped EGNN & 64.0$\pm$18.3 & 571.05$\pm$55.11 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & $2.74\times 10^{4}$ \\
+\midrule
+\multirow{6}{*}{AT-AT}
+ & RDKit MMFF94s (1T $25.491$ / 32T $1.938\,\mathrm{ms}$) & --- & --- & --- & 100.0 & 0.0866 & 97.0 & --- \\
+ & Opt \CE{} ($B{=}100$: $13.44\,\mathrm{ms}$) & 1.0$\pm$1.0 & 1954.65$\pm$426.07 & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & \textbf{1.033$\pm$0.063} \\
+ & Opt Pre-RMSNorm & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 22.976$\pm$1.796 \\
+ & Opt DyT & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 17.693$\pm$1.957 \\
+ & Opt Derf & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 20.496$\pm$3.039 \\
+ & Looped EGNN & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & 0.0$\pm$0.0 & N/A & 0.0$\pm$0.0 & $4.34\times 10^{10}$ \\
+\bottomrule
+\end{tabular}
+\end{fittable}
+\end{table}
+
+\end{document}
